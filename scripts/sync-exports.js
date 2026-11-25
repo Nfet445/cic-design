@@ -66,6 +66,10 @@ const STATIC_EXPORTS = {
     types: './src/tailwind-theme.css.d.ts',
     default: './src/tailwind-theme.css',
   },
+  './tokens.css': {
+    types: './src/theme/tokens.css.d.ts',
+    default: './src/theme/tokens.css',
+  },
   './BaseProps': {
     source: './src/BaseProps.ts',
     types: './dist/BaseProps.d.ts',
