@@ -102,6 +102,11 @@ async function buildFixture(outDir) {
     );
   }
   const {astryxStylex} = await import(pathToFileURL(pluginPath).href);
+  execFileSync(
+    process.execPath,
+    [path.join(REPO_ROOT, 'packages/core/scripts/build-css-tailwind.mjs')],
+    {cwd: REPO_ROOT, stdio: 'inherit'},
+  );
   await build({
     root: FIXTURE,
     logLevel: 'error',
@@ -132,6 +137,20 @@ async function run() {
 
   try {
     await buildFixture(outDir);
+    fs.copyFileSync(
+      path.join(REPO_ROOT, 'packages/core/dist/astryx-tailwind.css'),
+      path.join(outDir, 'astryx-tailwind.css'),
+    );
+    const indexHTML = path.join(outDir, 'index.html');
+    fs.writeFileSync(
+      indexHTML,
+      fs
+        .readFileSync(indexHTML, 'utf8')
+        .replace(
+          '<head>',
+          '<head><link rel="stylesheet" href="/astryx-tailwind.css">',
+        ),
+    );
     server = await createServer(outDir, port);
     browser = await chromium.launch();
     const page = await browser.newPage({viewport: {width: 420, height: 220}});
@@ -144,13 +163,57 @@ async function run() {
 
     const seen = await page.evaluate(() => {
       const color = id => getComputedStyle(document.getElementById(id)).color;
+      const base = document.getElementById('xstyle-base');
+      const widthRules = {base: [], layered: [], unlayered: []};
+      const visit = (rules, layers = []) => {
+        for (const rule of rules) {
+          const nextLayers =
+            rule instanceof CSSLayerBlockRule ? [...layers, rule.name] : layers;
+          if (rule instanceof CSSStyleRule) {
+            if (
+              rule.style.width === 'var(--astryx-button-width)' &&
+              base.matches(rule.selectorText)
+            ) {
+              widthRules.base.push(nextLayers);
+            }
+            if (
+              rule.selectorText === '.fixture-layered-width' &&
+              rule.style.width === '113px'
+            ) {
+              widthRules.layered.push(nextLayers);
+            }
+            if (
+              rule.selectorText === '.fixture-unlayered-width' &&
+              rule.style.width === '117px'
+            ) {
+              widthRules.unlayered.push(nextLayers);
+            }
+          }
+          if (rule.cssRules) visit(rule.cssRules, nextLayers);
+        }
+      };
+      for (const sheet of document.styleSheets) visit(sheet.cssRules);
       return {
+        widthRuleLayers: widthRules,
         themed: getComputedStyle(document.getElementById('library-only'))
           .backgroundColor,
         product: getComputedStyle(document.getElementById('product-wins'))
           .backgroundColor,
         padding: getComputedStyle(document.getElementById('product-box'))
           .padding,
+        xstyleWidths: Object.fromEntries(
+          [
+            'base',
+            'layered',
+            'unlayered',
+            'unlayered-over-layered',
+            'inline',
+            'style',
+          ].map(name => [
+            name,
+            getComputedStyle(document.getElementById(`xstyle-${name}`)).width,
+          ]),
+        ),
         dataDefault: color('data-default'),
         dataOverride: color('data-override'),
         dataNested: color('data-nested'),
@@ -189,6 +252,43 @@ async function run() {
       '11px',
       'the product layer is not reaching the page',
     );
+    check(
+      'Button width rule is in astryx-base',
+      JSON.stringify(seen.widthRuleLayers.base),
+      JSON.stringify([['astryx-base']]),
+      'the Button width rule must occur once, inside astryx-base',
+    );
+    check(
+      'consumer layered width rule is in utilities',
+      JSON.stringify(seen.widthRuleLayers.layered),
+      JSON.stringify([['utilities']]),
+      'the consumer layered width rule must occur once, inside utilities',
+    );
+    check(
+      'consumer width rule is unlayered',
+      JSON.stringify(seen.widthRuleLayers.unlayered),
+      JSON.stringify([[]]),
+      'the consumer width rule must occur once, outside every layer',
+    );
+    for (const [name, expected, why] of [
+      ['base', '101px', 'the Button width utility is missing'],
+      ['layered', '113px', 'consumer utilities must outrank astryx-base'],
+      ['unlayered', '117px', 'unlayered consumer CSS must outrank astryx-base'],
+      [
+        'unlayered-over-layered',
+        '117px',
+        'unlayered consumer CSS must outrank layered consumer CSS',
+      ],
+      ['inline', '123px', 'inline xstyle must outrank consumer classes'],
+      ['style', '129px', 'the explicit style prop must outrank inline xstyle'],
+    ]) {
+      check(
+        `Button xstyle ${name} width`,
+        seen.xstyleWidths[name],
+        expected,
+        why,
+      );
+    }
     check(
       'a data token default reaches an element',
       seen.dataDefault,

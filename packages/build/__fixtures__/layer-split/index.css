@@ -6,3 +6,13 @@
 #root {
   margin: 0;
 }
+
+@layer utilities {
+  .fixture-layered-width {
+    width: 113px;
+  }
+}
+
+.fixture-unlayered-width {
+  width: 117px;
+}
