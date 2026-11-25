@@ -1,6 +1,6 @@
 # 75 — Styles at the docsite/Astryx boundary
 
-Status: ready-for-agent
+Status: done — реализовано в ветке `ticket/75-docsite-xstyle-boundary` (worktree `/private/tmp/tailwind-4-tickets/wt75`), база `9f60f8af`; влито в `poc/tailwind-layout-primitives` коммитом `eab0c71f5`; сборка/типы/тесты зелёные (2 падения — пре-экзистинг), браузерная приёмка и гейты выполнены, см. «Comments — closed»
 Blocked by: none
 Wave: 9
 Ticket: 75
@@ -198,3 +198,51 @@ library-side changeset stays with `36-remove-stylex`.
 - Per the approved split, downstream numbers are reserved: 80 — final
   compatibility removal (the work now carried by `36-remove-stylex`), 81 —
   re-verification of tickets 62 and 63.
+
+## Comments — closed
+
+Реализация: 177 сайтов `xstyle=` и 13 `controlXstyle=` конвертированы в `{...stylex.props(...)}`
+(или `controlClassName`+`controlStyle` там, где слот разделён); шестнадцать общих файлов
+литерализуют токены (`var(--…)`); `changelog-view.test.ts`, `blog-feature-cover.test.tsx`,
+`prose-link.test.ts` обновлены под контракт `props().className`/`style`. Оставшиеся `xstyle` —
+только `HeroReelSwipeArea` (внутренний кроссинг) и исторический 0.7.0-пример.
+
+Проверено (Node 24.22.1):
+
+- `pnpm -F @astryxdesign/docsite build` — exit 0, 0 StyleX-ошибок; порядок `@layer`
+  `reset, astryx-base, astryx-theme[, priority1..7]` подтверждён в собранном CSS;
+- `pnpm -F @astryxdesign/docsite exec tsc --noEmit` — exit 0;
+- `pnpm -F @astryxdesign/docsite test` — 958 passed, 2 failed — те же 2 падают на базе
+  (`git stash` baseline), не регрессия;
+- `git diff --check 9f60f8af` — чисто;
+- Chromium (production `next start`, порт 3233): все 8 маршрутов 200; landing h1 + 13
+  absolute-карточек; community-контент; templates 53 превью-аффорданса; blog index 17 ссылок;
+  статья `/blog/astryx-v0-6-0` — h1, 8 заголовков `h3[id]` (`themes-respond-in-css`, …), 8
+  контролов «Copy link to …»; theme-тайл `display:flex; gap:16px`; `/components/Button` 2 `pre`;
+  playground iframe + тема-контролы; 404 только от Vercel Insights. Полный отчёт:
+  `/tmp/ticket75-evidence/evidence-final.md`, `report.json`, `report2.json`, скриншоты.
+
+Ревью (Standards/Spec): Standards — без жёстких нарушений; одно суждение (Duplicated Code):
+двойной вызов `stylex.props(...)` в `BlogCard.tsx`/`BlogFeatureCard.tsx` (spread + className) —
+результат каждого `stylex.props()` поднят в локальную переменную, поведение не изменилось
+(тесты и typecheck зелёные). Spec — 3 Major, разобраны:
+
+1. **Исключения из механической замены** (`Popover` → `xstyle={stylex.props(...).className}`;
+   `NumberInput` → `controlXstyle={stylex.props(...).className}`; `Selector`/`TextInput` →
+   `controlClassName`+`controlStyle`). Замена «в лоб» изменила бы поведение: Popover красит оба
+   узла (`[popover]` + поверхность), класс/стиль достигают только поверхности; NumberInput применяет
+   `controlXstyle` только при ошибке и не-disabled, `controlClassName`/`controlStyle` — безусловно.
+   Класс-строка — валидное значение `AstryxXStyle`, поведение сохранено; причины зафиксированы
+   в коде и здесь, как утверждённые исключения.
+2. **Совместный гейт с 74**: вне `src/generated` `grep -rn -i 'tokens\.stylex' apps/docsite/src apps/docsite/scripts`
+   даёт только исторические строки. Пять остаточных совпадений живут в сгенерированном
+   `src/generated/docsRegistry.ts` и происходят из примеров `packages/cli/assets/docs/**/*.doc.mjs`
+   (template-styles, color, elevation, spacing, motion) — владение CLI, вне объёма этого сплита;
+   отдельный док-тикет обновит примеры.
+3. **Браузерная приёмка**: ранний черновик отчёта не находил диалог и заголовки статьи; финальные
+   прогоны покрывают оба экрана (см. выше). Диалоговые state-классы (`open:flex`,
+   `open:opacity-100`, `astryxDialogEnter`) отсутствуют в собранном CSS доксайта и на базе, и после:
+   доксайт не импортирует `@astryxdesign/core/astryx-tailwind.css` (грузит reset/astryx.css + пакетные
+   листы) — расхождение пре-экзистинг, не введено тикетом; компонентный контракт (высота
+   `min(1078px, calc(100dvh - 32px))`, `borderRadius: var(--radius-page)` через
+   `{...stylex.props(styles.dialogDesktop)}`) подтверждён.

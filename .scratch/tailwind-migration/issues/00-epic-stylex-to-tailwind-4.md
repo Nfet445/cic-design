@@ -38,7 +38,7 @@ Waves 1–2 are done and sit in pull request #1: `family:layout-primitives` and
 
 ## Children
 
-Progress: 65 of 68 tickets done, plus two waves (layout primitives,
+Progress: 67 of 68 tickets done, plus two waves (layout primitives,
 buttons) that landed before the tickets were written.
 
 ### Wave 0 — the harness
@@ -132,8 +132,8 @@ buttons) that landed before the tickets were written.
 - [x] `66-typeahead-test-isolation`
 - [x] `67-marker-ancestors`
 - [ ] `36-remove-stylex` — `@stylexjs` leaves the repository
-- [ ] `74-docsite-tokens-and-generators` — docsite pages and the playground generator leave the token shim (docsite half of 36)
-- [ ] `75-docsite-astryx-xstyle-boundary` — docsite stops handing StyleX sheets to Astryx `xstyle`/`controlXstyle` (docsite half of 36)
+- [x] `74-docsite-tokens-and-generators` — docsite pages and the playground generator leave the token shim (docsite half of 36)
+- [x] `75-docsite-astryx-xstyle-boundary` — docsite stops handing StyleX sheets to Astryx `xstyle`/`controlXstyle` (docsite half of 36)
 
 The approved docsite split also reserves numbers for the work that follows:
 80 — final compatibility removal (the job `36-remove-stylex` carries today),

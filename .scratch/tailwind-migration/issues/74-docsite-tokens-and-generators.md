@@ -1,6 +1,6 @@
 # 74 — Tokens and docsite generators
 
-Status: ready-for-agent
+Status: done — реализовано в ветке `ticket/74-docsite-tokens` (worktree `/private/tmp/tailwind-4-tickets/wt74`), база `9f60f8af`; влито в `poc/tailwind-layout-primitives` коммитом `0685fd11f`; сборка/типы/тесты зелёные, ревью-замечание поправлено, см. «Comments — closed»
 Blocked by: none
 Wave: 9
 Ticket: 74
@@ -143,3 +143,33 @@ Node 24.22.1 (`.nvmrc`); build the workspace first in a fresh worktree
 - Per the approved split, downstream numbers are reserved: 80 — final
   compatibility removal (the work now carried by `36-remove-stylex`), 81 —
   re-verification of tickets 62 and 63.
+
+## Comments — closed
+
+Реализация: импорты `tokens.stylex` убраны у всех восьми файлов владения; ссылки на токены
+заменены литералами `var(--…)` (тот же скомпилированный код), `monacoSetup.ts` обновлён под
+публичный вход `theme/tokens`; `generate-scope.mjs` публикует группы токенов через
+`@astryxdesign/core/theme` и переопределяет `Theme` на `ControlledTheme`; `playground-scope.test.ts`
+ассертит новую форму.
+
+Проверено (Node 24.22.1):
+
+- `pnpm -F @astryxdesign/docsite build` — exit 0, 0 ошибок StyleX-резолва;
+- `pnpm -F @astryxdesign/docsite exec vitest run src/__tests__/playground-scope.test.ts` — 20/20;
+- `pnpm -F @astryxdesign/docsite exec tsc --noEmit` — exit 0;
+- `pnpm -F @astryxdesign/docsite exec vitest run src/__tests__/prose-link.test.ts` — 5/5;
+- `git diff --check 9f60f8af` — чисто.
+
+Ревью (Standards/Spec): Spec — 0 замечаний. Standards — одно замечание: комментарий в
+`monacoSetup.ts` называл `theme/tokens` примером плоского файла, который «обслуживает превью»,
+хотя раннер резолвит только `@astryxdesign/core/theme`; пример убран из комментария (поправлено).
+
+Особенность: компилятор StyleX требует, чтобы токен-группы внутри `stylex.create` импортировались
+из модуля `.stylex.ts` — публичный вход `theme/tokens` вызывает `Could not resolve the path to the
+imported file`. Тикет явно разрешает эквивалент: «compiled reference must stay identical» — выбрана
+литеральная форма `var(--…)`.
+
+Совместный гейт с 75: вне `src/generated` поиск `grep -rn -i 'tokens\.stylex' apps/docsite/src apps/docsite/scripts`
+даёт только исторические строки. Остаточные совпадения в сгенерированном `docsRegistry.ts` происходят
+из примеров `packages/cli/assets/docs/**/*.doc.mjs` — вне объёма владения этого сплита (см. тикет 75,
+Comments — closed).
