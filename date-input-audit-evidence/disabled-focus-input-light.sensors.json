@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--disabled",
+    "args": {},
+    "surface": "popover",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "focus-input",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Locked date",
+    "busy": false,
+    "disabled": true
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "label": null,
+      "focusVisible": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(0, 95, 204)"
+    },
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "0.5",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(212, 212, 212) 0px 0px 0px 2px inset",
+      "borderColor": "rgb(27, 27, 27)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "cursor": "default",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": "disabled",
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": "true",
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": true,
+      "focused": true,
+      "value": "January 25, 2026",
+      "alertText": "",
+      "describedText": ""
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": "true",
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "disabled-focus-input-light.png",
+    "sha256": "ca25f8ce4834ef3d06cba1b493da427a458099512c1224a973973426fdc16c81",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

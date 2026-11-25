@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-success-status",
+    "args": {},
+    "surface": "popover",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "rest",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Appointment date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": null,
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgb(144, 202, 144)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": "success",
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": false,
+      "focused": false,
+      "value": "February 10, 2026",
+      "alertText": "",
+      "describedText": "Date is available"
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "status-success-dark.png",
+    "sha256": "1aad07eaa62fe492e6fd2bce98d3d03bd2e633180cf5f09f9fa80b6d649ee621",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}
