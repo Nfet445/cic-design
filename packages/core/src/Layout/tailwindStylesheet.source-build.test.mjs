@@ -12,7 +12,13 @@
  *   FR10); the components' own tests assert the class set
  */
 
+import {JSDOM} from 'jsdom';
+import postcss from 'postcss';
 import {buildAstryxTailwindCss} from '../../scripts/build-css-tailwind.mjs';
+import {REDUCED_MOTION_QUERY} from '../motion/reducedMotion';
+import {parseMotionRoleValue} from '../motion/roles';
+import {reducedMotionCrossFade} from '../motion/uikit/timing';
+import {pressFadeMs} from '../utils/pressFeedback';
 import {
   describeTailwindStylesheet,
   STYLEX_GZIP_BUDGETS,
@@ -28,7 +34,11 @@ import {
   avatarStatusDotIconClassName,
   avatarStatusDotVariantClassName,
 } from '../Avatar/avatarStatusDotClasses';
-import {avatarShapeClassName} from '../Avatar/avatarClasses';
+import {
+  avatarGroupRingClassName,
+  avatarShapeClassName,
+} from '../Avatar/avatarClasses';
+import {avatarGroupOverflowClassName} from '../AvatarGroup/avatarGroupOverflowClasses';
 import {buttonGroupClassName} from '../ButtonGroup/buttonGroupClasses';
 import * as lightboxClasses from '../Lightbox/lightboxClasses';
 import {
@@ -190,6 +200,7 @@ import {
 import {bottomSheetEdgeTintClassName} from '../BottomSheet/bottomSheetEdgeTintClasses';
 import {
   bottomSheetClearsGrabBarClassName,
+  bottomSheetMotionClassName,
   bottomSheetPastGrabBarClassName,
 } from '../BottomSheet/bottomSheetPanelClasses';
 import {
@@ -539,6 +550,7 @@ import {
 import {
   interactionOverlayBackgroundColorClassName,
   interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
   interactionOverlayPressedBackgroundColorClassName,
 } from '../utils/interactionOverlayClasses';
 import {inputStatusIconButtonClassName} from '../hooks/inputStatusIconClasses';
@@ -641,6 +653,10 @@ import {
 import {
   controlPressHeldClassName,
   indicatorPressPaintHandDownClassName,
+  radioRowPressIndicatorOnlyClassName,
+  rowPressImageClassName,
+  rowPressLayerClassName,
+  rowPressOverDividersClassName,
   rowPressPaintCheckboxRowClassName,
   rowPressPaintRadioRowClassName,
 } from '../privateAttributes/pressClasses';
@@ -713,6 +729,7 @@ import {
   swipeTrackLeadingClassName,
   swipeTrackTrailingClassName,
 } from '../Swipe/swipeActionsLayerClasses';
+import {swipeHostClassName} from '../Swipe/swipeHostClasses';
 import {
   SELECTOR_BOTTOM_SHEET_CONTENT_CLASS,
   SELECTOR_BOTTOM_SHEET_HEADING_CLASS,
@@ -1082,7 +1099,7 @@ import {
 import {mediaThemeClassName} from '../theme/mediaThemeClasses';
 import {toggleButtonClassName} from '../ToggleButton/toggleButtonClasses';
 import {toggleButtonGroupClassName} from '../ToggleButton/toggleButtonGroupClasses';
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {
   breadcrumbButtonResetClassName,
   breadcrumbChevronClassName,
@@ -1175,7 +1192,10 @@ import {
   clickableCardOverlayClassName,
   clickableCardSrOnlyClassName,
 } from '../ClickableCard/clickableCardClasses';
-import {selectableCardSelectedBorderClassName} from '../SelectableCard/selectableCardClasses';
+import {
+  selectableCardOverlayClassName,
+  selectableCardSelectedBorderClassName,
+} from '../SelectableCard/selectableCardClasses';
 import {
   dividerClassName,
   dividerFullBleedClassName,
@@ -1458,6 +1478,27 @@ import {
 const sheet = await buildAstryxTailwindCss();
 const stylesheet = stylesheetOf(sheet);
 
+function pressRulesInBase(classNames) {
+  const root = postcss.parse(sheet);
+  const rules = new Map();
+  for (const className of classNames) {
+    const matches = [];
+    root.walkRules(rule => {
+      if (rule.selector.replaceAll('\\', '') === `.${className}`) {
+        matches.push(rule);
+      }
+    });
+    expect(matches, className).toHaveLength(1);
+    const [rule] = matches;
+    expect(rule.parent).toMatchObject({name: 'layer', params: 'astryx-base'});
+    rule.walkDecls(declaration => {
+      expect(declaration.important, className).not.toBe(true);
+    });
+    rules.set(className, rule);
+  }
+  return {root, rules};
+}
+
 /**
  * Every class string the family can produce, read from the maps the
  * components call, so a class added to a map without a matching rule fails
@@ -1660,7 +1701,8 @@ function familyClassNames() {
   add(overflowListMeasureContainerClassName);
   add(overflowListMeasureIndicatorClassName);
   // Swipe: both sides' windows, tracks and outermost entries, an entry in each
-  // variant, and the cover and disabled states.
+  // variant, the cover and disabled states, and the host row's own travel.
+  add(swipeHostClassName);
   add(swipePanelClassName);
   add(swipeTrackClassName);
   add(swipeTrackLeadingClassName);
@@ -1750,6 +1792,26 @@ function familyClassNames() {
   add(drawerContentClassName);
   // The bottom sheet's content box: the band it clears under the grab bar, and
   // the inset each explicit padding step publishes past that band.
+  add(avatarGroupRingClassName);
+  for (const classNames of Object.values(avatarGroupOverflowClassName)) {
+    add(classNames);
+  }
+  for (const isClosing of [false, true]) {
+    for (const isCrossFade of [false, true]) {
+      for (const isFading of [false, true]) {
+        for (const isEntrySettled of [false, true]) {
+          add(
+            bottomSheetMotionClassName({
+              isClosing,
+              isCrossFade,
+              isFading,
+              isEntrySettled,
+            }),
+          );
+        }
+      }
+    }
+  }
   add(bottomSheetClearsGrabBarClassName);
   for (const padding of [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10]) {
     add(bottomSheetPastGrabBarClassName(padding));
@@ -2587,9 +2649,14 @@ function familyClassNames() {
   add(interactionOverlayBackgroundImageClassName);
   add(interactionOverlayBackgroundColorClassName);
   add(interactionOverlayPressedBackgroundColorClassName);
+  add(interactionOverlayPressedAlphaClassName);
   // The press paint a row hands down to a box, the layer a coarse pointer
   // keeps under a control for the whole release, and the paint a RadioList row
   // declares for a press the controller leaves unpainted.
+  add(rowPressLayerClassName);
+  add(rowPressImageClassName);
+  add(rowPressOverDividersClassName);
+  add(radioRowPressIndicatorOnlyClassName);
   add(rowPressPaintCheckboxRowClassName);
   add(rowPressPaintRadioRowClassName);
   add(indicatorPressPaintHandDownClassName);
@@ -4228,7 +4295,100 @@ describe('dist/astryx-tailwind.css declarations', () => {
     // The tokenizer's disabled-sheet token and the list's doubled ring classes
     // took it to 2320, so the ceiling keeps its headroom rather than matching
     // the measurement.
-    expect(stylesheet.rules.size).toBeLessThan(2380);
+    // AvatarGroupOverflow's neutral recipe takes the measured count from 2377
+    // to 2380. The menu-row state, trigger suppression and pointer-restored
+    // focus recipes take it to 2383. Keep the exclusive ceiling one rule above
+    // that measurement.
+    // The scoped container reveal utility adds fourteen selector entries.
+    // The ProgressBar fill moves off StyleX into one scoped utility, which
+    // brings two class entries with it: its own, and the zero-progress arm.
+    // That takes the measured count to 2400, so the exclusive ceiling moves
+    // one rule above the new measurement; the old StyleX sheet lost the same
+    // fill's atomics (30 495 B raw, 5 835 B gzip there to 26 427 B / 5 277 B),
+    // a net −244 B gzip across the two sheets.
+    expect(stylesheet.rules.size).toBeLessThan(2401);
+  });
+
+  it('stacks AvatarGroupOverflow paint over a shared neutral image', () => {
+    const property = '--_avatar-overflow-neutral';
+    const neutral = `var(${property})`;
+    const base = avatarGroupOverflowClassName.base.split(' ').filter(name =>
+      name.includes(property),
+    );
+    const states = avatarGroupOverflowClassName.button.split(' ').filter(name =>
+      name.includes(property),
+    );
+    expect(base).toHaveLength(2);
+    expect(states).toHaveLength(3);
+    pressRulesInBase([...base, ...states]);
+    expect(stylesheet.blockOf(base[1])).toContain(
+      `&:where(:not(button)),&:is(button){background-image:${neutral};}`,
+    );
+    expect(stylesheet.ruleFor(base[0])).toBe(
+      `${property}:linear-gradient(var(--color-neutral),var(--color-neutral));`,
+    );
+    const [hover, active, tracked] = states.map(name => stylesheet.blockOf(name));
+    const enabled = ':where(:not(:disabled,[aria-disabled=true]))';
+    expect(hover).toContain('@media(hover:hover)');
+    expect(hover).toContain('&:hover:where(:not(:active,:disabled,[aria-disabled=true]))');
+    expect(hover).toContain(`background-image:linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover)),${neutral};`);
+    expect(active).toContain('@media(hover:hover),not(pointer:coarse)');
+    expect(active).toContain(`&:active${enabled}`);
+    expect(active).toContain(`background-image:linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed)),${neutral};`);
+    expect(tracked).toContain(`&[data-astryx-press]:is([data-astryx-press=on],[data-astryx-press=fading])${enabled}`);
+    expect(tracked).toContain(`background-image:var(--_press-paint-image),${neutral};`);
+    expect(tracked).not.toContain('@media');
+  });
+
+  it('keeps card press paint off the custom properties that set its resting tint', () => {
+    const alpha = interactionOverlayPressedAlphaClassName.split(' ');
+    for (const overlay of [
+      clickableCardOverlayClassName,
+      selectableCardOverlayClassName,
+    ]) {
+      const names = [...new Set([...alpha, ...overlay.split(' ')])];
+      // Inspect emitted declarations; the exact resting and tracked
+      // properties this check needs are required below.
+      const {rules} = pressRulesInBase(
+        names.filter(name => name.includes('[--') && stylesheet.hasRule(name)),
+      );
+      const resting = new Set();
+      const tracked = new Set();
+      for (const [name, rule] of rules) {
+        const properties = name.includes('[data-astryx-press=') ? tracked : resting;
+        rule.walkDecls(/^--/, decl => properties.add(decl.prop));
+      }
+      for (const property of ['--_press-overlay', '--_press-paint', '--_press-paint-image']) {
+        expect(resting.has(property), property).toBe(true);
+      }
+      expect(tracked.has('--astryx-press-alpha')).toBe(true);
+      expect([...tracked].filter(property => resting.has(property))).toEqual([]);
+      for (const state of ['on', 'fading']) {
+        expect(stylesheet.blockOf(`[&[data-astryx-press=${state}]]:after:bg-transparent`)).toContain('background-color:transparent;');
+        expect(stylesheet.blockOf(`[&[data-astryx-press=${state}]]:after:[background-image:var(--_press-paint-image)]`)).toContain('background-image:var(--_press-paint-image);');
+      }
+    }
+  });
+
+  it('keeps the existing selected and inert overlay tie order', () => {
+    const position = name => {
+      const escaped = name.replace(/[^a-zA-Z0-9_-]/g, character => `\\${character}`);
+      const index = sheet.indexOf(`.${escaped}{`);
+      expect(index, name).toBeGreaterThanOrEqual(0);
+      return index;
+    };
+    for (const state of ['on', 'fading']) {
+      const press = `[data-astryx-press=${state}]`;
+      expect(position(`[&[aria-current=page]${press}]:bg-[color:var(--color-neutral)]`)).toBeLessThan(
+        position(`[&${press}${press}]:[background-color:transparent]`),
+      );
+      const image = interactionOverlayBackgroundImageClassName.split(' ').find(name =>
+        name.startsWith(`[&${press}${press}]`),
+      );
+      expect(position(`[&.astryx-complex-selector${press}]:[background-image:none]`)).toBeLessThan(
+        position(image),
+      );
+    }
   });
 
   it('prints a RadioList row’s coarse press arm after its mouse arm', () => {
@@ -4241,6 +4401,25 @@ describe('dist/astryx-tailwind.css declarations', () => {
       );
     expect(positionOf(mouseArm)).toBeGreaterThanOrEqual(0);
     expect(positionOf(coarseArm)).toBeGreaterThan(positionOf(mouseArm));
+  });
+
+  it('prints the avatar overlap and sheet motion declarations', () => {
+    expect(stylesheet.ruleFor('ms-[var(--astryx-avatar-group-overlap)]')).toBe(
+      'margin-inline-start:var(--astryx-avatar-group-overlap);',
+    );
+    expect(
+      stylesheet.ruleFor('[transition-timing-function:var(--ease-exit)]'),
+    ).toBe('transition-timing-function:var(--ease-exit);');
+    expect(
+      stylesheet.blockOf(
+        'pointer-coarse:[&.astryx-bottom-sheet]:[transition-timing-function:cubic-bezier(0.3,0,0.6,0.6)]',
+      ),
+    ).toContain('transition-timing-function:cubic-bezier(0.3,0,0.6,0.6);');
+    expect(
+      stylesheet.blockOf(
+        '[@starting-style]:[&.astryx-bottom-sheet.astryx-bottom-sheet]:[transform:translateY(100%)]',
+      ),
+    ).toContain('transform:translateY(100%);');
   });
 
   it('keeps the scrim takeover pin under prefers-reduced-motion', () => {
@@ -4829,6 +5008,261 @@ describe('dist/astryx-tailwind.css declarations', () => {
     expect(stylesheet.compact).not.toContain(':root{');
     expect(stylesheet.compact).not.toMatch(/--spacing-1:/);
   });
+
+  it('registers one inherited numeric press strength and its 1-to-0 release', () => {
+    const {root} = pressRulesInBase([]);
+    const primitives = [
+      [
+        'property',
+        '--astryx-press-alpha',
+        'syntax:"<number>";inherits:true;initial-value:0;',
+      ],
+      [
+        'keyframes',
+        'astryxPressRelease',
+        'from{--astryx-press-alpha:1;}to{--astryx-press-alpha:0;}',
+      ],
+    ];
+    for (const [name, params, declarations] of primitives) {
+      const matches = [];
+      root.walkAtRules(name, rule => {
+        if (rule.params === params) {
+          matches.push(rule);
+        }
+      });
+      expect(matches, params).toHaveLength(1);
+      const [rule] = matches;
+      expect(rule.parent).toMatchObject({name: 'layer', params: 'astryx-base'});
+      expect(rule.toString().replace(/\s+/g, '')).toBe(
+        `@${name}${params}{${declarations}}`,
+      );
+    }
+  });
+
+  it('only creates the row press layer while held or fading under a coarse pointer', () => {
+    const {root, rules} = pressRulesInBase([rowPressLayerClassName]);
+    const block = stylesheet.blockOf(rowPressLayerClassName);
+    const armed = "&:is([data-astryx-press=on],[data-astryx-press=fading])";
+    const fading = "&[data-astryx-press=fading]";
+    const enabled = ":where(:not(:disabled,[aria-disabled=true]))";
+    expect(block).toContain(`&:where(:not(.${radioRowPressIndicatorOnlyClassName})){${armed}${enabled}{@medianot(pointer:coarse){background-image:var(--_press-paint-image);}@media(pointer:coarse){background-image:none;}}`);
+    expect(block).toContain(`@media(pointer:coarse){${fading}:not(.${rowPressPaintCheckboxRowClassName}){animation-name:none;}${armed}{isolation:isolate;}${armed}{&::before{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-color:var(--color-overlay-pressed);}&${enabled}::before{content:'';}}`);
+    expect(block).toContain("&[data-astryx-press=on]{&::before{opacity:1;}}");
+    const reduce = REDUCED_MOTION_QUERY.replace(/\s+/g, '');
+    const cap = reducedMotionCrossFade.durationMs;
+    expect(block).toContain(`${fading}{&::before{opacity:0;animation-duration:var(--duration-exit);animation-timing-function:var(--ease-exit);animation-fill-mode:both;@media${reduce}{animation-duration:min(var(--duration-exit),${cap}ms);}}&${enabled}::before{animation-name:astryxRowPressRelease;}}`);
+    rules.get(rowPressLayerClassName).walkDecls(declaration => {
+      const context = [];
+      for (let parent = declaration.parent; parent !== rules.get(rowPressLayerClassName); parent = parent.parent) {
+        context.push(parent.selector ?? parent.params);
+      }
+      expect(context.some(selector => selector.includes('data-astryx-press='))).toBe(true);
+      if (declaration.prop !== 'background-image') {
+        expect(context).toContain('(pointer: coarse)');
+      }
+    });
+    const keyframes = [];
+    root.walkAtRules('keyframes', rule => {
+      if (rule.params === 'astryxRowPressRelease') keyframes.push(rule);
+    });
+    expect(keyframes).toHaveLength(1);
+    expect(keyframes[0].parent).toMatchObject({name: 'layer', params: 'astryx-base'});
+    expect(keyframes[0].toString().replace(/\s+/g, '')).toBe('@keyframesastryxRowPressRelease{from{opacity:1;}to{opacity:0;}}');
+  });
+
+  it('keeps row surfaces, divider extensions and indicator ownership in the base layer', () => {
+    pressRulesInBase([
+      rowPressImageClassName, rowPressOverDividersClassName,
+      controlPressHeldClassName, indicatorPressPaintHandDownClassName,
+      radioRowPressIndicatorOnlyClassName, rowPressPaintCheckboxRowClassName,
+    ]);
+    const armed = "&:is([data-astryx-press=on],[data-astryx-press=fading])";
+    const enabled = ":where(:not(:disabled,[aria-disabled=true]))";
+    const image = stylesheet.blockOf(rowPressImageClassName);
+    expect(image).toContain("&:where(:not(:disabled,[aria-disabled=true],[data-astryx-press=on],[data-astryx-press=fading]))");
+    expect(image).toContain('@media(hover:hover){&:where(:not(:active)){&:hover{background-image:linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover));}}}');
+    expect(image).toContain('&:active{@medianot(pointer:coarse){background-image:linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed));}@media(pointer:coarse){background-image:none;}}');
+    const dividers = stylesheet.blockOf(rowPressOverDividersClassName);
+    expect(dividers).toContain('box-shadow:var(--_travelling-surface,none);');
+    expect(dividers).toContain(`&.astryx-list-item:not(:first-child)${enabled}{`);
+    for (const paint of ['var(--color-overlay-hover)', 'var(--color-overlay-pressed)', 'var(--_press-paint)']) {
+      expect(dividers).toContain(`box-shadow:0calc(-1*var(--border-width))00${paint},var(--_travelling-surface,00transparent);`);
+    }
+    expect(dividers).toContain(`@media(pointer:coarse){${armed}{&:not(:first-child){&::before{inset-block-start:calc(-1*var(--border-width));}}&:not(:last-child){&::before{inset-block-end:calc(-1*var(--border-width));}}}}`);
+    expect(stylesheet.blockOf(radioRowPressIndicatorOnlyClassName)).toBe(`background-image:none;@media(pointer:coarse){${armed}{isolation:auto;}${armed}{&${enabled}::before{content:none;}}}`);
+    expect(stylesheet.blockOf(rowPressPaintCheckboxRowClassName)).toBe(`--_checkbox-row-press-paint:none;${armed}{--_checkbox-row-press-paint:var(--_press-paint-image);}`);
+    expect(stylesheet.blockOf(indicatorPressPaintHandDownClassName)).toBe(
+      `${armed}{--_indicator-press-image:var(--_press-paint-image);--_indicator-active-press:transparent;}`,
+    );
+    expect(stylesheet.blockOf(controlPressHeldClassName)).toBe(
+      `@media(pointer:coarse){${armed}{will-change:transform;}}`,
+    );
+  });
+
+  it('declares the press paint and animates only strength on fading', () => {
+    const {rules} = pressRulesInBase(
+      interactionOverlayPressedAlphaClassName.split(' '),
+    );
+    const paint = rules.get(
+      '[--_press-paint:color-mix(in_srgb,var(--color-overlay-pressed)_calc(var(--astryx-press-alpha)*100%),transparent)]',
+    );
+    const mixValues = [];
+    paint.walkDecls('--_press-paint', declaration => {
+      if (declaration.value.startsWith('color-mix(')) {
+        mixValues.push(declaration.value);
+      }
+    });
+    expect(mixValues).toEqual([
+      'color-mix(in srgb,var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),transparent)',
+    ]);
+    expect(
+      stylesheet.ruleFor(
+        '[--_press-paint-image:linear-gradient(var(--_press-paint),var(--_press-paint))]',
+      ),
+    ).toBe(
+      '--_press-paint-image:linear-gradient(var(--_press-paint),var(--_press-paint));',
+    );
+    expect(
+      stylesheet.blockOf('[&[data-astryx-press=on]]:[--astryx-press-alpha:1]'),
+    ).toBe('&[data-astryx-press=on]{--astryx-press-alpha:1;}');
+    expect(
+      stylesheet.blockOf(
+        '[&[data-astryx-press=fading]]:[--astryx-press-alpha:1]',
+      ),
+    ).toBe('&[data-astryx-press=fading]{--astryx-press-alpha:1;}');
+    expect(
+      stylesheet.blockOf(
+        '[&[data-astryx-press=fading]]:[animation-name:astryxPressRelease]',
+      ),
+    ).toBe('&[data-astryx-press=fading]{animation-name:astryxPressRelease;}');
+    expect(
+      stylesheet.blockOf(
+        '[&[data-astryx-press=fading]]:[animation-timing-function:var(--ease-exit)]',
+      ),
+    ).toBe(
+      '&[data-astryx-press=fading]{animation-timing-function:var(--ease-exit);}',
+    );
+    expect(
+      stylesheet.blockOf(
+        '[&[data-astryx-press=fading]]:[animation-fill-mode:both]',
+      ),
+    ).toBe('&[data-astryx-press=fading]{animation-fill-mode:both;}');
+  });
+
+  it('uses the controller’s release clock in the built CSS, including after a theme change', () => {
+    const normalClass =
+      '[&[data-astryx-press=fading]]:[animation-duration:var(--duration-exit)]';
+    const capMs = reducedMotionCrossFade.durationMs;
+    const reducedClass = `[&[data-astryx-press=fading]]:motion-reduce:[animation-duration:min(var(--duration-exit),${capMs}ms)]`;
+    const {rules} = pressRulesInBase([
+      normalClass,
+      reducedClass,
+      switchPressLayerClassName,
+    ]);
+    const normal = rules.get(normalClass);
+    const reduced = rules.get(reducedClass);
+    // Equal specificity: only the reduced duration must come later.
+    expect(reduced.source.start.offset).toBeGreaterThan(
+      normal.source.start.offset,
+    );
+    const normalBlock = stylesheet.blockOf(normalClass);
+    const reducedBlock = stylesheet.blockOf(reducedClass);
+    const query = REDUCED_MOTION_QUERY.replace(/\s+/g, '');
+    expect(normalBlock).toBe(
+      '&[data-astryx-press=fading]{animation-duration:var(--duration-exit);}',
+    );
+    expect(reducedBlock).toBe(
+      `&[data-astryx-press=fading]{@media${query}{animation-duration:min(var(--duration-exit),${capMs}ms);}}`,
+    );
+    expect(stylesheet.blockOf(switchPressLayerClassName)).toContain(
+      `[data-astryx-press='fading']&::before{opacity:0;animation:astryxSwitchPressReleasevar(--duration-exit)var(--ease-exit)both;@media${query}{animation-duration:min(var(--duration-exit),${capMs}ms);}}`,
+    );
+
+    const [, exitToken] = /animation-duration:var\(([^)]+)\)/.exec(normalBlock);
+    const [, reducedToken, cssCap] =
+      /animation-duration:min\(var\(([^)]+)\),([^;]+)\)/.exec(reducedBlock);
+    expect(reducedToken).toBe(exitToken);
+    const dom = new JSDOM(
+      '<style>.quick{--duration-exit:120ms}.slow{--duration-exit:0.333s}</style><div class="quick"></div>',
+    );
+    const element = dom.window.document.querySelector('div');
+    let reducesMotion = false;
+    vi.stubGlobal('window', {
+      matchMedia: media => ({
+        matches: reducesMotion && media === REDUCED_MOTION_QUERY,
+      }),
+    });
+    try {
+      for (const theme of ['quick', 'slow', 'quick']) {
+        element.className = theme;
+        const exit = parseMotionRoleValue(
+          'duration',
+          dom.window.getComputedStyle(element).getPropertyValue(exitToken),
+        );
+        expect(exit).toBe(theme === 'quick' ? 120 : 333);
+        const cap = parseMotionRoleValue('duration', cssCap);
+        reducesMotion = false;
+        expect(pressFadeMs(element)).toBe(exit);
+        reducesMotion = true;
+        expect(pressFadeMs(element)).toBe(Math.min(exit, cap));
+      }
+    } finally {
+      vi.unstubAllGlobals();
+      dom.window.close();
+    }
+  });
+
+  it('gives active priority over hover and tracked press priority over both in the overlay', () => {
+    const enabled = ':where(:not(:disabled,[aria-disabled=true]))';
+    const idle = `${enabled}:where(:not([data-astryx-press=on],[data-astryx-press=fading]))`;
+    for (const [map, property, hoverPaint, activePaint, trackedPaint] of [
+      [
+        interactionOverlayBackgroundColorClassName,
+        'background-color',
+        'var(--color-overlay-hover)',
+        'var(--color-overlay-pressed)',
+        'transparent',
+      ],
+      [
+        interactionOverlayBackgroundImageClassName,
+        'background-image',
+        'linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))',
+        'linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))',
+        'var(--_press-paint-image,linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed)))',
+      ],
+    ]) {
+      const hover = `[@media(hover:hover)]:[&:hover${enabled}]:[${property}:${hoverPaint}]`;
+      const active = `[@media(hover:hover)_and_(not_(pointer:coarse))]:[&:active:hover${idle}]:[${property}:${activePaint}]`;
+      const classNames = map.split(' ');
+      pressRulesInBase(classNames);
+      expect(classNames).toEqual(expect.arrayContaining([hover, active]));
+      expect(stylesheet.blockOf(hover)).toBe(
+        `@media(hover:hover){&:hover${enabled}{${property}:${hoverPaint};}}`,
+      );
+      expect(stylesheet.blockOf(active)).toBe(
+        `@media(hover:hover)and(not(pointer:coarse)){&:active:hover${idle}{${property}:${activePaint};}}`,
+      );
+      // :where() adds no weight. Two pseudo-classes beat hover, and that
+      // selector cannot match a tracked press. The remaining arms have only
+      // one pseudo-class, so the doubled attribute wins over all of them.
+      for (const state of ['on', 'fading']) {
+        const tracked = `&[data-astryx-press=${state}][data-astryx-press=${state}]`;
+        const trackedClass = `[${tracked}]:[${property}:${trackedPaint}]`;
+        expect(classNames).toContain(trackedClass);
+        expect(stylesheet.blockOf(trackedClass)).toBe(
+          `${tracked}{${property}:${trackedPaint};}`,
+        );
+      }
+      // A coarse pointer keeps the reset: no untracked active paint.
+      const coarseReset = `[&:active${enabled}]:pointer-coarse:[${property}:${
+        property === 'background-color' ? 'transparent' : 'none'
+      }]`;
+      expect(classNames).toContain(coarseReset);
+      expect(stylesheet.blockOf(coarseReset)).toContain(
+        `${property}:${property === 'background-color' ? 'transparent' : 'none'};`,
+      );
+    }
+  });
 });
 
 describe('dist/astryx-tailwind.css layer rules', () => {
@@ -4871,11 +5305,11 @@ describe('dist/astryx-tailwind.css layer rules', () => {
     // Motion arms only have to come after the declaration that reads it. A
     // direct `animation-name` arm would also have to come after the `rtl:`
     // variant that mirrors it, and the sheet sorts direction variants last.
-    const readsTheVariable = stylesheet.compact.indexOf(
+    const readsTheVariable = stylesheet.compact.replace(/\\/g, '').indexOf(
       'animation-name:var(--_astryx-layer-enter-animation)',
     );
     expect(readsTheVariable).toBeGreaterThan(-1);
-    expect(stylesheet.compact.indexOf('animation-name:none;')).toBeGreaterThan(
+    expect(stylesheet.compact.replace(/\\/g, '').indexOf('.motion-reduce:[animation-name:none]{')).toBeGreaterThan(
       readsTheVariable,
     );
   });
@@ -4884,8 +5318,8 @@ describe('dist/astryx-tailwind.css layer rules', () => {
     // Both arms are Reduce Motion matches; only the pointer splits them, so
     // the later one in the sheet wins.
     expect(
-      stylesheet.compact.indexOf('animation-name:astryxLayerFadeIn;'),
-    ).toBeGreaterThan(stylesheet.compact.indexOf('animation-name:none;'));
+      stylesheet.compact.replace(/\\/g, '').indexOf('animation-name:astryxLayerFadeIn;'),
+    ).toBeGreaterThan(stylesheet.compact.replace(/\\/g, '').indexOf('.motion-reduce:[animation-name:none]{'));
   });
 
   it('carries the dialog entrance and the dialog state classes', () => {

@@ -5,19 +5,18 @@
  * @input Item with the deprecated `swipeActions`; the swipe layer module,
  *   held until a test releases it, and spied
  * @output Verifies a row given the deprecated `swipeActions` takes the released
- *   row style at once. It renders the layer once its loader has brought it,
+ *   row classes at once. It renders the layer once its loader has brought it,
  *   however long the load takes
  * @position Companion to Item.swipeLayer.test.tsx. Its own file, because the
  *   held module would also hold any import of createSwipe here
  */
 
-import * as stylex from '@stylexjs/stylex';
 import {createElement, type ReactNode} from 'react';
 import {describe, expect, it, vi} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {Item} from './Item';
 import type {SwipeLayerProps} from '../Swipe/swipeHost';
-import {swipeHostStyles} from '../Swipe/swipeHost.stylex';
+import {swipeHostClassName} from '../Swipe/swipeHostClasses';
 import {emulateTouch} from './__tests__/emulateTouch';
 import {swipeLayerLoaded} from './__tests__/swipeLayerLoaded';
 
@@ -46,7 +45,7 @@ vi.mock('../Swipe/SwipeActionsLayer', async importOriginal => {
 });
 
 describe('Item and the deprecated swipe layer (spec:AST-057 DEP-0017)', () => {
-  it('gives a row the deprecated swipeActions the released row style at its first render, before its chunk loads', () => {
+  it('gives a row the deprecated swipeActions the released row classes at its first render, before its chunk loads', () => {
     render(
       <>
         <Item
@@ -63,9 +62,7 @@ describe('Item and the deprecated swipe layer (spec:AST-057 DEP-0017)', () => {
     // The style is there before the layer, so nothing on the page reorders
     // when the chunk arrives.
     expect(deprecated.querySelector('[data-swipe-panel]')).toBeNull();
-    const rootClasses = (stylex.props(swipeHostStyles.root).className ?? '')
-      .split(' ')
-      .filter(Boolean);
+    const rootClasses = swipeHostClassName.split(' ').filter(Boolean);
     expect(rootClasses.length).toBeGreaterThan(0);
     for (const name of rootClasses) {
       expect(deprecated.classList).toContain(name);

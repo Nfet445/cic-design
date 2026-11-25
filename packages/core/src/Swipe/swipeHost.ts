@@ -17,7 +17,6 @@
  */
 
 import type {KeyboardEvent, ReactNode} from 'react';
-import type {StyleXStyles} from '@stylexjs/stylex';
 
 /**
  * How the action looks: ordinary, the one you mean, the dangerous one. Not a
@@ -158,13 +157,13 @@ export interface SwipeRowFacts {
 }
 
 /**
- * What the runtime gives a row it serves. The row's root takes its style: the
+ * What the runtime gives a row it serves. The row's root takes its classes: the
  * travel it moves by, and the touch it leaves the browser. Inside its root, the
  * row renders the layer: the panels and the gesture, which attaches to the root
  * itself. The root forwards its key events into the bridge the layer fills.
  */
 export interface SwipeAttachment {
-  readonly rootStyle: StyleXStyles;
+  readonly rootClassName: string;
   readonly layer: ReactNode;
 }
 

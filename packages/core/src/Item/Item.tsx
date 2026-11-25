@@ -87,16 +87,18 @@ import {
   focusOwnerProps,
   focusOwnerRingClassName,
 } from '../privateAttributes/focusOwner.stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
 import {
   interactionOverlayBackgroundColorClassName,
-  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
 } from '../utils/interactionOverlayClasses';
 import {focusOutlineWithinClassName} from '../utils/focusOutlineClasses';
-import {rowPressLayerStyles} from '../privateAttributes/press.stylex';
+import {
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../privateAttributes/pressClasses';
 import {isCoarsePointer} from '../utils/coarsePointer';
 import {disabledInteractionProps} from '../utils/disabledInteraction';
-import {composeXstyle} from '../utils/xstyle';
+import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   swipeHostOf,
@@ -105,9 +107,9 @@ import {
   type Swipe,
   type SwipeBridge,
 } from '../Swipe/swipeHost';
-// The deprecated path's row style: a row given `swipeActions` takes it from
-// its first render, as released.
-import {swipeHostStyles} from '../Swipe/swipeHost.stylex';
+// The class a swipeable row's root takes: a `swipe` value hands it back from
+// its runtime, and the deprecated path takes it from the row's first render.
+import {swipeHostClassName} from '../Swipe/swipeHostClasses';
 
 // The released loader: the deprecated `swipeActions` load the gesture and the
 // panels the first time a row has them. While the chunk loads the row is
@@ -805,20 +807,14 @@ export function Item({
         }
       : undefined;
 
-  const itemStyles = composeXstyle(
-    [
-      isInteractive ? interactionOverlayStyles.pressedAlpha : undefined,
-      isInteractive ? rowPressLayerStyles.cell : undefined,
-      isInteractive && hasStateFill
-        ? isSelected
-          ? rowPressLayerStyles.cellOnImage
-          : rowPressLayerStyles.cellOnImagePressOnly
-        : undefined,
-      swipeAttachment?.rootStyle,
-      hasDeprecatedSwipe ? swipeHostStyles.root : undefined,
-    ],
-    xstyle,
-  );
+  // Both swipe paths take the same class: a served row from the runtime a
+  // `swipe` value carries, a deprecated row from its first render.
+  const swipeHostClass =
+    swipeAttachment != null || hasDeprecatedSwipe
+      ? swipeHostClassName
+      : undefined;
+
+  const itemStyles = xstyleProps(xstyle);
 
   return (
     <Component
@@ -881,12 +877,16 @@ export function Item({
               isDelegate
                 ? focusOutlineWithinClassName
                 : focusOwnerRingClassName,
-              // A row with a state fill keeps the fill as its background colour,
-              // so its hover and press paint as an image over the fill.
+              // Both state fills keep their hover image over the fill.
               isInteractive &&
-                (hasStateFill
-                  ? interactionOverlayBackgroundImageClassName
-                  : interactionOverlayBackgroundColorClassName),
+                tw(
+                  hasStateFill
+                    ? rowPressImageClassName
+                    : interactionOverlayBackgroundColorClassName,
+                  rowPressLayerClassName,
+                  interactionOverlayPressedAlphaClassName,
+                ),
+              swipeHostClass,
             ),
           },
           itemStyles,

@@ -20,7 +20,7 @@ import {
   vi,
 } from 'vitest';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
-import {layerOnlyWhilePressed} from '../__tests__/pressState';
+import {rulesDeclaredFor} from '../__tests__/pressState';
 import {
   classesOf,
   expectClassSet,
@@ -30,8 +30,8 @@ import {swipeLayerLoaded} from './__tests__/swipeLayerLoaded';
 import userEvent from '@testing-library/user-event';
 import {LinkProvider} from '../Link/LinkProvider';
 import {Item} from './Item';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {rowPressLayerStyles} from '../privateAttributes/press.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
+import {rowPressLayerClassName} from '../privateAttributes/pressClasses';
 import * as stylex from '@stylexjs/stylex';
 
 const mixedXstyleProbe = stylex.create({
@@ -99,28 +99,21 @@ describe('Item', () => {
       />,
     );
     const root = container.firstElementChild as HTMLElement;
-    const internal = stylex.props(
-      interactionOverlayStyles.pressedAlpha,
-      rowPressLayerStyles.cell,
+    expectClassSet(root, {
+      includes: [
+        'consumer-item',
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
+    });
+    // The consumer StyleX rule is unlayered and overrides the library's
+    // layered animation-fill-mode on the same fading host.
+    expect(rulesDeclaredFor(root)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /data-astryx-press="fading".*animation-fill-mode:\s*forwards/,
+        ),
+      ]),
     );
-    const expected = stylex.props(
-      interactionOverlayStyles.pressedAlpha,
-      rowPressLayerStyles.cell,
-      mixedXstyleProbe.conflict,
-    );
-    expect(root).toHaveClass('consumer-item');
-    for (const name of (expected.className ?? '').split(' ').filter(Boolean)) {
-      expect(root).toHaveClass(name);
-    }
-    const removed = (internal.className ?? '')
-      .split(' ')
-      .filter(
-        name => name && !(expected.className ?? '').split(' ').includes(name),
-      );
-    expect(removed.length).toBeGreaterThan(0);
-    for (const name of removed) {
-      expect(root).not.toHaveClass(name);
-    }
   });
 
   it('preserves a mixed list of StyleX, class, and inline xstyle', () => {
@@ -997,14 +990,11 @@ describe('Item', () => {
     }
   });
 
-  it('keeps its touch press layer to a press: on or fading', () => {
+  it('attaches the coarse touch press layer to the action surface', () => {
     render(<Item label="Row" onClick={() => {}} data-testid="row" />);
-    // Under a coarse pointer the row's `::before` layer and its isolation
-    // apply only on a press arm; at rest a caller's own `::before` keeps its
-    // styles.
-    expect(layerOnlyWhilePressed(screen.getByTestId('row'), '::before')).toBe(
-      true,
-    );
+    expectClassSet(screen.getByTestId('row'), {
+      includes: [rowPressLayerClassName],
+    });
   });
 
   it('truncates the label and description to the lines it is given', () => {
@@ -1687,7 +1677,12 @@ describe('swipe', () => {
     const varsRead = (className: string) =>
       new Set(Array.from(className.matchAll(/var\(([^,)]+)/g), m => m[1]));
     const [other, outermost] = entriesOf(row, 'leading');
-    expect(translations(row)).toEqual([]);
+    // The root moves too, by its own class, and reads the same one travel.
+    const [rootTransform] = translations(row);
+    expect(rootTransform).toContain(
+      'translate3d(var(--_item-swipe-travel,0px),0,0)',
+    );
+    expect(varsRead(rootTransform)).toEqual(new Set(['--_item-swipe-travel']));
     const [panelTransform] = translations(panelOf(row, 'leading'));
     expect(panelTransform).toContain(
       'translate3d(calc(-1*var(--_item-swipe-travel,0px)),0,0)',
