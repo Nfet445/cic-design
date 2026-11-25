@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuradiogroup--controlled-selection",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "butter",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "butter",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "closeRequestCount": "0",
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "group": {
+      "role": "group",
+      "ariaLabel": "Sort options",
+      "display": "flex",
+      "flexDirection": "column",
+      "rowGap": "2px",
+      "menuRowGap": "2px",
+      "geometry": {
+        "x": 473.015625,
+        "y": 412,
+        "width": 272,
+        "height": 137.453125
+      }
+    },
+    "rows": [
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Newest first",
+        "color": "rgb(243, 242, 226)",
+        "geometry": {
+          "x": 473.015625,
+          "y": 412,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "true",
+        "text": "Oldest firstUse creation date",
+        "color": "rgb(243, 242, 226)",
+        "geometry": {
+          "x": 473.015625,
+          "y": 454,
+          "width": 272,
+          "height": 53.453125
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Name",
+        "color": "rgb(243, 242, 226)",
+        "geometry": {
+          "x": 473.015625,
+          "y": 509.453125,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "image": {
+    "file": "butter-dark.png",
+    "sha256": "c992049cf281c9a66fa03c0d2e99260605db7f1ff09f91bf7e68c37e06e61284",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "layoutPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenu--sub-menu-header-and-footer",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "size": "md",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "key": "neutral-light-regions",
+    "interaction": "regions",
+    "expanded": true,
+    "activeRow": null,
+    "counters": null
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "browser": "149.0.7827.55",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "media": {
+      "pointerCoarse": false,
+      "forcedColors": false,
+      "reducedMotion": true,
+      "devicePixelRatio": 1
+    },
+    "fonts": "loaded",
+    "horizontalOverflow": false,
+    "activeElement": "Bug",
+    "activeRole": "menuitemcheckbox",
+    "rootMenu": {
+      "box": {
+        "x": 443.015625,
+        "y": 404,
+        "width": 100.125,
+        "height": 120
+      },
+      "backdrop": "#ffffff",
+      "rows": [
+        {
+          "name": "Rename",
+          "haspopup": null,
+          "expanded": null,
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": null,
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Rename",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 447.015625,
+            "y": 408,
+            "width": 92.125,
+            "height": 36
+          }
+        },
+        {
+          "name": "Labels",
+          "haspopup": "dialog",
+          "expanded": "true",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Labels",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 447.015625,
+            "y": 446,
+            "width": 92.125,
+            "height": 36
+          }
+        },
+        {
+          "name": "Delete",
+          "haspopup": null,
+          "expanded": null,
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": null,
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Delete",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 447.015625,
+            "y": 484,
+            "width": 92.125,
+            "height": 36
+          }
+        }
+      ]
+    },
+    "subject": {
+      "name": "Labels",
+      "haspopup": "dialog",
+      "expanded": "true",
+      "controls": "_r_7_",
+      "box": {
+        "x": 447.015625,
+        "y": 446,
+        "width": 92.125,
+        "height": 36
+      }
+    },
+    "flyout": null,
+    "dialog": {
+      "modal": "true",
+      "labelledBy": "_r_9_",
+      "hasField": true,
+      "hasButton": true,
+      "hasMenu": true,
+      "box": {
+        "x": 543.140625,
+        "y": 446,
+        "width": 180,
+        "height": 296
+      }
+    },
+    "counters": null,
+    "settledGeometry": {
+      "stable": true,
+      "boxes": 8
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "neutral-light-regions.png",
+    "sha256": "bd741bbb6741076ce11ccd6886404ae7d4cd7457d21dc5e86c54f4e209e36a76",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "build": true,
+    "noPageErrors": true,
+    "theme": true,
+    "mode": true,
+    "direction": true,
+    "viewport": true,
+    "pointer": true,
+    "forcedColors": true,
+    "reducedMotion": true,
+    "fonts": true,
+    "noHorizontalOverflow": true,
+    "geometrySettled": true,
+    "rootClosed": true,
+    "subjectSemantics": true,
+    "surface": true,
+    "drillIn": true,
+    "flyoutSide": true,
+    "flyoutInViewport": true,
+    "activeRow": true,
+    "rowStates": true,
+    "indicatorMirror": true,
+    "rowGeometry": true,
+    "counters": true
+  },
+  "passed": true
+}

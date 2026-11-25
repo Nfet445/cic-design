@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuradiogroup--controlled-selection",
+    "mode": "dark",
+    "direction": "rtl",
+    "theme": "neutral",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "rtl",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "closeRequestCount": "0",
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "group": {
+      "role": "group",
+      "ariaLabel": "Sort options",
+      "display": "flex",
+      "flexDirection": "column",
+      "rowGap": "2px",
+      "menuRowGap": "2px",
+      "geometry": {
+        "x": 273.984375,
+        "y": 408,
+        "width": 272,
+        "height": 140
+      }
+    },
+    "rows": [
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Newest first",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 408,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "true",
+        "text": "Oldest firstUse creation date",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 450,
+          "width": 272,
+          "height": 56
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Name",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 508,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "image": {
+    "file": "rtl-dark.png",
+    "sha256": "ac12318e37fb12375290725f488ec906142ebc77ab7f3969946152fe8a246759",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "layoutPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenusubmenu--row-states",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "size": "md",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "key": "narrow-light-open",
+    "interaction": "open",
+    "expanded": true,
+    "activeRow": "Copy link",
+    "counters": {
+      "picked": "none",
+      "open": 1,
+      "close": 0
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "browser": "149.0.7827.55",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "media": {
+      "pointerCoarse": false,
+      "forcedColors": false,
+      "reducedMotion": true,
+      "devicePixelRatio": 1
+    },
+    "fonts": "loaded",
+    "horizontalOverflow": false,
+    "activeElement": "Copy link",
+    "activeRole": "menuitem",
+    "rootMenu": {
+      "box": {
+        "x": 16,
+        "y": 68,
+        "width": 288,
+        "height": 254
+      },
+      "backdrop": "#ffffff",
+      "rows": [
+        {
+          "name": "Rename",
+          "haspopup": null,
+          "expanded": null,
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": null,
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Rename",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 72,
+            "width": 280,
+            "height": 36
+          }
+        },
+        {
+          "name": "Share",
+          "haspopup": "menu",
+          "expanded": "true",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Share",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 110,
+            "width": 280,
+            "height": 36
+          }
+        },
+        {
+          "name": "Move toChoose a folder",
+          "haspopup": "menu",
+          "expanded": "false",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Move to",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            },
+            {
+              "text": "Choose a folder",
+              "fontSize": "12px",
+              "color": "#474747",
+              "backdrop": "#ffffff",
+              "contrast": 9.29
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 148,
+            "width": 280,
+            "height": 56
+          }
+        },
+        {
+          "name": "Export",
+          "haspopup": "menu",
+          "expanded": "false",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": null,
+          "spinnerHidden": true,
+          "texts": [
+            {
+              "text": "Export",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 206,
+            "width": 280,
+            "height": 36
+          }
+        },
+        {
+          "name": "Archive",
+          "haspopup": "menu",
+          "expanded": "false",
+          "disabled": "true",
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "default",
+          "opacity": 0.5,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Archive",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 3.98
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 244,
+            "width": 280,
+            "height": 36
+          }
+        },
+        {
+          "name": "Send to every connected workspace, channel, and shared inbox",
+          "haspopup": "menu",
+          "expanded": "false",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Send to every connected ",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 20,
+            "y": 282,
+            "width": 280,
+            "height": 36
+          }
+        }
+      ]
+    },
+    "subject": {
+      "name": "Share",
+      "haspopup": "menu",
+      "expanded": "true",
+      "controls": "_r_8_",
+      "box": {
+        "x": 20,
+        "y": 110,
+        "width": 280,
+        "height": 36
+      }
+    },
+    "flyout": {
+      "box": {
+        "x": 144,
+        "y": 110,
+        "width": 160,
+        "height": 120
+      },
+      "labelledBy": "_r_9_",
+      "label": null,
+      "backdrop": "#ffffff",
+      "rows": [
+        {
+          "name": "Copy link",
+          "haspopup": null,
+          "expanded": null,
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": true,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "solid 2px",
+          "background": "#000000@0.05",
+          "rowAgainstSurface": 1.12,
+          "indicatorTransform": null,
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Copy link",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#f2f2f2",
+              "contrast": 18.76
+            }
+          ],
+          "geometry": {
+            "x": 148,
+            "y": 114,
+            "width": 152,
+            "height": 36
+          }
+        },
+        {
+          "name": "Email",
+          "haspopup": null,
+          "expanded": null,
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": null,
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Email",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 148,
+            "y": 152,
+            "width": 152,
+            "height": 36
+          }
+        },
+        {
+          "name": "Embed",
+          "haspopup": "menu",
+          "expanded": "false",
+          "disabled": null,
+          "tabIndex": "-1",
+          "focused": false,
+          "cursor": "pointer",
+          "opacity": 1,
+          "outline": "none 0px",
+          "background": "#000000@0.00",
+          "rowAgainstSurface": 1,
+          "indicatorTransform": "none",
+          "spinnerHidden": null,
+          "texts": [
+            {
+              "text": "Embed",
+              "fontSize": "14px",
+              "color": "#000000",
+              "backdrop": "#ffffff",
+              "contrast": 21
+            }
+          ],
+          "geometry": {
+            "x": 148,
+            "y": 190,
+            "width": 152,
+            "height": 36
+          }
+        }
+      ]
+    },
+    "dialog": null,
+    "counters": {
+      "picked": "none",
+      "open": 1,
+      "close": 0
+    },
+    "settledGeometry": {
+      "stable": true,
+      "boxes": 12
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-light-open.png",
+    "sha256": "a278fbbba40258e9684ccc2703785bcf1e6d0d5a17baedee182e04ddbf2e432a",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "build": true,
+    "noPageErrors": true,
+    "theme": true,
+    "mode": true,
+    "direction": true,
+    "viewport": true,
+    "pointer": true,
+    "forcedColors": true,
+    "reducedMotion": true,
+    "fonts": true,
+    "noHorizontalOverflow": true,
+    "geometrySettled": true,
+    "rootClosed": true,
+    "subjectSemantics": true,
+    "surface": true,
+    "drillIn": true,
+    "flyoutSide": true,
+    "flyoutInViewport": true,
+    "activeRow": true,
+    "rowStates": true,
+    "indicatorMirror": true,
+    "rowGeometry": true,
+    "counters": true
+  },
+  "passed": true
+}

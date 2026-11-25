@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuradiogroup--controlled-selection",
+    "mode": "light",
+    "direction": "rtl",
+    "theme": "neutral",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "rtl",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "closeRequestCount": "0",
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "group": {
+      "role": "group",
+      "ariaLabel": "Sort options",
+      "display": "flex",
+      "flexDirection": "column",
+      "rowGap": "2px",
+      "menuRowGap": "2px",
+      "geometry": {
+        "x": 273.984375,
+        "y": 408,
+        "width": 272,
+        "height": 140
+      }
+    },
+    "rows": [
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Newest first",
+        "color": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 408,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "true",
+        "text": "Oldest firstUse creation date",
+        "color": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 450,
+          "width": 272,
+          "height": 56
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Name",
+        "color": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 273.984375,
+          "y": 508,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "image": {
+    "file": "rtl-light.png",
+    "sha256": "b00965d0cb8601af28302b4ccda28c3ca11ff856a034b4e6ca2ec25992a457b9",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "layoutPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}
