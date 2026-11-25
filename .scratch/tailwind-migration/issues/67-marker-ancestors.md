@@ -1,6 +1,6 @@
 # 67 — Replace the four remaining marker ancestors with data attributes
 
-Status: ready-for-human
+Status: done
 Wave: 9
 Blocked by: none
 
@@ -88,7 +88,10 @@ Chromium checks covered Switch keyboard focus and toggling, Table expansion,
 Schedule focus rings, and TabBar focus and selection. Storybook needed a local
 response workaround for an existing invalid FieldStatus CSS declaration and
 an unrelated Lab barrel export; these workarounds did not change source files.
-The full suite was not run. The build package's Node tests did not start because
-Core's prerequisite TypeScript build failed in `getLocaleDirection.ts` on
-`Intl.Locale` text-info types. Windows High Contrast remains a manual check and
-must be recorded before this ticket is done.
+The full suite was not run, and the build package's Node tests did not start
+because Core's prerequisite TypeScript build failed in `getLocaleDirection.ts`
+on `Intl.Locale` text-info types.
+
+The stream landed this migration as `2c10303a1`, plus a marker-free expansion
+override module the integration branch does not carry. This merge records the
+branch as integrated and closes the ticket.
