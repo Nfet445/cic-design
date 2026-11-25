@@ -27,6 +27,25 @@ ready for review, and a pull request that breaks one is not merged.
 - Wave order is the map's order. A ticket starts only when everything in its
   `Blocked by:` line is `done`.
 
+## Base on a dirty tree
+
+A parallel worker needs a worktree, but the branch's HEAD can lag the working
+tree that actually builds (uncommitted migration work). Base the worktree on a
+snapshot commit of the tree: HEAD, the index and the files stay untouched.
+
+```sh
+export GIT_INDEX_FILE="/tmp/ticket-snapshot-index.$$"
+git read-tree HEAD
+git add -A
+snap=$(git commit-tree "$(git write-tree)" -p HEAD -m "snapshot: working tree")
+git worktree add "/tmp/ticket-<n>-wt" -b "ticket/<n>-<slug>" "$snap"
+rm "$GIT_INDEX_FILE"
+```
+
+Run it only while no other writer is active in the tree: `git add -A` records
+whatever is there at that moment. A worktree from the built-in agent isolation
+bases on the default branch, not on this snapshot.
+
 ## Definition of done
 
 A ticket is done when all five exist:
@@ -46,7 +65,10 @@ stack size exceeded` inside `@acemir/cssom` on nested rules — so no component
    `packages/core/src/__tests__/classNameAssertions.ts` instead, and say in the
    ticket which assertions moved and why;
 4. a browser check page for the family, with the values it shows recorded in
-   the pull request;
+   the pull request. When the check runs against the docsite, make it a spec
+   under `apps/docsite/e2e/` and run `pnpm test:docsite-browser`; the suite
+   starts the production server itself, and the spec keeps the check after the
+   ticket closes;
 5. a changeset (`component`, patch) and the ticket updated to `done`.
 
 The manual Windows High Contrast check is part of the checklist whenever the
