@@ -8,9 +8,13 @@
  * @position Style primitives; scanned by the Tailwind build
  *
  * The outer wrapper pulls a nested Section out of its parent's container
- * padding and the inner wrapper resets the container variables it publishes,
- * so the pair stay separate: the margin classes read the parent's values, the
- * variable classes overwrite them for this section's own children.
+ * padding and the inner wrapper publishes this section's own padding, so the
+ * pair stay separate: the margin classes read the parent's values, and the
+ * variable classes Section.tsx picks overwrite them for this section's own
+ * children. The inner carries no zeroing class of its own: one class decides
+ * each variable, because a second class setting the same variable would let
+ * stylesheet order decide the inset as soon as another package's sheet
+ * re-emits it.
  *
  * Sizing rides the class-plus-inline-variable path (`--astryx-section-*`), so a
  * consumer's `xstyle` still wins over a `width` prop.
@@ -54,13 +58,7 @@ const NESTED_OUTER_CLASSES = tw(
   'last:mb-[calc(-1*var(--container-padding-block-end,0px))]',
 );
 
-const NESTED_INNER_CLASSES = tw(
-  'h-full',
-  '[--container-padding-inline-start:0px]',
-  '[--container-padding-inline-end:0px]',
-  '[--container-padding-block-start:0px]',
-  '[--container-padding-block-end:0px]',
-);
+const NESTED_INNER_CLASSES = 'h-full';
 
 export interface SectionSizingOptions {
   height?: SizeValue;

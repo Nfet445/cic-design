@@ -163,7 +163,7 @@ describe('Section', () => {
     expect(inner.textContent).toBe('Content');
   });
 
-  it('paints its variant surface, dividers and container reset as classes', () => {
+  it('paints its variant surface, dividers and container padding as classes', () => {
     render(
       <Section data-testid="custom-section" dividers={['top']} variant="muted">
         Content
@@ -180,9 +180,15 @@ describe('Section', () => {
         includes: [
           'bg-[var(--color-background-muted)]',
           '[border-top:1px_solid_var(--color-border)]',
+          '[--container-padding-inline-start:var(--astryx-section-padding-inline-start,var(--astryx-section-padding-inline,var(--_section-padding-propagated,var(--astryx-section-padding,var(--spacing-4)))))]',
+        ],
+        excludes: [
+          'bg-[var(--color-background-surface)]',
+          // A zeroing class here would compete with the padding class above
+          // inside the same element, and another package's sheet re-emitting
+          // it would decide the inset by load order.
           '[--container-padding-inline-start:0px]',
         ],
-        excludes: ['bg-[var(--color-background-surface)]'],
       },
     );
   });
