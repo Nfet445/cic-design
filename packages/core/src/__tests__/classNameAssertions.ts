@@ -175,7 +175,13 @@ export const STYLEX_GZIP_BUDGETS: Record<
   'core' | 'lab' | 'charts' | 'richtext',
   StylexGzipBudget
 > = {
-  core: {stylexGzipBaseline: 42_331, commit: 'f35022021'},
+  core: {
+    stylexGzipBaseline: 42_331,
+    commit: 'f35022021',
+    gzipBudget: 49_146,
+    reason:
+      'the scoped container reveal utility adds 393 B gzip to the Tailwind sheet while removing 689 B from the legacy sheet; the ProgressBar fill moves in as one scoped utility, which together with the fill atomics leaving the legacy sheet is a net −244 B gzip across both',
+  },
   lab: {stylexGzipBaseline: 12_514, commit: 'f35022021'},
   charts: {
     stylexGzipBaseline: 686,

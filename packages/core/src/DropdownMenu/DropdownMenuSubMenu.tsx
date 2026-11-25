@@ -4,7 +4,7 @@
 
 /**
  * @file DropdownMenuSubMenu.tsx
- * @input React, stylex, useLayer (context mode), useListFocus, useMenuHover,
+ * @input React, useLayer (context mode), useListFocus, useMenuHover,
  *   useTypeahead, the shared viewport-safe menu-width resolver, Item, Icon,
  *   Spinner, and DropdownMenu context + item roles
  * @output Exports DropdownMenuSubMenu — a single menu row that reveals a nested
@@ -60,7 +60,6 @@ import React, {
   type ReactNode,
 } from 'react';
 import {createPortal} from 'react-dom';
-import * as stylex from '@stylexjs/stylex';
 import {Icon, renderIconSlot, type IconType} from '../Icon';
 import {Spinner} from '../Spinner';
 import {moveRegionsTab} from './menuRegionStops';
@@ -87,8 +86,8 @@ import {
   RTL_MIRROR_CLASS,
 } from '../utils';
 import {visibleText} from '../utils/accessibleName';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
-import {menuRowStateStyles} from './menuRowState.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
+import {menuRowPaintedStateClassName} from './menuRowStateClasses';
 import {dropdownMenuInlineSizeVar} from './dropdownMenuClasses';
 import {menuPressLitRowClassName} from '../privateAttributes/menuPressLit.stylex';
 import {
@@ -1108,11 +1107,7 @@ export function DropdownMenuSubMenu(
         onClick={handleRowClick}
         onKeyDown={composeEventHandlers(handleTriggerKeyDown, onKeyDown)}
         isDisabled={isDisabled}
-        xstyle={[
-          focusOutlineStyles.focusVisible,
-          menuRowStateStyles.paintedRow,
-          xstyle,
-        ]}
+        xstyle={xstyle}
         {...mergeProps(themeProps('dropdown-menu-item', {size: menuSize}), {
           className: tw(
             dropdownMenuSubMenuTriggerClassName({
@@ -1121,6 +1116,8 @@ export function DropdownMenuSubMenu(
               isOpen,
             }),
             menuPressLitRowClassName,
+            focusOutlineFocusVisibleClassName,
+            menuRowPaintedStateClassName,
             className,
           ),
           style,
@@ -1147,20 +1144,14 @@ export function DropdownMenuSubMenu(
                     data-testid={menuDataTestId}
                     {...menuPress.menuProps}
                     {...surfaceOwnerProps}
-                    {...mergeProps(
-                      stylex.props(
-                        isMenuKeyboardFocused &&
-                          focusOutlineStyles.focusVisible,
-                      ),
-                      {
-                        className: tw(
-                          dropdownMenuSubMenuFrameMenuClassName,
-                          hasOverflow
-                            ? dropdownMenuSubMenuTouchClassName
-                            : dropdownMenuSubMenuTouchPinchClassName,
-                          hasOverflow && dropdownMenuSubMenuScrollClassName,
-                        ),
-                      },
+                    className={tw(
+                      dropdownMenuSubMenuFrameMenuClassName,
+                      isMenuKeyboardFocused &&
+                        focusOutlineFocusVisibleClassName,
+                      hasOverflow
+                        ? dropdownMenuSubMenuTouchClassName
+                        : dropdownMenuSubMenuTouchPinchClassName,
+                      hasOverflow && dropdownMenuSubMenuScrollClassName,
                     )}>
                     {nestedContent}
                   </div>,
@@ -1212,20 +1203,14 @@ export function DropdownMenuSubMenu(
                     data-testid={menuDataTestId}
                     {...menuPress.menuProps}
                     {...surfaceOwnerProps}
-                    {...mergeProps(
-                      stylex.props(
-                        isMenuKeyboardFocused &&
-                          focusOutlineStyles.focusVisible,
-                      ),
-                      {
-                        className: tw(
-                          dropdownMenuSubMenuFrameMenuClassName,
-                          hasOverflow
-                            ? dropdownMenuSubMenuTouchClassName
-                            : dropdownMenuSubMenuTouchPinchClassName,
-                          hasOverflow && dropdownMenuSubMenuScrollClassName,
-                        ),
-                      },
+                    className={tw(
+                      dropdownMenuSubMenuFrameMenuClassName,
+                      isMenuKeyboardFocused &&
+                        focusOutlineFocusVisibleClassName,
+                      hasOverflow
+                        ? dropdownMenuSubMenuTouchClassName
+                        : dropdownMenuSubMenuTouchPinchClassName,
+                      hasOverflow && dropdownMenuSubMenuScrollClassName,
                     )}>
                     {nestedContent}
                   </div>,

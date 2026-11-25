@@ -7,10 +7,11 @@
  *   variants, the indeterminate fill and the marks
  * @position Internal to ProgressBar.
  *
- * The determinate fill stays in `progressBarFill.stylex.ts`: its forced-colors
- * arm has to beat its touch arm, and a class can only win that by sheet order,
- * which Tailwind fixes per variant. Everything else picks one class per
- * property, so two classes here never paint the same declaration.
+ * The determinate fill is one scoped utility, `astryx-progress-fill`,
+ * authored in `tailwind/astryx.input.css`: its forced-colors arm has to beat
+ * its touch arm, which a variant's fixed sheet order cannot express, but a
+ * nested `@media` block inside one utility can. Everything else picks one
+ * class per property, so two classes here never paint the same declaration.
  */
 
 import {tw} from '../utils/tw';
@@ -141,6 +142,27 @@ export const progressBarMarkClassName = tw(
   '[transform:translate(-50%,-50%)]',
   'rtl:[transform:translate(50%,-50%)]',
 );
+
+/**
+ * The determinate fill. Its one declaration group runs under four conditions
+ * at once — the bar's own direction, a coarse pointer, forced colors and
+ * reduced motion — and the forced-colors arm has to outrank the touch arm at
+ * equal specificity. The rule therefore lives in `tailwind/astryx.input.css`
+ * as `@utility astryx-progress-fill`, whose nested `@media` blocks keep
+ * the order; the class here only names it, so the fill needs no StyleX module.
+ *
+ * The filled share itself is still a value, published inline as
+ * `--_progress-bar-fill`; only that rule reads it.
+ */
+export const progressBarFillClassName = 'astryx-progress-fill';
+
+/**
+ * The fill at zero: under a finger it paints nothing (UIKit's alpha 0), so a
+ * bar with no progress has no minimum-width stub. With a mouse the fill is
+ * already slid fully out of the track's clip, so the arm only reaches the
+ * pointer that needs it.
+ */
+export const progressBarEmptyFillClassName = 'pointer-coarse:opacity-0';
 
 /** The boundary that keeps the fill's shape where forced colors replace it. */
 export const progressBarForcedColorsOutlineClassName = tw(

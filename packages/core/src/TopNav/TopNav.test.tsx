@@ -17,6 +17,10 @@ import {expectNativeLinkClicks} from '../hooks/__tests__/menuLinkClicks';
 import {NavHeadingMenu, NavHeadingMenuItem} from '../NavMenu';
 import userEvent from '@testing-library/user-event';
 import {expectClassSet} from '../__tests__/classNameAssertions';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {TopNav} from './TopNav';
 import {TopNavRenderContext} from './TopNavRenderContext';
 import {
@@ -1046,7 +1050,11 @@ describe('TopNavItem', () => {
     // The selected fill is keyed off the attribute, so the class set is the
     // only place the horizontal item's state is decided.
     expectClassSet(item, {
-      includes: topNavItemSelectedClassName().split(' '),
+      includes: [
+        ...topNavItemSelectedClassName().split(' '),
+        ...interactionOverlayBackgroundColorClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
     });
   });
 

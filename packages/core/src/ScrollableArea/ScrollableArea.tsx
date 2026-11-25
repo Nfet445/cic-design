@@ -16,7 +16,6 @@
  */
 
 import type {ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import {
   containerPaddingByEdgeClassName,
@@ -29,7 +28,7 @@ import {
   type ScrollOverscroll,
   type ScrollStickyContainment,
 } from '../hooks/useScrollableArea';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {mergeProps} from '../utils/mergeProps';
 import {themeProps} from '../utils/themeProps';
 import {tw} from '../utils/tw';
@@ -174,8 +173,9 @@ export function ScrollableArea({
   const xStyle = xstyleProps(xstyle);
   const mergedViewportProps = mergeProps(
     themeProps('scrollable-area', {axis}),
-    stylex.props(focusOutlineStyles.focusVisible),
+    undefined,
     tw(
+      focusOutlineFocusVisibleClassName,
       scrollableAreaViewportClassName({
         isFullBleed,
         width,

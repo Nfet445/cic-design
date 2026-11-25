@@ -4,7 +4,7 @@
 
 /**
  * @file ProgressBar.tsx
- * @input Uses React, useId, stylex, progressBarClasses, ProgressBarTouch and
+ * @input Uses React, useId, progressBarClasses, ProgressBarTouch and
  *   resolveMotion
  * @output Exports ProgressBar component, ProgressBarProps, ProgressBarVariant types
  * @position Core implementation; consumed by index.ts
@@ -19,11 +19,10 @@
  */
 
 import {lazy, Suspense, useId, type CSSProperties} from 'react';
-import * as stylex from '@stylexjs/stylex';
 
 import {mergeProps} from '../utils';
 import {tw} from '../utils/tw';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
 import {xstyleProps} from '../utils/xstyle';
@@ -32,6 +31,8 @@ import type {ProgressBarVariantMap} from './index';
 import {useProgressBarTouch} from './ProgressBarTouch';
 import {
   progressBarClassName,
+  progressBarEmptyFillClassName,
+  progressBarFillClassName,
   progressBarHeaderClassName,
   progressBarIndeterminateFillClassName,
   progressBarLabelClassName,
@@ -46,7 +47,6 @@ import {
   progressBarValueLabelDisabledClassName,
   progressBarVariantClassName,
 } from './progressBarClasses';
-import {progressBarFillStyles} from './progressBarFill.stylex';
 import {formatMotionRoleValue} from '../motion/roles';
 import {resolveMotion} from '../motion/resolveMotion';
 import {progressBar} from '../motion/uikit/progressBar';
@@ -383,10 +383,12 @@ export function ProgressBar({
                   themeProps('progress-bar-fill', {variant: fillVariant}),
                   {className: progressBarVariantClassName[fillVariant]},
                 ),
-                stylex.props(
-                  progressBarFillStyles.fill,
-                  percentage === 0 && progressBarFillStyles.fillEmpty,
-                ),
+                {
+                  className: tw(
+                    progressBarFillClassName,
+                    percentage === 0 && progressBarEmptyFillClassName,
+                  ),
+                },
                 fillStyle,
               )}
             />
@@ -414,9 +416,9 @@ export function ProgressBar({
                   variant: fillVariant,
                   placement: mark.isOnFill ? 'fill' : 'track',
                 }),
-                stylex.props(focusOutlineStyles.focusVisible),
                 tw(
                   progressBarMarkClassName,
+                  focusOutlineFocusVisibleClassName,
                   mark.isOnFill
                     ? progressBarMarkOnFillClassName[fillVariant]
                     : isDisabled

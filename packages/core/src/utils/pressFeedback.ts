@@ -9,7 +9,7 @@
  * @output PRESSABLE_ATTRIBUTE, PRESSED_ATTRIBUTE, pressableProps,
  *   pressFadeMs, installPressFeedback, cancelPress and installBoxHold
  * @position The DOM half of the touch press model. usePressFeedback installs
- *   it, and the CSS arms live in interactionOverlay.stylex.ts.
+ *   it; interactionOverlayClasses.ts and the StyleX adapter declare its CSS.
  *
  * SYNC: When modified, update pressGesture.ts, hooks/usePressFeedback.ts,
  * hooks/usePressFeedback.doc.mjs, utils/interactionOverlay.stylex.ts and
@@ -55,8 +55,8 @@ import {
   pressGestureStep,
 } from './pressGesture';
 import {isCoarsePointer, watchCoarsePointer} from './coarsePointer';
-import {reducedMotionFadeConsts} from '../motion/reducedMotion.stylex';
-import {parseMotionRoleValue} from '../motion/roles';
+import {REDUCED_MOTION_QUERY} from '../motion/reducedMotion';
+import {reducedMotionCrossFade} from '../motion/uikit/timing';
 import {readThemeTokens} from '../motion/themeTiming';
 import {isPressHeld} from '../privateAttributes/pressHeld.stylex';
 import {subscribeInput} from './inputStream';
@@ -223,12 +223,8 @@ export function pressFadeMs(element: Element): number {
     readThemeTokens(element, {duration: '--duration-exit'}).ms ?? PRESS_FADE_MS;
   const reduced =
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bound = parseMotionRoleValue(
-    'duration',
-    reducedMotionFadeConsts.duration,
-  );
-  return reduced && bound != null ? Math.min(exit, bound) : exit;
+    window.matchMedia(REDUCED_MOTION_QUERY).matches;
+  return reduced ? Math.min(exit, reducedMotionCrossFade.durationMs) : exit;
 }
 
 /**
@@ -566,7 +562,7 @@ function releasesAtOnce(element: Element): boolean {
     paintsFinePointerPress(element) &&
     !stylesheetDroppedActive() &&
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.matchMedia(REDUCED_MOTION_QUERY).matches
   );
 }
 

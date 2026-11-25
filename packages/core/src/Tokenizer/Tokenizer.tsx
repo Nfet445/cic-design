@@ -1979,14 +1979,12 @@ export function Tokenizer<T extends SearchableItem>({
               status: status?.type,
               disabled: isDisabled ? 'disabled' : null,
             }),
-            stylex.props(
-              // The field keeps the inline field's height for its size step,
-              // as Selector's bottom-sheet trigger does; the sheet's own rows
-              // and search field carry the touch-sized targets.
-            ),
             tw(
               tokenizerRowClassName(false),
               value.length > 0 && tokenizerTokenRowClassName,
+              // The field keeps the inline field's height for its size step,
+              // as Selector's bottom-sheet trigger does; the sheet's own rows
+              // and search field carry the touch-sized targets.
               tokenizerFieldSizeClassName[size],
               fieldInputWrapperClassName({status: status?.type}),
               isDisabled && fieldInputWrapperDisabledClassName,

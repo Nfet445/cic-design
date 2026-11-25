@@ -26,7 +26,6 @@ import React, {
   useState,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {usePopoverInternal} from '../Popover/usePopover';
 import {useMenuHover} from '../hooks/useMenuHover';
 import {useMenuPress} from '../hooks/useMenuPress';
@@ -51,8 +50,10 @@ import {useLinkComponent} from '../Link/useLinkComponent';
 import {isSafeUrl} from '../utils/safeUrl';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {spacingVarNames} from '../theme/tokenVars';
 import {isRenderable} from '../utils/isRenderable';
@@ -328,11 +329,8 @@ export function TopNavMenu({
           aria-controls={`${menuId}-items`}
           {...pressable}
           {...mergeProps(
-            stylex.props(
-              // The strength and the release; the colour is a class below.
-              interactionOverlayStyles.pressedAlpha,
-            ),
             tw(
+              interactionOverlayPressedAlphaClassName,
               navItemClassName(),
               topNavMenuDrawerHeaderClassName(),
               className,
@@ -372,11 +370,8 @@ export function TopNavMenu({
                     item.onClick?.();
                   })}
                   {...mergeProps(
-                    stylex.props(
-                      // The strength and the release; the colour is a class below.
-                      interactionOverlayStyles.pressedAlpha,
-                    ),
                     tw(
+                      interactionOverlayPressedAlphaClassName,
                       navItemClassName(),
                       topNavMenuDrawerItemClassName(),
                       interactionOverlayBackgroundColorClassName,

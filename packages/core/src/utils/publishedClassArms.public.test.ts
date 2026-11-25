@@ -33,6 +33,13 @@ describe('the published class arms', () => {
     );
   });
 
+  it('exports the press alpha arm for a composer that paints elsewhere', () => {
+    expect(typeof utils.interactionOverlayPressedAlphaClassName).toBe('string');
+    expect(core.interactionOverlayPressedAlphaClassName).toBe(
+      utils.interactionOverlayPressedAlphaClassName,
+    );
+  });
+
   it('draws the ring with the longhands the StyleX arm uses', () => {
     const ring = utils.focusOutlineFocusVisibleClassName;
     expect(ring).toContain('[outline-width:0]');

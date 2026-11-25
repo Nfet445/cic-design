@@ -17,6 +17,7 @@ import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {expectClassSet} from '../__tests__/classNameAssertions';
 import {chatFocusRingInsetClassName} from './chatClasses';
 import {ChatMessageList} from './ChatMessageList';
+import {ChatLayout} from './ChatLayout';
 import {Tooltip} from '../Tooltip';
 import {HoverCard} from '../HoverCard';
 
@@ -47,6 +48,17 @@ describe('Astryx-made tab stops draw the shared focus ring', () => {
     expectClassSet(screen.getByRole('log'), {
       includes: [chatFocusRingInsetClassName],
     });
+  });
+
+  it('the composer dock keeps the shared focus offset', () => {
+    render(
+      <ChatLayout composer={<div>Compose here</div>} scrollButton={null}>
+        <p>Hello</p>
+      </ChatLayout>,
+    );
+    const dock = screen.getByText('Compose here').parentElement!.parentElement!;
+    expectAtoms(dock, focusOutlineFocusVisibleClassName.split(' '));
+    expect(dock.classList.contains(chatFocusRingInsetClassName)).toBe(false);
   });
 
   it('the text-only Tooltip trigger', () => {

@@ -42,6 +42,12 @@ const PEOPLE = {
 };
 
 const styles = stylex.create({
+  pressReleaseOverride: {
+    animationFillMode: {
+      default: null,
+      '[data-astryx-press="fading"]': 'forwards',
+    },
+  },
   story: {
     padding: spacingVars['--spacing-8'],
   },
@@ -184,6 +190,23 @@ export default meta;
 type Story = StoryObj<typeof CommentPin>;
 
 export const Default: Story = {};
+
+export const LegacyPressOverride: Story = {
+  tags: ['no-visual'],
+  render: () => {
+    const participants = [{id: 'ada', name: 'Ada Lovelace'}] as const;
+    return (
+      <HStack gap={4}>
+        <CommentPin label="Default release" participants={participants} />
+        <CommentPin
+          label="Legacy release override"
+          participants={participants}
+          xstyle={styles.pressReleaseOverride}
+        />
+      </HStack>
+    );
+  },
+};
 
 export const Grouped: Story = {
   args: {

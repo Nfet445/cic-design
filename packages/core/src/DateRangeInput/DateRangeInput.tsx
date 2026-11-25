@@ -25,7 +25,6 @@ import {
   useRef,
   useTransition,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {
   plainDateFromISO,
   plainDateDiffDays,
@@ -76,7 +75,7 @@ import {useMergedRefs} from '../hooks/useMergedRefs';
 import {useToday} from '../hooks/useToday';
 import {useResolvedRequired} from '../hooks/useResolvedRequired';
 import {themeProps} from '../utils/themeProps';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {useLocale} from '../i18n';
 import type {Locale} from '../i18n/types';
@@ -652,8 +651,8 @@ export function DateRangeInput({
               : t('@astryx.dateInput.openCalendar')
           }
           tabIndex={-1}
-          {...mergeProps(
-            stylex.props(focusOutlineStyles.focusVisible),
+          className={tw(
+            focusOutlineFocusVisibleClassName,
             dateRangeInputIconButtonClassName({
               isDisabled: isEffectivelyDisabled,
             }),
@@ -769,10 +768,12 @@ export function DateRangeInput({
                           selected: isActive ? 'selected' : null,
                           disabled: isPresetDisabled ? 'disabled' : null,
                         }),
-                        stylex.props(focusOutlineStyles.focusVisible),
-                        dateRangeInputPresetButtonClassName({
-                          isDisabled: isPresetDisabled,
-                        }),
+                        tw(
+                          focusOutlineFocusVisibleClassName,
+                          dateRangeInputPresetButtonClassName({
+                            isDisabled: isPresetDisabled,
+                          }),
+                        ),
                       )}>
                       {preset.label}
                     </button>

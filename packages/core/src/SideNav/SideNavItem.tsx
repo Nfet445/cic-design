@@ -42,7 +42,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {Icon, renderIconSlot, type IconType} from '../Icon';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import type {LinkComponentType} from '../Link/types';
@@ -65,8 +64,10 @@ import {
   focusOutlineSuppressedClassName,
   focusOutlineWithinFirstChildClassName,
 } from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   useSideNavCollapse,
@@ -512,12 +513,9 @@ export function SideNavItem({
           selected: isSelected ? 'selected' : null,
           disabled: isDisabled ? 'disabled' : null,
         }),
-        stylex.props(
-          // The strength and the release; the colour is a class below.
-          interactionOverlayStyles.pressedAlpha,
-        ),
         // Spread after `rest`, so keep the caller's class beside these.
         tw(
+          interactionOverlayPressedAlphaClassName,
           navItemClassName(),
           sideNavItemCollapsedSquareClassName(size),
           sideNavItemClassName.collapsedItem,
@@ -653,10 +651,6 @@ export function SideNavItem({
     disabled: isDisabled ? 'disabled' : null,
   });
 
-  const itemStyleArgs = [
-    // The strength and the release; the colour is a class below.
-    interactionOverlayStyles.pressedAlpha,
-  ] as const;
   const rowIndent =
     depth > 0 && sideNavItemIndentClassName(size === 'sm' ? 'sm' : 'md');
   const primaryIndent = depth > 0 && sideNavItemPrimaryIndentClassName();
@@ -682,8 +676,8 @@ export function SideNavItem({
   const rowProps = {
     ...mergeProps(
       itemThemeProps,
-      stylex.props(...itemStyleArgs),
       tw(
+        interactionOverlayPressedAlphaClassName,
         navItemClassName(),
         navItemSizeClassName(size),
         isSelected && navItemSelectedClassName(),
@@ -696,8 +690,8 @@ export function SideNavItem({
   const focusableRowProps = {
     ...mergeProps(
       itemThemeProps,
-      stylex.props(...itemStyleArgs),
       tw(
+        interactionOverlayPressedAlphaClassName,
         navItemClassName(),
         navItemSizeClassName(size),
         isSelected && navItemSelectedClassName(),
@@ -714,8 +708,8 @@ export function SideNavItem({
   const actionsRowProps = {
     ...mergeProps(
       itemThemeProps,
-      stylex.props(...itemStyleArgs),
       tw(
+        interactionOverlayPressedAlphaClassName,
         navItemClassName(),
         navItemSizeClassName(size),
         isSelected && navItemSelectedClassName(),
@@ -790,11 +784,8 @@ export function SideNavItem({
             aria-controls={`${id}-children`}
             {...mergeProps(
               pressable,
-              stylex.props(
-                // The strength and the release; the colour is a class below.
-                interactionOverlayStyles.pressedAlpha,
-              ),
               tw(
+                interactionOverlayPressedAlphaClassName,
                 sideNavItemClassName.toggle,
                 interactionOverlayBackgroundColorClassName,
                 focusOutlineFocusVisibleClassName,

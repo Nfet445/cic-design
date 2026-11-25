@@ -26,6 +26,11 @@ import {getButton, queryButton} from '../__tests__/fastRoleQueries';
 import {expectClassSet} from '../__tests__/classNameAssertions';
 import {DateRangeInput} from './DateRangeInput';
 import type {DateRange, DateRangeInputProps} from './DateRangeInput';
+import {
+  dateRangeInputIconButtonClassName,
+  dateRangeInputPresetButtonClassName,
+} from './dateRangeInputClasses';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {Icon} from '../Icon';
 import {defineTheme} from '../theme/defineTheme';
 import {generateThemeCSS} from '../theme/generateThemeRules';
@@ -1226,5 +1231,59 @@ describe('DateRangeInput range-span forwarding', () => {
 
     fireEvent.click(overCap);
     expect(handleChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('DateRangeInput focus ring classes', () => {
+  it('applies the shared focus ring classes to the calendar icon button and preset buttons', () => {
+    const presets = [
+      {
+        label: 'Last 3 days',
+        getRange: (): DateRange => ({
+          start: '2026-01-08',
+          end: '2026-01-10',
+        }),
+      },
+      {
+        label: 'Last 30 days',
+        getRange: (): DateRange => ({
+          start: '2025-12-12',
+          end: '2026-01-10',
+        }),
+      },
+    ];
+    render(
+      <DateRangeInput
+        label="Reporting period"
+        value={null}
+        onChange={() => {}}
+        maxRangeSpan={7}
+        presets={presets}
+      />,
+    );
+
+    const toggle = getButton('Open calendar');
+    expectClassSet(toggle, {
+      includes: [
+        ...focusOutlineFocusVisibleClassName.split(' '),
+        ...dateRangeInputIconButtonClassName({isDisabled: false}).split(' '),
+      ],
+    });
+
+    fireEvent.click(toggle);
+    const enabledPreset = getButton('Last 3 days');
+    const disabledPreset = getButton('Last 30 days');
+    expectClassSet(enabledPreset, {
+      includes: [
+        ...focusOutlineFocusVisibleClassName.split(' '),
+        ...dateRangeInputPresetButtonClassName({isDisabled: false}).split(' '),
+      ],
+    });
+    expectClassSet(disabledPreset, {
+      includes: [
+        ...focusOutlineFocusVisibleClassName.split(' '),
+        ...dateRangeInputPresetButtonClassName({isDisabled: true}).split(' '),
+      ],
+    });
   });
 });

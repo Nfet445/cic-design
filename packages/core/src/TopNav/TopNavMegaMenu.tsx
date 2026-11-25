@@ -40,7 +40,6 @@ import React, {
   useState,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {isRenderable} from '../utils/isRenderable';
 import {usePopover} from '../Popover/usePopover';
 import {useMenuHover} from '../hooks/useMenuHover';
@@ -54,8 +53,10 @@ import {useTopNavSlot} from './TopNavContext';
 import {useTopNavRenderMode} from './TopNavRenderContext';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 
 import {useMergedRefs} from '../hooks/useMergedRefs';
@@ -411,11 +412,8 @@ function DrawerMegaMenu({
         {...pressable}
         {...mergeProps(
           themeProps('top-nav-mega-menu', {mode: 'drawer'}),
-          stylex.props(
-            // The strength and the release; the colour is a class below.
-            interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            interactionOverlayPressedAlphaClassName,
             navItemClassName(),
             topNavMegaMenuDrawerHeaderClassName(),
             className,

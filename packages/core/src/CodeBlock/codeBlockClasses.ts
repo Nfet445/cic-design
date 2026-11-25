@@ -12,8 +12,6 @@
  * `min-width`/`white-space` pair, the row's grid template, the row's tint and
  * the marker's colour — so each of those is a function that returns the whole
  * class string for its state instead of two classes that could both apply.
- *
- * The viewport's inset focus ring stays in `codeBlockViewportFocusRing.stylex.ts`.
  */
 
 import {tw} from '../utils/tw';
@@ -161,7 +159,7 @@ export const codeBlockCodeClassName = (isWrapped: boolean): string =>
 export const codeBlockCodeNumberedClassName = tw(
   'relative',
   "[&::after]:[content:''] [&::after]:absolute [&::after]:inset-y-0 [&::after]:w-0",
-  '[&::after]:[inset-inline-start:calc(var(--spacing-4)+var(--_codeblock-gutter-width)+var(--spacing-3))]',
+  '[&::after]:[inset-inline-start:calc(var(--spacing-4)_+_var(--_codeblock-gutter-width)+var(--spacing-3))]',
   '[&::after]:border-s-[length:var(--border-width)] [&::after]:border-solid [&::after]:border-s-[color:var(--color-border)]',
   '[&::after]:pointer-events-none',
 );

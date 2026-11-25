@@ -8,16 +8,104 @@
  * @position Local behavior coverage that remains after AST-021 migration.
  */
 
+import * as stylex from '@stylexjs/stylex';
 import {describe, it, expect, vi} from 'vitest';
 import {render, screen, fireEvent} from '@testing-library/react';
 import {SelectableCard} from './SelectableCard';
-import {
-  hasReleaseFade,
-  pressArmsShadowedByDefault,
-} from '../__tests__/pressState';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {expectClassSet} from '../__tests__/classNameAssertions';
 
+const runtimeStylexProps = stylex.props;
+
+const legacyOverrides = stylex.create({
+  root: {color: 'red'},
+  width: (value: string | undefined) => ({minWidth: value}),
+});
+
 describe('SelectableCard', () => {
+  it.each([false, true])(
+    'keeps consumer xstyle and style precedence (disabled: %s)',
+    isDisabled => {
+      const {container, rerender} = render(
+        <SelectableCard
+          label="Card"
+          isSelected={false}
+          onChange={() => {}}
+          isDisabled={isDisabled}
+          width={100}
+          xstyle={[
+            'consumer-class',
+            {'--astryx-card-width': '40px', color: 'red'},
+          ]}
+          style={{color: 'blue'}}>
+          Content
+        </SelectableCard>,
+      );
+      const card = container.firstElementChild as HTMLElement;
+      expect(card.classList.contains('consumer-class')).toBe(true);
+      expect(card.style.getPropertyValue('--astryx-card-width')).toBe('40px');
+      expect(card.style.color).toBe('blue');
+      rerender(
+        <SelectableCard
+          label="Card"
+          isSelected={false}
+          onChange={() => {}}
+          isDisabled={isDisabled}
+          width={100}
+          xstyle={{'--astryx-card-width': undefined}}>
+          Content
+        </SelectableCard>,
+      );
+      expect(card.style.getPropertyValue('--astryx-card-width')).toBe('');
+    },
+  );
+
+  it.each([false, true])(
+    'preserves legacy dynamic tuples (disabled: %s)',
+    isDisabled => {
+      const dynamic = legacyOverrides.width('12rem');
+      const empty = legacyOverrides.width(undefined);
+      const expected = runtimeStylexProps(legacyOverrides.root, dynamic, empty);
+      const {container} = render(
+        <SelectableCard
+          label="Card"
+          isSelected={false}
+          onChange={() => {}}
+          isDisabled={isDisabled}
+          xstyle={[legacyOverrides.root, dynamic, empty]}>
+          Content
+        </SelectableCard>,
+      );
+      const card = container.firstElementChild as HTMLElement;
+      expect(expected.className).toBeTruthy();
+      for (const className of (expected.className ?? '').split(' ')) {
+        expect(card.classList.contains(className)).toBe(true);
+      }
+      expect(card.style.getPropertyValue('--x-minWidth')).toBe('12rem');
+    },
+  );
+
+  it.each([false, true])(
+    'clears the card width through xstyle (disabled: %s)',
+    isDisabled => {
+      const {container} = render(
+        <SelectableCard
+          label="Card"
+          isSelected={false}
+          onChange={() => {}}
+          width={100}
+          isDisabled={isDisabled}
+          xstyle={{'--astryx-card-width': undefined}}>
+          Content
+        </SelectableCard>,
+      );
+      const card = container.firstElementChild as HTMLElement;
+      expect(card.style.getPropertyValue('--astryx-card-width')).toBe('');
+      const alpha = interactionOverlayPressedAlphaClassName.split(' ');
+      expectClassSet(card, isDisabled ? {excludes: alpha} : {includes: alpha});
+    },
+  );
+
   it('renders children', () => {
     render(
       <SelectableCard label="Test" isSelected={false} onChange={() => {}}>
@@ -203,12 +291,12 @@ describe('SelectableCard pressed state (touch)', () => {
     if (card == null) {
       throw new Error('the card carries no pressable marker');
     }
-    expect(hasReleaseFade(card)).toBe(true);
     // The `::after` layer reads the press strength the shared overlay arm owns,
     // and carries the press as its own colour and image, spelled per state so
     // that neither a layered sheet nor a flat one can shadow it.
     expectClassSet(card, {
       includes: [
+        ...interactionOverlayPressedAlphaClassName.split(' '),
         'after:bg-[var(--_press-overlay)]',
         '[&[data-astryx-press=on]]:after:[background-image:var(--_press-paint-image)]',
         '[&[data-astryx-press=fading]]:after:[background-image:var(--_press-paint-image)]',
@@ -216,8 +304,5 @@ describe('SelectableCard pressed state (touch)', () => {
         '[&[data-astryx-press=fading]]:after:bg-transparent',
       ],
     });
-    // In a layered stylesheet a press arm on a custom property the card also
-    // declares without it never applies.
-    expect(pressArmsShadowedByDefault(card)).toEqual([]);
   });
 });

@@ -9,10 +9,8 @@
  * @position BottomSheet style primitives; scanned by the Tailwind build
  *
  * `pointer-events` has two arms in one class set and both may apply in a
- * render, so the function prints one arm at a time. Travel, the exit curve and
- * the transition band are not here: the panel reads its own computed
- * transition to time the end of a motion, so they stay in
- * `bottomSheetPanelMotion.stylex.ts`.
+ * render, so the function prints one arm at a time. Motion classes select
+ * exclusive states where declarations would otherwise compete.
  *
  * The block-start arms below repeat `.astryx-bottom-sheet`, the sheet's own
  * class, so their ancestor compound outranks the single-class layout container
@@ -57,10 +55,61 @@ const SHEET = tw(
   'shadow-[var(--shadow-high)]',
   'outline-none',
   'overflow-hidden',
-  'pb-[calc(env(safe-area-inset-bottom,0px)+var(--_sheet-reserve,48px))]',
-  'mb-[calc(-1*var(--_sheet-reserve,48px))]',
+  'pb-[calc(env(safe-area-inset-bottom,0px)_+_var(--_sheet-reserve,48px))]',
+  'mb-[calc(-1_*_var(--_sheet-reserve,48px))]',
   'will-change-[transform,opacity]',
 );
+
+export function bottomSheetMotionClassName({
+  isClosing,
+  isCrossFade,
+  isFading,
+  isEntrySettled,
+}: {
+  isClosing: boolean;
+  isCrossFade: boolean;
+  isFading: boolean;
+  isEntrySettled: boolean;
+}): string {
+  return tw(
+    '[transition-property:transform,opacity]',
+    isEntrySettled
+      ? '[transition-duration:0.01s]'
+      : isClosing && isCrossFade
+        ? '[transition-duration:0.01s,200ms]'
+        : tw(
+            '[transition-duration:var(--duration-medium)]',
+            'motion-reduce:[&.astryx-bottom-sheet]:[transition-duration:0.01s]',
+            'motion-reduce:pointer-coarse:[&.astryx-bottom-sheet.astryx-bottom-sheet]:[transition-duration:0.01s,200ms]',
+          ),
+    isClosing
+      ? tw(
+          '[transition-timing-function:var(--ease-exit)]',
+          'pointer-coarse:[&.astryx-bottom-sheet]:[transition-timing-function:cubic-bezier(0.3,0,0.6,0.6)]',
+        )
+      : '[transition-timing-function:var(--ease-standard)]',
+    isClosing && !isCrossFade
+      ? tw(
+          '[transform:translateY(100%)]',
+          'motion-reduce:[&.astryx-bottom-sheet]:[transform:translateY(0)]',
+        )
+      : '[transform:translateY(0)]',
+    isFading || (isClosing && isCrossFade)
+      ? 'opacity-0'
+      : tw(
+          'opacity-100',
+          isClosing &&
+            'motion-reduce:pointer-coarse:[&.astryx-bottom-sheet]:opacity-0',
+        ),
+    '[@starting-style]:[&.astryx-bottom-sheet.astryx-bottom-sheet]:[transform:translateY(100%)]',
+    'motion-reduce:[@starting-style]:[&.astryx-bottom-sheet.astryx-bottom-sheet.astryx-bottom-sheet]:[transform:translateY(0)]',
+    '[@starting-style]:[&.astryx-bottom-sheet.astryx-bottom-sheet]:opacity-100',
+    'motion-reduce:pointer-coarse:[@starting-style]:[&.astryx-bottom-sheet.astryx-bottom-sheet.astryx-bottom-sheet]:opacity-0',
+    '[--_sheet-scrim-opacity:initial]',
+    '[--_sheet-scrim-duration:initial]',
+    '[--_sheet-scrim-easing:initial]',
+  );
+}
 
 export interface BottomSheetPanelClassState {
   /** The sheet occupies 'hug' rather than its height budget. */
@@ -77,8 +126,8 @@ export function bottomSheetPanelClassName({
   return tw(
     SHEET,
     isHug
-      ? tw('h-fit', 'max-h-[calc(92dvh+var(--_sheet-reserve,48px))]')
-      : '[height:calc(var(--_sheet-budget)+var(--_sheet-reserve,48px))]',
+      ? tw('h-fit', 'max-h-[calc(92dvh_+_var(--_sheet-reserve,48px))]')
+      : '[height:calc(var(--_sheet-budget)_+_var(--_sheet-reserve,48px))]',
     isInactive ? 'pointer-events-none' : 'pointer-events-auto',
   );
 }

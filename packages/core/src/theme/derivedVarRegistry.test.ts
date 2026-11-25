@@ -391,6 +391,9 @@ const VARS_WITHOUT_DERIVED_MAPPING = new Set([
   // them, so no standard property is the theme's lever.
   '--astryx-markdown-prose-width',
   '--astryx-markdown-block-width',
+  // Markdown computes this per column from the table content and writes it
+  // inline on each header cell; it is not a theme-controlled size.
+  '--astryx-markdown-cell-min-width',
   // The `minWidth` prop writes it and each size class reads it with its own
   // fallback, so no standard property is the theme's lever.
   '--astryx-nav-heading-menu-min-inline-size',

@@ -11,12 +11,12 @@
  *
  * SYNC: When modified, update:
  * - /packages/core/src/hooks/index.ts (export)
- * - containerReveal.stylex.ts (if the style blocks change)
+ * - containerRevealClasses.ts (if the class recipes change)
  */
 
 import {useMemo, type CSSProperties} from 'react';
-import * as stylex from '@stylexjs/stylex';
-import {styles} from './containerReveal.stylex';
+import {containerRevealClasses} from './containerRevealClasses';
+import {tw} from '../utils/tw';
 
 export interface UseContainerRevealOptions {
   /**
@@ -40,10 +40,9 @@ export interface ContainerRevealOptions {
    * out). This is the lever for state a caller owns — a motion gate over a
    * list, a scroll in progress, a row whose menu is open and must stay lit.
    *
-   * `'inactive'` never overrides keyboard focus or a coarse primary pointer:
-   * the container still reveals on :focus-within and stays revealed under a
-   * coarse primary pointer, so it cannot hide content from a keyboard or
-   * touch-first user.
+   * `'inactive'` reveals on :focus-within when the pointer is not hovering,
+   * and stays revealed under a coarse primary pointer. When hover and focus
+   * coincide, the inactive hover state takes precedence.
    */
   forceState?: 'active' | 'inactive';
   /**
@@ -52,9 +51,9 @@ export interface ContainerRevealOptions {
    * nothing painted behind it, which is what keeps a list of rows quiet while
    * the cursor sweeps across it.
    *
-   * Mouse-only, like Tooltip's and HoverCard's `delay`: keyboard focus and
-   * touch reveal immediately. It survives `prefers-reduced-motion` — an intent
-   * gate is timing, not motion.
+   * Mouse-only, like Tooltip's and HoverCard's `delay`: keyboard focus without
+   * hover and touch reveal immediately. It survives `prefers-reduced-motion`
+   * — an intent gate is timing, not motion.
    * @default 0
    */
   hoverDelay?: number;
@@ -109,8 +108,8 @@ const EMPTY = Object.freeze({});
  * Scoped, CSS-only hover/focus reveal for content inside a container.
  *
  * Revealed content stays in the accessibility tree and the tab order. It
- * shows on :focus-within without a delay, and it always shows under a coarse
- * primary pointer.
+ * shows on :focus-within without a delay when the pointer is not hovering,
+ * and it always shows under a coarse primary pointer.
  * Concealed content hides only for a mouse. Motion honors
  * prefers-reduced-motion.
  *
@@ -147,12 +146,17 @@ export function useContainerReveal(
     return {
       getContainerProps: (containerOptions: ContainerRevealOptions = {}) => {
         const {forceState, hoverDelay = 0} = containerOptions;
-        return stylex.props(
-          styles.container,
-          hoverDelay > 0 && styles.hoverDelay(`${hoverDelay}ms`),
-          forceState === 'inactive' && styles.stateInactive,
-          forceState === 'active' && styles.stateActive,
-        );
+        const delayStyle: CSSProperties & {'--_hover-delay': string} = {
+          '--_hover-delay': `${hoverDelay}ms`,
+        };
+        return {
+          className: tw(
+            containerRevealClasses.container,
+            forceState === 'active' && containerRevealClasses.active,
+            forceState === 'inactive' && containerRevealClasses.inactive,
+          ),
+          ...(hoverDelay > 0 ? {style: delayStyle} : {}),
+        };
       },
       getContentRevealProps: (contentOptions: ContentRevealOptions = {}) => {
         const {
@@ -160,21 +164,18 @@ export function useContainerReveal(
           isLayoutPreserved = false,
           forceVisibility,
         } = contentOptions;
-        const style = isRevealInverted
-          ? isLayoutPreserved
-            ? styles.concealLayoutPreserved
-            : styles.conceal
-          : isLayoutPreserved
-            ? styles.revealLayoutPreserved
-            : styles.reveal;
-        return stylex.props(
-          style,
-          forceVisibility === 'shown' && styles.contentShown,
-          forceVisibility === 'hidden' &&
-            (isLayoutPreserved
-              ? styles.contentHiddenLayoutPreserved
-              : styles.contentHidden),
-        );
+        return {
+          className: tw(
+            containerRevealClasses.content,
+            isRevealInverted && containerRevealClasses.inverted,
+            !isRevealInverted &&
+              !isLayoutPreserved &&
+              containerRevealClasses.collapse,
+            forceVisibility === 'shown' && containerRevealClasses.shown,
+            forceVisibility === 'hidden' && containerRevealClasses.hidden,
+            isLayoutPreserved && containerRevealClasses.preserved,
+          ),
+        };
       },
     };
   }, [isEnabled]);

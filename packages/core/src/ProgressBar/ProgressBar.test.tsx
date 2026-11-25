@@ -10,9 +10,6 @@
 import {describe, it, expect, beforeAll, vi} from 'vitest';
 import {render, screen, waitFor} from '@testing-library/react';
 import {ProgressBar} from './ProgressBar';
-import {getForcedColorsRules} from '../__tests__/forcedColors';
-import {readFileSync} from 'node:fs';
-import path from 'node:path';
 import {
   classesOf,
   expectClassSet,
@@ -25,12 +22,11 @@ import {
   registerProgressBarTable,
 } from '../motion/uikit/progressBar';
 import {formatMotionRoleValue, motionRole, motionRoleOf} from '../motion/roles';
-import {
-  REDUCED_MOTION_FADE_QUERY,
-  REDUCED_MOTION_INSTANT_QUERY,
-} from '../motion/reducedMotion';
-import {TOUCH_QUERY} from '../utils/touchQueries';
 import {TOUCH_MIN_FILL_PX} from './ProgressBarTouch';
+import {
+  progressBarEmptyFillClassName,
+  progressBarFillClassName,
+} from './progressBarClasses';
 import {timing} from '../motion/uikit/timing';
 
 // A labeled mark wraps the tick in a lazily-loaded Tooltip (React.lazy +
@@ -277,10 +273,10 @@ describe('ProgressBar', () => {
       // frame mirrors it (100% → −250%) so the bar travels along the reading
       // flow (inline-start → inline-end, i.e. right → left).
       expect(sheet.css).toMatch(
-        /@keyframes astryxProgressBarSlide \{\s*from \{\s*transform: translateX\(-100%\)/,
+        /@keyframes\s+astryxProgressBarSlide\s*\{\s*from\s*\{\s*transform:\s*translateX\(-100%\)/,
       );
       expect(sheet.css).toMatch(
-        /@keyframes astryxProgressBarSlideRtl \{\s*from \{\s*transform: translateX\(100%\)/,
+        /@keyframes\s+astryxProgressBarSlideRtl\s*\{\s*from\s*\{\s*transform:\s*translateX\(100%\)/,
       );
     });
   });
@@ -715,64 +711,57 @@ describe('ProgressBar', () => {
       // A width transition lays out and repaints on the main thread every
       // frame, so it stalls while a script runs; a transform transition runs
       // on the compositor. The fill spans the track and its leading edge sits
-      // at the filled share, mirrored in RTL.
+      // at the filled share, mirrored in RTL. Read from the built sheet: the
+      // fill's class is one scoped utility whose nested blocks a browser
+      // resolves, so the flat declaration map alone does not hold it.
       render(<ProgressBar value={30} label="Progress" />);
       const fill = screen.getByRole('progressbar')
         .firstElementChild as HTMLElement;
-      // The stylesheet's rules, apart and under forced colors.
-      let css = '';
-      let forcedCss = '';
-      const collect = (rules: CSSRuleList, forced: boolean) => {
-        for (const rule of Array.from(rules)) {
-          if ('cssRules' in rule && 'conditionText' in rule) {
-            collect(
-              (rule as CSSMediaRule).cssRules,
-              forced ||
-                /forced-colors:\s*active/.test(
-                  (rule as CSSMediaRule).conditionText,
-                ),
-            );
-          } else if (forced) {
-            forcedCss += rule.cssText + '\n';
-          } else {
-            css += rule.cssText + '\n';
-          }
-        }
-      };
-      for (const sheet of Array.from(document.styleSheets)) {
-        collect(sheet.cssRules, false);
-      }
-      const declarationsIn = (text: string) =>
-        stylexClasses(fill)
-          .flatMap(cls =>
-            Array.from(
-              text.matchAll(new RegExp(`\\.${cls}\\b[^{]*\\{([^}]*)\\}`, 'g')),
-              m => m[1].trim(),
-            ),
-          )
-          .join('\n');
-      const joined = declarationsIn(css);
+      const block = sheet.blockOf(progressBarFillClassName)!;
       expect(fill.style.width).toBe('');
       expect(fill.style.getPropertyValue('--_progress-bar-fill')).toBe('30%');
-      expect(joined).toMatch(/width:\s*100%/);
-      expect(joined).toMatch(/transition-property:\s*transform/);
-      expect(joined).not.toMatch(/transition-property:\s*width/);
-      expect(joined).toMatch(/will-change:\s*transform/);
-      expect(joined).toMatch(
-        /transform:\s*translateX\(calc\(var\(--_progress-bar-fill,\s*0%\) - 100%\)\)/,
+      expect(block).toMatch(/^width:100%/);
+      expect(block).toMatch(/transition-property:transform/);
+      expect(block).toMatch(/will-change:transform/);
+      expect(block).toMatch(
+        /transform:translateX\(calc\(var\(--_progress-bar-fill,0%\)-100%\)\)/,
       );
-      expect(css).toMatch(
-        // The bar's own direction (`:dir(rtl)`), not any RTL ancestor.
-        /:dir\(rtl\)[^{]*\{[^}]*transform:\s*translateX\(calc\(100% - var\(--_progress-bar-fill,\s*0%\)\)\)/,
+      // The bar's own direction (`:dir(rtl)`), not any RTL ancestor.
+      expect(block).toMatch(
+        /&:where\(:dir\(rtl\)\)\{transform:translateX\(calc\(100%-var\(--_progress-bar-fill,0%\)\)\)/,
       );
       // Under forced colors the fill is sized to the value instead, so the
       // track's clip never cuts its CanvasText outline (theme-tokens INV11);
       // the Chromium spec checks the drawn outline.
-      const forced = declarationsIn(forcedCss);
-      expect(forced).toMatch(/width:\s*var\(--_progress-bar-fill,\s*0%\)/);
-      expect(forced).toMatch(/transform:\s*none/);
+      const forced = block.slice(
+        block.indexOf('@media(forced-colors:active)'),
+        block.indexOf('@media(pointer:coarse)and(forced-colors:active)'),
+      );
+      expect(forced).toMatch(/width:var\(--_progress-bar-fill,0%\)/);
+      expect(forced).toMatch(/transform:none/);
       expect(forced).toMatch(/transition-property:\s*width/);
       expect(forced).toMatch(/will-change:\s*auto/);
+    });
+
+    it('paints the determinate fill from a class, not a StyleX atomic rule', () => {
+      // The fill's four conditions (dir, coarse, forced colors, reduced
+      // motion) keep their own order inside one scoped utility, so the fill
+      // needs no StyleX module: its paint is a Core Tailwind class whose rule
+      // sits in `astryx-base` like every other component rule.
+      render(<ProgressBar value={30} label="Progress" />);
+      const fill = screen.getByRole('progressbar')
+        .firstElementChild as HTMLElement;
+      expect(fill.classList.contains(progressBarFillClassName)).toBe(true);
+      expect(stylexClasses(fill)).toEqual([]);
+      // `astryx-progress-bar-fill` is the theme target's own class, shared
+      // with the indeterminate fill; the determinate paint's utility must
+      // not be that name, or it would repaint the sliding segment too.
+      expect(progressBarFillClassName).not.toBe('astryx-progress-bar-fill');
+      const block = sheet.blockOf(progressBarFillClassName);
+      expect(block).toBeDefined();
+      expect(block).toMatch(
+        /transform:translateX\(calc\(var\(--_progress-bar-fill,0%\)-100%\)\)/,
+      );
     });
 
     it('clips the track in indeterminate mode (the sliding fill must not escape)', () => {
@@ -861,168 +850,11 @@ describe('ProgressBar theme target names', () => {
   });
 });
 
-/**
- * The value the browser would give `property` on `el` with this pointer and
- * reduced-motion preference. That is the last rule (in stylesheet order) for
- * one of its classes whose media conditions all hold. StyleX rewrites a key
- * into conditions that negate its later siblings, so this evaluates them
- * rather than matching their text. `@supports` blocks never hold (no engine
- * gate).
- */
-function valueUnder(
-  el: Element,
-  property: string,
-  env: {coarse: boolean; reduce: boolean},
-): string | undefined {
-  const holds = (condition: string): boolean => {
-    const tokens = condition
-      .replace(/\(pointer:\s*coarse\)/g, env.coarse ? ' T ' : ' F ')
-      .replace(
-        /\(prefers-reduced-motion:\s*reduce\)/g,
-        env.reduce ? ' T ' : ' F ',
-      )
-      // A mouse hovers; any other feature is taken as unmet.
-      .replace(/\(hover:\s*hover\)/g, env.coarse ? ' F ' : ' T ')
-      .replace(/\([a-z-]+:[^()]*\)/g, ' F ')
-      .replace(/\(/g, ' ( ')
-      .replace(/\)/g, ' ) ')
-      .trim()
-      .split(/\s+/);
-    let i = 0;
-    const or = (): boolean => {
-      let value = and();
-      while (tokens[i] === 'or') {
-        i += 1;
-        value = and() || value;
-      }
-      return value;
-    };
-    const and = (): boolean => {
-      let value = unary();
-      while (tokens[i] === 'and') {
-        i += 1;
-        value = unary() && value;
-      }
-      return value;
-    };
-    const unary = (): boolean => {
-      const token = tokens[i++];
-      if (token === 'not') {
-        return !unary();
-      }
-      if (token === '(') {
-        const value = or();
-        i += 1; // ')'
-        return value;
-      }
-      if (token === 'T' || token === 'F') {
-        return token === 'T';
-      }
-      throw new Error(`unexpected ${token} in ${condition}`);
-    };
-    return or();
-  };
-  // StyleX raises a conditional rule's specificity by repeating its class,
-  // so the winner is the most specific matching rule, then the last one.
-  let best: {value: string; specificity: number} | undefined;
-  const specificityOf = (selector: string) =>
-    (selector.split(':not(')[0].match(/\./g) ?? []).length;
-  const visit = (rules: CSSRuleList, ok: boolean) => {
-    for (const rule of Array.from(rules)) {
-      if (rule instanceof CSSMediaRule) {
-        visit(
-          rule.cssRules,
-          ok && holds(rule.conditionText ?? rule.media.mediaText),
-        );
-      } else if (rule instanceof CSSSupportsRule) {
-        visit(rule.cssRules, false);
-      } else if (rule instanceof CSSStyleRule) {
-        if (
-          ok &&
-          Array.from(el.classList).some(c =>
-            rule.selectorText.includes(`.${c}`),
-          ) &&
-          rule.style.getPropertyValue(property) !== ''
-        ) {
-          const specificity = specificityOf(rule.selectorText);
-          if (best == null || specificity >= best.specificity) {
-            best = {value: rule.style.getPropertyValue(property), specificity};
-          }
-        }
-      } else if ('cssRules' in rule) {
-        // @layer and other grouping rules hold whatever they wrap.
-        visit((rule as CSSGroupingRule).cssRules, ok);
-      }
-    }
-  };
-  for (const sheet of Array.from(document.styleSheets)) {
-    visit(sheet.cssRules, true);
-  }
-  return best?.value;
-}
-
-/**
- * The declarations the element's classes carry, as `prop: value`. It reads
- * rules at the top level (`media` null), inside `@media <media>`, or inside
- * exactly the nested conditions listed. Those are `@media` texts as they are
- * and `@supports` ones prefixed, in either nesting order.
- */
-function rulesOf(
-  el: Element,
-  media: string | null | ReadonlyArray<string>,
-): string[] {
-  const out: string[] = [];
-  const key = (list: ReadonlyArray<string>) => list.slice().sort().join(' & ');
-  const want = key(
-    media == null ? [] : typeof media === 'string' ? [media] : media,
-  );
-  const visit = (rules: CSSRuleList, conditions: ReadonlyArray<string>) => {
-    for (const rule of Array.from(rules)) {
-      if (rule instanceof CSSMediaRule) {
-        visit(rule.cssRules, [
-          ...conditions,
-          rule.conditionText ?? rule.media.mediaText,
-        ]);
-      } else if (rule instanceof CSSSupportsRule) {
-        visit(rule.cssRules, [
-          ...conditions,
-          `@supports ${rule.conditionText}`,
-        ]);
-      } else if (rule instanceof CSSStyleRule && key(conditions) === want) {
-        if (
-          Array.from(el.classList).some(c =>
-            rule.selectorText.includes(`.${c}`),
-          )
-        ) {
-          for (let i = 0; i < rule.style.length; i += 1) {
-            const prop = rule.style[i];
-            out.push(`${prop}: ${rule.style.getPropertyValue(prop)}`);
-          }
-        }
-      }
-    }
-  };
-  for (const sheet of Array.from(document.styleSheets)) {
-    visit(sheet.cssRules, []);
-  }
-  return out;
-}
-
-const valueOf = (declarations: string[], prop: string) =>
-  declarations
-    .filter(d => d.startsWith(`${prop}:`))
-    .map(d => d.slice(prop.length + 1).trim());
-
 describe('ProgressBar under a finger: UIProgressView', () => {
   const view = progressBar.progressView;
-  // The resolver's touch query, as TOUCH_QUERY spells it: every touch device.
-  const TOUCH = TOUCH_QUERY;
   const fillOf = () =>
     screen.getByRole('progressbar').firstElementChild as HTMLElement;
   const moveOf = () => fillOf().style.getPropertyValue('--_progress-bar-move');
-  // The fill's rule lives in the tiny StyleX exception beside the classes.
-  const source = () =>
-    readFileSync(path.resolve(__dirname, 'progressBarFill.stylex.ts'), 'utf8');
 
   it('styles a mark the minimum fill covers as on the fill', () => {
     // A finger, as the touch presentation resolver reads it, and
@@ -1092,23 +924,38 @@ describe('ProgressBar under a finger: UIProgressView', () => {
     expect(fillOf().style.getPropertyValue('--_progress-bar-curve')).toBe(
       formatMotionRoleValue('curve', progressBar.curves.fill),
     );
-    const touch = {coarse: true, reduce: false};
-    // CSS scales the move by the theme's tempo.
-    expect(valueUnder(fillOf(), 'transition-duration', touch)).toMatch(
-      /^calc\(var\(--_progress-bar-move,\s*0m?s\)\s*\*\s*var\(--_astryx-motion-tempo,\s*1\)\)$/,
+    // CSS scales the move by the theme's tempo. The touch arm is a nested
+    // block of the fill's one scoped utility, so it is read from its block:
+    // jsdom cannot apply a utility's nested `@media` the way a browser does.
+    const block = sheet.blockOf(progressBarFillClassName)!;
+    const coarse = block.slice(
+      block.indexOf('@media(pointer:coarse)'),
+      block.indexOf('@media(forced-colors:active)'),
     );
-    expect(valueUnder(fillOf(), 'transition-timing-function', touch)).toMatch(
-      /^var\(--_progress-bar-curve,\s*linear\)$/,
+    expect(coarse).toMatch(
+      /transition-duration:calc\(var\(--_progress-bar-move,0s\)\*var\(--_astryx-motion-tempo,1\)\)/,
+    );
+    expect(coarse).toMatch(
+      /transition-timing-function:var\(--_progress-bar-curve,linear\)/,
     );
     // No engine gate: the touch query alone decides, on every touch device.
+    // The fill's own rule now lives in the built sheet, so the jsdom scan
+    // alone no longer covers it; the sheet itself must carry no engine gate.
     const css = Array.from(document.querySelectorAll('style'))
       .map(style => style.textContent ?? '')
       .join('\n');
     expect(css).not.toContain('-webkit-touch-callout');
+    expect(block).not.toContain('@supports');
+    expect(block).not.toContain('-webkit-touch-callout');
     // With a mouse or trackpad the theme's tokens still time it.
-    const fine = rulesOf(fillOf(), null);
-    expect(valueOf(fine, 'transition-duration')[0]).toMatch(/^var\(--/);
-    expect(valueOf(fine, 'transition-timing-function')[0]).toMatch(/^var\(--/);
+    expect(block).toMatch(/transition-duration:var\(--duration-medium\)/);
+    expect(block).toMatch(/transition-timing-function:var\(--ease-standard\)/);
+    // The fine-pointer declarations sit outside every block, so they are the
+    // utility's own declarations, not one arm of it.
+    const beforeAnyBlock = block.slice(0, block.indexOf('&'));
+    expect(beforeAnyBlock).toContain(
+      'transition-duration:var(--duration-medium)',
+    );
   });
 
   it('never draws shorter than two track heights above zero, and paints nothing at zero', () => {
@@ -1124,17 +971,13 @@ describe('ProgressBar under a finger: UIProgressView', () => {
     expect(fillOf().style.getPropertyValue('--_progress-bar-min')).toBe(
       `${minimum}px`,
     );
-    // Read from the source. The touch transform sits under a negated StyleX
-    // condition (the forced-colors key after it). The jsdom runtime injects
-    // that only in part; the Chromium spec checks what a browser draws.
-    const compact = source().replace(/\s+/g, '');
-    const fill = compact.slice(compact.indexOf('fill:{'));
-    const transform = fill.slice(
-      fill.indexOf('transform:{'),
-      fill.indexOf('willChange:'),
-    );
-    const coarse = transform.slice(
-      transform.indexOf("'@media(pointer:coarse)':{"),
+    // Read from the built sheet. The touch transform is a nested block of the
+    // fill's one scoped utility, which keeps the forced-colors arm after it,
+    // so both arms exist in the order a browser resolves.
+    const block = sheet.blockOf(progressBarFillClassName)!;
+    const coarse = block.slice(
+      block.indexOf('@media(pointer:coarse)'),
+      block.indexOf('@media(forced-colors:active)'),
     );
     const atLeast =
       'max(var(--_progress-bar-fill,0%),var(--_progress-bar-min,0px))';
@@ -1143,21 +986,25 @@ describe('ProgressBar under a finger: UIProgressView', () => {
     expect(coarse).toContain('calc(100%-var(--_progress-bar-min,0px))');
     // Under forced colors with a finger the sized fill keeps that minimum,
     // and lands at once: sizing is layout, which touch motion never animates.
-    const width = fill.slice(fill.indexOf('width:{'), fill.indexOf('height:'));
-    expect(width).toContain(atLeast);
-    const duration = fill.slice(
-      fill.indexOf('transitionDuration:{'),
-      fill.indexOf('transitionTimingFunction:'),
+    const forced = block.slice(
+      block.indexOf('@media(forced-colors:active)'),
+      block.indexOf('@media(prefers-reduced-motion:reduce)'),
     );
-    expect(duration).toMatch(
-      /'@media\(pointer:coarse\)':\{default:[^}]*'@media\(forced-colors:active\)':'0s'/,
-    );
+    expect(forced).toContain(atLeast);
+    const touchForced = forced.slice(forced.indexOf('@media(pointer:coarse)'));
+    expect(touchForced).toMatch(/transition-duration:0s/);
     // At zero the fill paints nothing under a finger (UIKit's alpha 0)…
     expect(view.emptyFillAlpha).toBe(0);
-    expect(valueOf(rulesOf(fillOf(), TOUCH), 'opacity')).toEqual(['0']);
+    const emptyFill = fillOf();
+    expectClassSet(emptyFill, {
+      includes: [progressBarFillClassName, progressBarEmptyFillClassName],
+    });
+    const zeroOpacity = sheet.blockOf(progressBarEmptyFillClassName);
+    expect(zeroOpacity).toMatch(/opacity:0/);
     // …and is drawn as soon as there is any progress.
     rerender(<ProgressBar value={1} label="Upload" />);
-    expect(valueOf(rulesOf(fillOf(), TOUCH), 'opacity')).toEqual([]);
+    expectClassSet(fillOf(), {includes: [progressBarFillClassName]});
+    expect(classesOf(fillOf())).not.toContain(progressBarEmptyFillClassName);
   });
 
   it('plays the progress table roles, never a literal', () => {
@@ -1168,35 +1015,32 @@ describe('ProgressBar under a finger: UIProgressView', () => {
     expect(motionRoleOf(progressBar.curves.fill)?.id).toBe(
       'progress.curves.fill',
     );
-    const text = source();
-    const fill = text.slice(
-      text.indexOf('  fill: {'),
-      text.indexOf('  fillEmpty: {'),
+    // No arm of the fill names a duration or a curve of its own: the theme's
+    // tokens and the progress table's roles reach it as variables. The only
+    // literals are the zero the reduced-motion and forced-colors arms set,
+    // and the linear the touch curve falls back to.
+    const block = sheet.blockOf(progressBarFillClassName)!;
+    const durations = block.match(/\b\d+(?:\.\d+)?m?s\b/g) ?? [];
+    expect(durations.every(value => value === '0s')).toBe(true);
+    expect(block).not.toMatch(/16px|cubic-bezier/);
+    expect(block.match(/\blinear\b/g)).toHaveLength(1);
+    expect(block).toMatch(
+      /transition-timing-function:var\(--_progress-bar-curve,linear\)/,
     );
-    expect(fill).not.toMatch(/\d+m?s\)'|'linear'|\b16px\b/);
   });
 
-  it('declares 0 s under both shared reduced-motion queries, after the touch key', () => {
-    // The fill's transition-duration declares 0 s under both shared
-    // reduced-motion queries, after the touch key so they win there. Read
-    // from the source: the jsdom runtime injects only some of StyleX's
-    // negated conditions, and the Chromium spec checks what a browser does.
-    const text = source();
-    const fill = text.slice(text.indexOf('  fill: {'));
-    const duration = fill.slice(
-      fill.indexOf('transitionDuration: {'),
-      fill.indexOf('transitionTimingFunction:'),
-    );
-    const keys = [REDUCED_MOTION_INSTANT_QUERY, REDUCED_MOTION_FADE_QUERY].map(
-      query => duration.indexOf(`'@media ${query}':`),
-    );
-    expect(keys.every(index => index >= 0)).toBe(true);
-    expect(duration.indexOf("'@media (pointer: coarse)':")).toBeLessThan(
-      Math.min(...keys),
-    );
-    for (const index of keys) {
-      expect(duration.slice(index).split(',')[0]).toMatch(/'0s'$|\n\s*'0s'$/);
-    }
+  it('declares 0 s under reduced motion, after the touch arm', () => {
+    // The fill's transition-duration declares 0 s under the shared
+    // reduced-motion query, after the touch arm, so it wins there. Read from
+    // the built sheet: the arm is a nested block of the fill's utility, which
+    // jsdom cannot resolve the way a browser does.
+    const block = sheet.blockOf(progressBarFillClassName)!;
+    const touchAt = block.indexOf('@media(pointer:coarse)');
+    const reduceAt = block.indexOf('@media(prefers-reduced-motion:reduce)');
+    expect(touchAt).toBeGreaterThan(-1);
+    expect(reduceAt).toBeGreaterThan(-1);
+    expect(touchAt).toBeLessThan(reduceAt);
+    expect(block.slice(reduceAt)).toMatch(/transition-duration:0s/);
   });
 });
 
@@ -1284,8 +1128,16 @@ describe('ProgressBar under reduced motion: the indeterminate pulse', () => {
 describe('ProgressBar forced colors', () => {
   it('keeps a visible boundary on the status fill', () => {
     render(<ProgressBar value={40} variant="error" label="Upload" />);
-    const css = getForcedColorsRules();
-    expect(css).toContain('outline-style: solid;');
-    expect(css).toContain('outline-color: canvastext;');
+    // Read from the built sheet: the fill's outline is one arm of its scoped
+    // utility, which jsdom cannot resolve as a rule of its own.
+    const block = sheet.blockOf(progressBarFillClassName)!;
+    const forced = block.slice(
+      block.indexOf('@media(forced-colors:active)'),
+      block.indexOf('@media(prefers-reduced-motion:reduce)'),
+    );
+    expect(forced).toContain('outline-style:solid');
+    expect(forced).toContain('outline-color:CanvasText');
+    expect(forced).toContain('outline-width:1px');
+    expect(forced).toContain('outline-offset:-1px');
   });
 });

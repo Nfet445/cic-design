@@ -21,7 +21,6 @@
  */
 
 import {useMemo, useRef, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 // TODO(#264): Lazy-load usePopover so the popover/layer bundle is not
 // eagerly imported when `menu` is not provided. See Text for an example
 // of lazy loading layer resources.
@@ -31,8 +30,10 @@ import {Icon} from '../Icon';
 import {Tooltip} from '../Tooltip';
 import {navItemClassName} from '../NavItem/navItemClasses';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {useSideNavCollapse} from './SideNavCollapseContext';
 import {useLinkComponent} from '../Link/useLinkComponent';
@@ -286,11 +287,8 @@ export function SideNavHeading({
           data-testid={testId}
           {...mergeProps(
             themeProps('side-nav-heading'),
-            stylex.props(
-              // The strength and the release; the colour is a class below.
-              interactionOverlayStyles.pressedAlpha,
-            ),
             tw(
+              interactionOverlayPressedAlphaClassName,
               navItemClassName(),
               sideNavHeadingClassName.collapsedRoot,
               className,
@@ -316,11 +314,8 @@ export function SideNavHeading({
             {...triggerProps}
             {...mergeProps(
               themeProps('side-nav-heading'),
-              stylex.props(
-                // The strength and the release; the colour is a class below.
-                interactionOverlayStyles.pressedAlpha,
-              ),
               tw(
+                interactionOverlayPressedAlphaClassName,
                 navItemClassName(),
                 sideNavHeadingClassName.collapsedRoot,
                 sideNavHeadingClassName.menuTrigger,

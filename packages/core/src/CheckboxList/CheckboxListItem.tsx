@@ -19,15 +19,13 @@
  */
 
 import {use, useCallback, useId, useRef, type ReactNode} from 'react';
-import type {StyleXStyles} from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import {CheckboxInput} from '../CheckboxInput/CheckboxInput';
 import type {CheckboxInputProps} from '../CheckboxInput/CheckboxInput';
 import type {InputStatus} from '../Field/types';
 import {CheckboxRowPressContext} from '../CheckboxInput/CheckboxRowPressContext';
-import {rowPressPaintCheckboxRowClassName} from '../privateAttributes/press.stylex';
+import {rowPressPaintCheckboxRowClassName} from '../privateAttributes/pressClasses';
 import {tw} from '../utils/tw';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
 import {ListItem} from '../List/ListItem';
 import {ListContext} from '../List/ListContext';
 import {CheckboxListContext} from './CheckboxListContext';
@@ -361,18 +359,11 @@ export function CheckboxListItem({
       // it still fires for both direct and delegated (row-surface) clicks.
       interactiveRef={hasRowInteraction ? checkboxRef : undefined}
       aria-busy={isBusy || undefined}
-      xstyle={
-        [
-          // Item's row layer drops the strength's release, and the box paints
-          // at that strength. So the row brings the release back, and the box
-          // fades with the row.
-          rowOwnsPress && interactionOverlayStyles.pressedAlpha,
-          xstyle,
-        ] as StyleXStyles
-      }
+      xstyle={xstyle}
       className={tw(
         checkboxListItemClassName({isSelected: isCheckedRow, className}),
-        // The row's own press paint, which the layer over its box reads.
+        // Keep the host release as well as the row layer's opacity release.
+        // The box reads the host strength.
         rowOwnsPress && rowPressPaintCheckboxRowClassName,
       )}
       style={style}

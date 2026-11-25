@@ -7,11 +7,6 @@
  * @output Utility class strings for the row frame, its marker/content cell,
  *   its slots, its two text lines and the first-line strut
  * @position Style primitives; scanned by the Tailwind build
- *
- * The pressed overlay stays StyleX (`interactionOverlayStyles`): it is the
- * shared press machine, not this row's paint. The row's delegate ring does too
- * (`focusOutlineStyles`), while the owner ring is a class
- * (`focusOwnerRingClassName`).
  */
 
 import {tw} from '../utils/tw';

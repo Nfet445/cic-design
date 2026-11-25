@@ -40,8 +40,7 @@
  */
 
 import {type ReactNode, useCallback, useMemo, useRef, useState} from 'react';
-import * as stylex from '@stylexjs/stylex';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import type {BaseProps} from '../BaseProps';
 import {mergeProps} from '../utils';
 import {xstyleProps} from '../utils/xstyle';
@@ -54,7 +53,6 @@ import {
   chatLayoutBlurLayerClassName,
   chatLayoutDockClassName,
   chatLayoutDockContainerClassName,
-  chatFocusRingInsetClassName,
   chatLayoutDockInnerClassName,
   chatLayoutEmptyStateClassName,
   chatLayoutMessageAreaClassName,
@@ -313,12 +311,9 @@ export function ChatLayout({
           <KeyboardSurfaceContext value={true}>
             <div
               ref={keyboard.composerRef}
-              {...mergeProps(
-                tw(
-                  chatLayoutDockClassName(density),
-                  chatFocusRingInsetClassName,
-                ),
-                stylex.props(focusOutlineStyles.focusVisible),
+              className={tw(
+                chatLayoutDockClassName(density),
+                focusOutlineFocusVisibleClassName,
               )}>
               <div className={chatLayoutDockInnerClassName(density)}>
                 {composer}

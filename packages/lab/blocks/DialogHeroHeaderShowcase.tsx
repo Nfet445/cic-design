@@ -10,18 +10,11 @@
  */
 
 import {useId} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {DialogHeroHeader} from '@astryxdesign/lab';
 import {Button} from '@astryxdesign/core/Button';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Layout, LayoutContent, LayoutFooter} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
-
-const styles = stylex.create({
-  artwork: {
-    display: 'block',
-  },
-});
 
 // The preview stays open: closing would unmount the focused control and drop
 // keyboard focus to the page.
@@ -40,8 +33,7 @@ export default function DialogHeroHeaderShowcase() {
                 width="100%"
                 height="180"
                 preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-                {...stylex.props(styles.artwork)}>
+                aria-hidden="true">
                 <defs>
                   <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#1c2340" />

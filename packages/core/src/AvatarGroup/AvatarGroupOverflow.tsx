@@ -15,7 +15,6 @@
  */
 
 import React, {type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {mergeProps} from '../utils';
 import {tw} from '../utils/tw';
 import {resolveSize} from '../Avatar';
@@ -27,7 +26,7 @@ import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {xstyleProps} from '../utils/xstyle';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   registerEnglishFallback,
@@ -139,14 +138,10 @@ export function AvatarGroupOverflow({
         {...pressable}
         {...mergeProps(
           themeProps('avatar-group-overflow', {size, shape}),
-          stylex.props(
-            // The press tint and the ring are the shared press and ring
-            // machines: their unlayered arms must outrank a layer utility.
-            interactionOverlayStyles.backgroundImageOnNeutral,
-          ),
           tw(
             avatarGroupOverflowClassName.base,
             avatarGroupOverflowClassName.button,
+            interactionOverlayPressedAlphaClassName,
             avatarGroupOverflowClassName.overlap,
             avatarShapeClassName[shape],
             focusOutlineFocusVisibleClassName,

@@ -21,6 +21,6 @@ export const AVATAR_GROUP_OVERLAP_VAR = '--_avatar-group-overlap';
  */
 export const avatarGroupClassName = tw(
   'inline-flex items-center',
-  'ps-[calc(-1*var(--_avatar-group-overlap))]',
+  'ps-[calc(-1_*_var(--_avatar-group-overlap))]',
   'empty:ps-0',
 );

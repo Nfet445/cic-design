@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 /**
- * Serve the prebuilt Tailwind sheet to Storybook as a virtual CSS module.
+ * Serve the Core and Lab Tailwind sheets to Storybook as a virtual CSS module.
  *
  * Stories render from source through the aliases in `main.ts`, so a component
  * whose styles are Tailwind classes carries only class names. The sheet those
@@ -29,11 +29,22 @@ export function astryxTailwindSheet(): Plugin {
   let sheet: Promise<string> | undefined;
 
   function compile(): Promise<string> {
-    sheet ??= import(
-      path.join(rootDir, 'packages/core/scripts/build-css-tailwind.mjs')
-    ).then((module: {buildAstryxTailwindCss: () => Promise<string>}) =>
-      module.buildAstryxTailwindCss(),
-    );
+    const labRoot = path.join(rootDir, 'packages/lab');
+    sheet ??= Promise.all([
+      import(
+        path.join(rootDir, 'packages/core/scripts/build-css-tailwind.mjs')
+      ).then(module => module.buildAstryxTailwindCss()),
+      import(
+        path.join(rootDir, 'packages/build/src/tailwind-stylesheet.mjs')
+      ).then(module =>
+        module.buildTailwindStylesheet({
+          root: labRoot,
+          input: path.join(labRoot, 'tailwind/lab.input.css'),
+          compact: true,
+          banner: 'Astryx Lab Tailwind CSS',
+        }),
+      ),
+    ]).then(sheets => sheets.join('\n'));
     return sheet;
   }
 

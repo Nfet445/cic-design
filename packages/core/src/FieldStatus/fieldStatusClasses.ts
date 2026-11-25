@@ -37,7 +37,7 @@ export const fieldStatusBaseClassName = tw(
  * box stealing the click.
  */
 export const fieldStatusAttachedClassName = tw(
-  '[margin-top:calc(-1*var(--_field-status-overlap,var(--spacing-1-5)))]',
+  '[margin-top:calc(-1_*_var(--_field-status-overlap,var(--spacing-1-5)))]',
   '[padding-block-start:calc(var(--_field-status-overlap,var(--spacing-1-5))+var(--spacing-2))]',
   'px-2 pb-2',
   'rounded-es-[var(--radius-element)] rounded-ee-[var(--radius-element)]',

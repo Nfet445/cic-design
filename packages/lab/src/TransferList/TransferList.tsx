@@ -59,6 +59,7 @@ import {
   transferListEmptyClassName,
   transferListGroupHeadingClassName,
   transferListHeadingClassName,
+  transferListHeaderActionClassName,
   transferListItemClassName,
   transferListPanelBodyClassName,
   transferListPanelClassName,
@@ -70,7 +71,6 @@ import {
   transferListRemoveOnDisabledRowClassName,
   transferListSearchClassName,
 } from './transferListClasses';
-import {transferListHeaderActionStyles} from './transferListOverrides.stylex';
 import {tw} from '../tw';
 
 // A Lucide glyph the shared icon registry does not carry (there is no `add`
@@ -707,7 +707,7 @@ export function TransferList<T extends string = string>({
                 label={t('@astryx.transferList.clear')}
                 size="sm"
                 variant="ghost"
-                xstyle={transferListHeaderActionStyles.base}
+                className={transferListHeaderActionClassName}
                 data-transfer-list-header-action="true"
                 isDisabled={
                   !value.some(
@@ -765,7 +765,7 @@ export function TransferList<T extends string = string>({
                 label={t('@astryx.transferList.addAll')}
                 size="sm"
                 variant="ghost"
-                xstyle={transferListHeaderActionStyles.base}
+                className={transferListHeaderActionClassName}
                 data-transfer-list-header-action="true"
                 isDisabled={
                   !options.some(

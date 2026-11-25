@@ -18,7 +18,6 @@
  */
 
 import React, {useCallback, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import {useTabListContext} from './TabListContext';
 import type {TabListSize} from './TabListContext';
@@ -33,7 +32,7 @@ import {
   tabIconSizeClassName,
   tabIndicatorClassName,
 } from './tabListClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import type {LinkComponentType} from '../Link/types';
@@ -232,12 +231,9 @@ export function Tab({
       themeProps('tab', {
         selected: isSelected ? 'selected' : null,
       }),
-      stylex.props(
-        // The touch press's strength and release live on the tab the
-        // controller writes to; the hover layer inherits and paints it.
-        !isDisabled && interactionOverlayStyles.pressedAlpha,
-      ),
+      // The hover layer inherits the press strength from the tab.
       tw(
+        !isDisabled && interactionOverlayPressedAlphaClassName,
         tabClassName({size, isSelected, isFill}),
         className,
         focusOutlineFocusVisibleClassName,

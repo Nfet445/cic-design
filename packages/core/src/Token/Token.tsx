@@ -18,7 +18,6 @@
  */
 
 import {use, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {Icon} from '../Icon';
 import {mergeProps} from '../utils';
 import {xstyleProps} from '../utils/xstyle';
@@ -32,8 +31,10 @@ import {
   focusOwnerProps,
   focusOwnerRingClassName,
 } from '../privateAttributes/focusOwner.stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {tw} from '../utils/tw';
 import {
   tokenClassName,
@@ -299,9 +300,8 @@ export function Token({
               size,
               disabled: isDisabled ? 'disabled' : null,
             }),
-            // The strength and the release; the paint is a class below.
-            stylex.props(interactionOverlayStyles.pressedAlpha),
             tw(
+              interactionOverlayPressedAlphaClassName,
               tokenClassName({
                 size,
                 color,
@@ -364,9 +364,8 @@ export function Token({
           }),
           // Rings for the token's own button or link only; the remove button
           // rings itself.
-          // The strength and the release; the paint is a class below.
-          stylex.props(interactionOverlayStyles.pressedAlpha),
           tw(
+            interactionOverlayPressedAlphaClassName,
             tokenClassName({
               size,
               color,
@@ -422,9 +421,8 @@ export function Token({
           }),
           // Rings for the token's own button or link only; the remove button
           // rings itself.
-          // The strength and the release; the paint is a class below.
-          stylex.props(interactionOverlayStyles.pressedAlpha),
           tw(
+            interactionOverlayPressedAlphaClassName,
             tokenClassName({
               size,
               color,

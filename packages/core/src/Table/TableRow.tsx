@@ -22,7 +22,11 @@ import {glidingDividerRowClassName} from './glidingDivider';
 import {tableRowClassName} from './tableRowClasses';
 import {TableContext} from './TableContext';
 import {mergeProps} from '../utils';
-import {xstyleProps} from '../utils/xstyle';
+import {
+  legacyXstyleProps,
+  xstyleProps,
+  type AstryxXStyle,
+} from '../utils/xstyle';
 import {tw} from '../utils/tw';
 import {themeProps} from '../utils/themeProps';
 
@@ -32,10 +36,9 @@ export interface TableRowProps extends BaseProps<HTMLTableRowElement> {
   ref?: React.Ref<HTMLTableRowElement>;
   children: ReactNode;
   /**
-   * StyleX styles for layout customization (margins, positioning, sizing).
-   * Must be a `stylex.create()` value — not an inline style object.
+   * Styles for layout customization (margins, positioning, sizing).
    */
-  xstyle?: StyleXStyles[];
+  xstyle?: AstryxXStyle;
   /**
    * Whether this row is the header row. Header rows skip the striped/hover
    * row styling (which is only meant for body rows).
@@ -69,16 +72,27 @@ export interface TableRowProps extends BaseProps<HTMLTableRowElement> {
  * </Table>
  * ```
  */
-export function TableRow({
+type InternalTableRowProps = TableRowProps & {
+  pluginXstyle?: StyleXStyles[];
+};
+
+export function TableRow(props: TableRowProps) {
+  return InternalTableRow(props);
+}
+
+export function InternalTableRow({
   children,
   xstyle,
+  pluginXstyle,
   ref,
   isHeaderRow = false,
   className: incomingClassName,
   style: incomingStyle,
   ...props
-}: TableRowProps) {
+}: InternalTableRowProps) {
   const ctx = use(TableContext);
+  const pluginProps = legacyXstyleProps(...(pluginXstyle ?? []));
+  const consumerProps = xstyleProps(xstyle);
 
   if (!ctx) {
     return (
@@ -87,8 +101,9 @@ export function TableRow({
         {...props}
         {...mergeProps(
           themeProps('table-row'),
-          tw(xstyleProps(xstyle).className, incomingClassName),
-          {...xstyleProps(xstyle).style, ...incomingStyle},
+          pluginProps,
+          tw(consumerProps.className, incomingClassName),
+          {...consumerProps.style, ...incomingStyle},
         )}>
         {children}
       </tr>
@@ -130,8 +145,9 @@ export function TableRow({
             carriesGlide && glidingDividerRowClassName,
           ),
         }),
-        tw(xstyleProps(xstyle).className, incomingClassName),
-        {...xstyleProps(xstyle).style, ...incomingStyle},
+        pluginProps,
+        tw(consumerProps.className, incomingClassName),
+        {...consumerProps.style, ...incomingStyle},
       )}>
       {children}
     </tr>

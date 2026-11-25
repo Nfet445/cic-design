@@ -41,8 +41,7 @@ import type {BaseProps} from '../BaseProps';
 import {ListContext, type ListMarker} from './ListContext';
 import {CheckboxInput} from '../CheckboxInput/CheckboxInput';
 import {mergeProps} from '../utils/mergeProps';
-import type {AstryxXStyle} from '../utils/xstyle';
-import {rowPressLayerStyles} from '../privateAttributes/press.stylex';
+import {rowPressOverDividersClassName} from '../privateAttributes/pressClasses';
 import {Item, servesSwipeActions} from '../Item/Item';
 import {ItemListRowContext} from '../Item/ItemListRowContext';
 import {ItemMarkerColumnsContext} from '../Item/ItemMarkerColumnsContext';
@@ -410,12 +409,7 @@ export function ListItem({
       isSelected={isSelected}
       align={align}
       density={density}
-      xstyle={
-        [
-          hasDividers && isTouchTarget && rowPressLayerStyles.overDividers,
-          xstyle,
-        ] as AstryxXStyle
-      }
+      xstyle={xstyle}
       {...mergeProps(themeProps('list-item'), {
         className: tw(
           listItemRowClassName({
@@ -427,15 +421,14 @@ export function ListItem({
             spansNumberColumns: listStyle === 'decimal' && !usesNumberColumns,
           }),
           travellingRowClassName,
+          hasDividers && isTouchTarget && rowPressOverDividersClassName,
           isRaisedSwipeRow && travellingRaisedSwipeRowClassName,
           // A focused handle rings itself; the row's focus-within ring stays off
           // for it (two rings, and the list clips the row's sides). The arm is
           // its own class, which outranks the shared `:has(:focus-visible)`
           // ring by specificity (privateAttributes/ownRingClasses.ts).
           reorderHandle && reorder?.session.rowStyle,
-          // Under a finger the row takes taps past its own box. It lands here,
-          // not in `xstyle`: Item resolves a list carrying a StyleX value as
-          // StyleX alone, which drops a class.
+          // Under a finger the row takes taps past its own box.
           isTouchTarget && touchHitAreaLayerClassName,
           className,
         ),

@@ -28,7 +28,7 @@ import {
   wrapInTableContextMenu,
 } from './tableContextMenu';
 import {mergeProps} from '../utils';
-import {xstyleProps} from '../utils/xstyle';
+import {legacyXstyleProps, xstyleProps} from '../utils/xstyle';
 import {themeProps} from '../utils/themeProps';
 
 /** Props for TableHeaderCell — `<th>` wrapper with context-aware styling */
@@ -70,15 +70,25 @@ export interface TableHeaderCellProps extends BaseProps<HTMLTableCellElement> {
  * </thead>
  * ```
  */
-export function TableHeaderCell({
+type InternalTableHeaderCellProps = Omit<TableHeaderCellProps, 'scope'> & {
+  scope?: string;
+  pluginXstyle?: StyleXStyles[];
+};
+
+export function TableHeaderCell(props: TableHeaderCellProps) {
+  return InternalTableHeaderCell(props);
+}
+
+export function InternalTableHeaderCell({
   children,
   xstyle,
+  pluginXstyle,
   ref,
   className: incomingClassName,
   style: incomingStyle,
   contextMenuActions,
   ...props
-}: TableHeaderCellProps) {
+}: InternalTableHeaderCellProps) {
   const ctx = useTableContext();
 
   // Header cells always get the bottom divider (separates header from body).
@@ -114,7 +124,10 @@ export function TableHeaderCell({
         mergeProps(themeProps('table-header-cell', {density: ctx?.density}), {
           className: cellClassName,
         }),
-        xstyleProps(xstyle),
+        mergeProps(
+          legacyXstyleProps(...(pluginXstyle ?? [])),
+          xstyleProps(xstyle),
+        ),
         incomingClassName,
         incomingStyle,
       )}>

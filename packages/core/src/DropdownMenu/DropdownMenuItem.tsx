@@ -41,8 +41,8 @@ import {composeEventHandlers, mergeProps} from '../utils';
 import type {BaseProps} from '../BaseProps';
 import {useDropdownMenuContext} from './DropdownMenuContext';
 import {dropdownMenuItemClassName} from './dropdownMenuClasses';
-import {menuRowStateStyles} from './menuRowState.stylex';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {menuRowPaintedStateClassName} from './menuRowStateClasses';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {menuPressLitRowClassName} from '../privateAttributes/menuPressLit.stylex';
 import {tw} from '../utils/tw';
 import {focusMenuItemOnHover} from './menuItemHover';
@@ -240,11 +240,7 @@ export function DropdownMenuItem({
       // the row under the release act.
       draggable={href != null ? false : undefined}
       isDisabled={isDisabled}
-      xstyle={[
-        focusOutlineStyles.focusVisible,
-        menuRowStateStyles.paintedRow,
-        xstyle,
-      ]}
+      xstyle={xstyle}
       {...mergeProps(
         themeProps('dropdown-menu-item', {
           size: menuSize,
@@ -258,6 +254,8 @@ export function DropdownMenuItem({
               size: menuSize,
             }),
             menuPressLitRowClassName,
+            focusOutlineFocusVisibleClassName,
+            menuRowPaintedStateClassName,
             className,
           ),
           style,

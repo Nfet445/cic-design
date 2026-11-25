@@ -71,6 +71,20 @@ export const transferListPanelHeaderClassName = tw(
   '[border-block-end-color:var(--color-border)]',
 );
 
+// Keep the 24px target with an auto height; qualify the reset so Core/Lab sheet order cannot change it.
+export const transferListHeaderActionClassName = tw(
+  '[&.astryx-button]:h-auto',
+  '[&.astryx-button]:min-h-[var(--size-element-sm)]',
+  '[&.astryx-button]:p-0',
+  '[&.astryx-button]:rounded-none',
+  '[&.astryx-button]:[color:var(--color-text-accent)]',
+  '[&.astryx-button]:[text-decoration:none]',
+  '[&.astryx-button:hover:where(:not(:disabled,[aria-disabled=true]))]:[text-decoration:underline]',
+  '[&.astryx-button]:[font-size:var(--text-body-size)]',
+  '[&.astryx-button]:[font-weight:var(--text-body-weight)]',
+  '[&.astryx-button]:[line-height:var(--text-body-leading)]',
+);
+
 export const transferListPanelBodyClassName = tw(
   'p-0',
   '[min-height:var(--transfer-list-panel-min-block-size,12rem)]',

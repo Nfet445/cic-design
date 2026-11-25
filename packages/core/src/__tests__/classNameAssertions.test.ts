@@ -194,11 +194,15 @@ describe('STYLEX_GZIP_BUDGETS', () => {
 
   it('applies the shared factor when a package has no allowance', () => {
     expect(GZIP_BUDGET_FACTOR).toBe(1.15);
-    expect(sheetGzipBudget('core')).toBe(
-      stylexGzipLimit(STYLEX_GZIP_BUDGETS.core.stylexGzipBaseline),
+    expect(STYLEX_GZIP_BUDGETS.lab.gzipBudget).toBeUndefined();
+    expect(sheetGzipBudget('lab')).toBe(
+      stylexGzipLimit(STYLEX_GZIP_BUDGETS.lab.stylexGzipBaseline),
     );
-    expect(sheetGzipBudget('charts')).toBe(
-      STYLEX_GZIP_BUDGETS.charts.gzipBudget,
-    );
+  });
+
+  it('uses each measured allowance instead of the shared factor', () => {
+    for (const name of ['core', 'charts', 'richtext'] as const) {
+      expect(sheetGzipBudget(name)).toBe(STYLEX_GZIP_BUDGETS[name].gzipBudget);
+    }
   });
 });

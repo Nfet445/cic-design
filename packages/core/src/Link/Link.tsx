@@ -17,7 +17,6 @@
  */
 
 import {use, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 
 import {Icon} from '../Icon';
@@ -47,8 +46,10 @@ import {computeTargetAndRel} from './computeTargetAndRel';
 import {useInteractiveRole} from '../hooks/useInteractiveRole';
 import {themeDataAttributes, themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayPressedBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayPressedBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {disabledInteractionProps} from '../utils/disabledInteraction';
 import {
@@ -344,11 +345,8 @@ export function Link({
         aria-label={label || undefined}
         {...mergeProps(
           themeProps('link', {color}),
-          stylex.props(
-            // The strength and the release; the press paint is a class below.
-            !isDisabled && interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            !isDisabled && interactionOverlayPressedAlphaClassName,
             rootClassName,
             className,
             // The system's pressed overlay behind the text; the hover stays
@@ -404,11 +402,8 @@ export function Link({
         tabIndex={isDisabled ? -1 : undefined}
         {...mergeProps(
           themeProps('link', {color}),
-          stylex.props(
-            // The strength and the release; the press paint is a class below.
-            !isDisabled && interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            !isDisabled && interactionOverlayPressedAlphaClassName,
             rootClassName,
             className,
             !isDisabled && interactionOverlayPressedBackgroundColorClassName,

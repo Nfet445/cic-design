@@ -5,8 +5,10 @@
  * @input Reads the radius, duration and ease tokens, and the fill's inline
  *   `--_progress-bar-*` variables
  * @output The determinate fill's rule and its empty arm
- * @position Exception inside ProgressBar: the one rule a Tailwind class cannot
- *   carry.
+ * @position Superseded: kept for comparison until the final integration.
+ *   `progressBarClasses.ts` now names `astryx-progress-fill`, one scoped
+ *   utility in `tailwind/astryx.input.css` whose nested `@media` blocks carry
+ *   the same rule with the same order.
  *
  * The fill paints one declaration group under four conditions at once —
  * `:dir(rtl)`, `pointer: coarse`, `forced-colors: active` and

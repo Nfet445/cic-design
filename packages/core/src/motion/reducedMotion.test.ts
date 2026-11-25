@@ -199,8 +199,8 @@ describe('the CSS side of the policy', () => {
 
   it('every key that splits Reduce Motion by pointer is one of the two constants, spelled exactly', () => {
     const allowed = new Set<string>([
-      reducedMotionKeys.fade,
-      reducedMotionKeys.instant,
+      `@media ${REDUCED_MOTION_FADE_QUERY}`,
+      `@media ${REDUCED_MOTION_INSTANT_QUERY}`,
     ]);
     const root = resolve(__dirname, '..');
     const offenders: string[] = [];

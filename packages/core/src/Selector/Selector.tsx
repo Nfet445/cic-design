@@ -32,7 +32,6 @@ import React, {
   useTransition,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {useTooltip} from '../Tooltip';
 import {Icon, renderIconSlot, type IconType} from '../Icon';
 import {useIndicator} from '../Indicator';
@@ -109,8 +108,10 @@ import {
   focusOwnerProps,
   focusOwnerRingClassName,
 } from '../privateAttributes/focusOwner.stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {inputGroupItemProps} from '../InputGroup/groupStyles';
@@ -121,7 +122,7 @@ import {VisuallyHidden} from '../VisuallyHidden';
 import type {AdaptivePresentation} from '../hooks/useAdaptivePresentation';
 import {SelectorBottomSheet} from './SelectorBottomSheet';
 import {useSelectorPresentation} from './useSelectorPresentation';
-import {selectorPresentationStyles} from './selectorPresentation.stylex';
+import {selectorPointerRestoredFocusClassName} from './selectorPresentationClasses';
 import {
   SELECTOR_ROW_CONTENT_CLASS,
   SELECTOR_ROW_MARK_COLUMN_CLASS,
@@ -1861,11 +1862,6 @@ export function Selector<T extends SelectorOptionType>(
             disabled: isDisabled ? 'disabled' : null,
             readonly: isEffectivelyReadOnly ? 'readonly' : null,
           }),
-          stylex.props(
-            variant !== 'input' && interactionOverlayStyles.pressedAlpha,
-            surface.isTriggerFocusRingSuppressed &&
-              selectorPresentationStyles.pointerRestoredFocus,
-          ),
           tw(
             selectorTriggerClassName({
               variant,
@@ -1887,9 +1883,11 @@ export function Selector<T extends SelectorOptionType>(
               !surface.isTriggerFocusRingSuppressed &&
               fieldInputWrapperFocusScopeClassName.direct,
             controlClassName,
-            // The hover and press paint; its strength and release stay the
-            // StyleX arm above.
+            // The hover and press paint, its strength and its release.
             variant !== 'input' && interactionOverlayBackgroundImageClassName,
+            variant !== 'input' && interactionOverlayPressedAlphaClassName,
+            surface.isTriggerFocusRingSuppressed &&
+              selectorPointerRestoredFocusClassName,
             // A grouped trigger takes the group's row height; its own size
             // stops asserting one, as `triggerInGroup` did when both were
             // StyleX declarations in one sheet.

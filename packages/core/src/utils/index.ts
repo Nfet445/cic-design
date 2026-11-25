@@ -140,4 +140,7 @@ export type {AstryxXStyle, XStyleProps} from './xstyle';
 export {interactionOverlayStyles} from './interactionOverlay.stylex';
 // The same overlay as a class arm, for a surface that paints its own press
 // without StyleX.
-export {interactionOverlayBackgroundImageClassName} from './interactionOverlayClasses';
+export {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from './interactionOverlayClasses';

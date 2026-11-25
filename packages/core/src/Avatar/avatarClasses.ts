@@ -8,11 +8,8 @@
  *   its image and fallback, its interactive reset and its status slot
  * @position Style primitives; scanned by the Tailwind build
  *
- * The group's ring and overlap stay StyleX (`avatarGroupRing.stylex.ts`): a
- * group's step is a declaration AvatarGroup reads back, and the ring has to
- * outrank the avatar's own border. The size, the initials and the status
- * offset are per-instance numbers, so they ride four inline custom properties
- * that these classes read.
+ * The size, initials, status inset and group overlap are per-instance values
+ * carried by inline custom properties that these classes read.
  */
 
 import {tw} from '../utils/tw';
@@ -23,6 +20,7 @@ export const avatarVars = {
   initialsSize: '--astryx-avatar-initials-size',
   initials: '--astryx-avatar-initials',
   statusInset: '--astryx-avatar-status-inset',
+  groupOverlap: '--astryx-avatar-group-overlap',
 } as const;
 
 /**
@@ -46,6 +44,16 @@ export const avatarRootClassName = tw(
   'relative inline-flex shrink-0',
   'rounded-[var(--_avatar-radius)]',
   'size-[var(--astryx-avatar-size)]',
+);
+
+// A grouped interactive avatar's reset also paints the border and background.
+export const avatarGroupRingClassName = tw(
+  '[&.astryx-avatar]:border-2',
+  '[&.astryx-avatar]:border-solid',
+  '[&.astryx-avatar]:border-[color:var(--color-background-surface)]',
+  '[&.astryx-avatar]:bg-[var(--color-background-surface)]',
+  '[&.astryx-avatar]:box-content',
+  'ms-[var(--astryx-avatar-group-overlap)]',
 );
 
 /**

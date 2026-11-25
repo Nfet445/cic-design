@@ -49,7 +49,7 @@ import {defineTheme} from '../theme/defineTheme';
 import {Theme} from '../theme/Theme';
 import {generateThemeCSS} from '../theme/generateThemeRules';
 import {colorVars, spacingVars} from '../theme/tokens.stylex';
-import {selectorPresentationStyles} from './selectorPresentation.stylex';
+import {selectorPointerRestoredFocusClassName} from './selectorPresentationClasses';
 import {
   SELECTOR_ROW_DISABLED_CLASS,
   SELECTOR_ROW_MARK_COLUMN_CLASS,
@@ -366,7 +366,7 @@ describe('Selector', () => {
     trigger.focus();
     expect(trigger).toHaveFocus();
     expect(trigger.parentElement).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
+      selectorPointerRestoredFocusClassName,
     );
   });
 
@@ -403,9 +403,7 @@ describe('Selector', () => {
       .className!.split(' ')
       .pop()!;
     const wrapper = screen.getByRole('combobox').parentElement!;
-    expect(wrapper).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
-    );
+    expect(wrapper).toHaveClass(selectorPointerRestoredFocusClassName);
     expect(wrapper).not.toHaveClass(ring);
   });
 
@@ -4555,7 +4553,7 @@ describe('Selector popup theme target', () => {
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(trigger.parentElement).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
+      selectorPointerRestoredFocusClassName,
     );
   });
 });

@@ -60,7 +60,6 @@ import {
 } from 'react';
 import {flushSync} from 'react-dom';
 import {moveFocusLeftBehind, noteFocusWithin} from '../utils/focusReturn';
-import * as stylex from '@stylexjs/stylex';
 import {BottomSheet} from '../BottomSheet';
 import {Button} from '../Button';
 import {useCalendarConstraints} from '../Calendar';
@@ -88,7 +87,6 @@ import {Spinner} from '../Spinner';
 import {useTooltip} from '../Tooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {
-  focusOutlineStyles,
   getInputARIA,
   isImeKeyEvent,
   mergeProps,
@@ -107,8 +105,10 @@ import {
 } from '../utils/calendarSystem';
 import {formatCalendarDateText} from '../utils/calendarDateParser';
 import {chainEventHandlers} from '../utils/chainEventHandlers';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {normalizeDayOfWeek} from '../utils/dateTypes';
 import {getWeekdayHeaders} from '../Calendar/getWeekdayHeaderNames';
@@ -703,17 +703,11 @@ export function TouchDateField({
           // withdrawing one is not.
           data-title="month-year"
           {...pressable}
-          {...mergeProps(
-            stylex.props(
-              interactionOverlayStyles.pressedAlpha,
-              focusOutlineStyles.focusVisible,
-            ),
-            // The hover and press colour; its strength and release stay the
-            // StyleX arm above.
-            tw(
-              touchDateTitleClassName,
-              interactionOverlayBackgroundColorClassName,
-            ),
+          className={tw(
+            touchDateTitleClassName,
+            interactionOverlayBackgroundColorClassName,
+            interactionOverlayPressedAlphaClassName,
+            focusOutlineFocusVisibleClassName,
           )}>
           <span className={touchDateTitleTextClassName}>{monthYearLabel}</span>
           <Icon

@@ -48,7 +48,6 @@ import {isRenderable} from '../utils/isRenderable';
 import {chainEventHandlers} from '../utils/chainEventHandlers';
 import {FIXED_ROW_HEIGHT_CLASS} from './tableRowClasses';
 import {tw} from '../utils/tw';
-import * as stylex from '@stylexjs/stylex';
 import type {
   BaseTableProps,
   TableColumn,
@@ -62,9 +61,6 @@ import type {
   TableRenderContext,
   TablePluginRenderState,
   TableRowContext,
-  TableRowComponentProps,
-  TableCellComponentProps,
-  TableHeaderCellComponentProps,
 } from './types';
 import {
   generateColumns,
@@ -73,9 +69,9 @@ import {
   resolveColumnWidths,
   resolveTableMinWidth,
 } from './columnUtils';
-import {TableRow} from './TableRow';
-import {TableCell} from './TableCell';
-import {TableHeaderCell} from './TableHeaderCell';
+import {InternalTableRow} from './TableRow';
+import {InternalTableCell} from './TableCell';
+import {InternalTableHeaderCell} from './TableHeaderCell';
 import {
   TABLE_HEADER_LABEL_ROW_CLASS,
   tableClassName,
@@ -85,7 +81,7 @@ import {
 import {TableHeader} from './TableHeader';
 import {TableBody} from './TableBody';
 import {mergeProps} from '../utils';
-import {xstyleProps} from '../utils/xstyle';
+import {legacyXstyleProps, xstyleProps} from '../utils/xstyle';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import {internByIdentity} from './internByIdentity';
 import {
@@ -187,7 +183,7 @@ interface TableBodyCellProps<T extends Record<string, unknown>> {
   plugins: TablePlugin<T>[];
   context: TableRowContext;
   textOverflow: 'wrap' | 'truncate';
-  CellComponent: React.ComponentType<TableCellComponentProps>;
+  CellComponent: typeof InternalTableCell;
   /** A windowed row renders row numbers from its logical position. */
   hasLogicalPosition: boolean;
   /** While columns window, a cell carries its full-table column position. */
@@ -270,7 +266,8 @@ function TableBodyCell<T extends Record<string, unknown>>({
     <CellComponent
       {...cellRenderProps.htmlProps}
       contextMenuActions={cellRenderProps.contextMenuActions}
-      xstyle={cellRenderProps.xstyle}>
+      xstyle={undefined}
+      pluginXstyle={cellRenderProps.xstyle}>
       {content}
     </CellComponent>
   );
@@ -289,8 +286,8 @@ interface TableRowProps<T extends Record<string, unknown>> {
   columns: TableColumn<T>[];
   plugins: TablePlugin<T>[];
   textOverflow: 'wrap' | 'truncate';
-  RowComponent: React.ComponentType<TableRowComponentProps>;
-  CellComponent: React.ComponentType<TableCellComponentProps>;
+  RowComponent: typeof InternalTableRow;
+  CellComponent: typeof InternalTableCell;
   /**
    * 1-based ARIA row index for this row's position in the full dataset.
    * `undefined` when the table hasn't opted into ARIA row indexing, in which
@@ -441,7 +438,8 @@ function TableRowInner<T extends Record<string, unknown>>({
               '--astryx-table-row-height': `${rowHeight}px`,
             } as FixedRowHeightStyle)
       }
-      xstyle={rowRenderProps.xstyle}>
+      xstyle={undefined}
+      pluginXstyle={rowRenderProps.xstyle}>
       {rowRenderProps.children}
     </RowComponent>
   );
@@ -627,11 +625,9 @@ function BaseTableInner<T extends Record<string, unknown>>({
   const firstRowAriaIndex = rowIndexStart ?? 1;
   const ariaRowCount = ariaRowIndexingEnabled ? (rowCount ?? -1) : undefined;
 
-  const RowComponent = TableRow as React.ComponentType<TableRowComponentProps>;
-  const CellComponent =
-    TableCell as React.ComponentType<TableCellComponentProps>;
-  const HeaderCellComponent =
-    TableHeaderCell as React.ComponentType<TableHeaderCellComponentProps>;
+  const RowComponent = InternalTableRow;
+  const CellComponent = InternalTableCell;
+  const HeaderCellComponent = InternalTableHeaderCell;
 
   // Resolve columns: explicit > auto-generated from data.
   const baseColumns: TableColumn<T>[] =
@@ -954,7 +950,8 @@ function BaseTableInner<T extends Record<string, unknown>>({
           {...headerNameProps}
           {...headerTitleProp}
           contextMenuActions={cellRenderProps.contextMenuActions}
-          xstyle={cellRenderProps.xstyle}>
+          xstyle={undefined}
+          pluginXstyle={cellRenderProps.xstyle}>
           {headerInner}
         </HeaderCellComponent>
       );
@@ -1015,9 +1012,8 @@ function BaseTableInner<T extends Record<string, unknown>>({
         {...tableRenderProps.htmlProps}
         {...mergeProps(
           themeProps('table'),
-          stylex.props(...tableRenderProps.xstyle),
+          legacyXstyleProps(...tableRenderProps.xstyle),
           tw(
-            xstyleProps(xstyle).className,
             [
               tableClassNameValue,
               tableRenderProps.htmlProps.className,
@@ -1025,6 +1021,7 @@ function BaseTableInner<T extends Record<string, unknown>>({
             ]
               .filter(Boolean)
               .join(' ') || undefined,
+            xstyleProps(xstyle).className,
           ),
           {...xstyleProps(xstyle).style, ...tableStyle},
         )}
@@ -1065,7 +1062,8 @@ function BaseTableInner<T extends Record<string, unknown>>({
                       : headerRowRenderProps.htmlProps['aria-rowindex']
                   }
                   isHeaderRow
-                  xstyle={headerRowRenderProps.xstyle}>
+                  xstyle={undefined}
+                  pluginXstyle={headerRowRenderProps.xstyle}>
                   {headerRowRenderProps.children}
                 </RowComponent>
               </TableHeader>

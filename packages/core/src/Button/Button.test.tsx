@@ -23,18 +23,16 @@ import {Button} from './Button';
 import {Icon} from '../Icon/Icon';
 import * as stylex from '@stylexjs/stylex';
 import {
-  hasPressedArm,
-  keepsPressOutsideCoarse,
-  layerOnlyWhilePressed,
-  releasesOnLayer,
-  showsLayerPress,
-} from '../__tests__/pressState';
-import {
   classesOf,
   expectClassSet,
   expectVariable,
 } from '../__tests__/classNameAssertions';
-import {PRESS_FADE_MS} from '../utils/pressGesture';
+import {
+  controlPressHeldClassName,
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../privateAttributes/pressClasses';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {Badge} from '../Badge/Badge';
 import {ButtonGroup} from '../ButtonGroup';
 import {InputGroup} from '../InputGroup';
@@ -1038,32 +1036,26 @@ describe('Button', () => {
 });
 
 describe('Button pressed state (touch)', () => {
-  it('paints the touch press on a compositor layer and releases it on the press clock', () => {
-    render(<Button label="Save" />);
-    const button = screen.getByRole('button', {name: 'Save'});
-    // The touch arms the controller writes, under a coarse primary pointer:
-    // `on` shows the pressed token on the button's `::before` layer on the
-    // first frame; `fading` runs the layer's opacity release on the press
-    // clock. A mouse keeps `:active`.
-    expect(button).toHaveAttribute('data-astryx-pressable');
-    expect(hasPressedArm(button)).toBe(true);
-    expect(showsLayerPress(button)).toBe(true);
-    expect(releasesOnLayer(button, '::before', PRESS_FADE_MS)).toBe(true);
-  });
-
-  it('has no press layer and no isolation at rest under a coarse pointer, only while a press is on or fading', () => {
-    render(<Button label="Save" />);
-    const button = screen.getByRole('button', {name: 'Save'});
-    // At rest the button is no stacking context, and a `::before` a caller
-    // styles through `xstyle` keeps its own opacity, z-index and position.
-    expect(layerOnlyWhilePressed(button, '::before')).toBe(true);
-  });
-
-  it('keeps the press it always had under any other pointer: no layer, no isolation, the strength’s release', () => {
-    render(<Button label="Save" />);
-    const button = screen.getByRole('button', {name: 'Save'});
-    // A finger on a touch screen beside a mouse, and the mouse itself, see
-    // what they always saw.
-    expect(keepsPressOutsideCoarse(button, '::before')).toBe(true);
+  it('puts the compositor layer and host strength on the button and link', () => {
+    render(
+      <>
+        <Button label="Save" />
+        <Button label="Read" href="/docs" />
+      </>,
+    );
+    for (const control of [
+      screen.getByRole('button', {name: 'Save'}),
+      screen.getByRole('link', {name: 'Read'}),
+    ]) {
+      expect(control).toHaveAttribute('data-astryx-pressable');
+      expectClassSet(control, {
+        includes: [
+          rowPressLayerClassName,
+          rowPressImageClassName,
+          controlPressHeldClassName,
+          ...interactionOverlayPressedAlphaClassName.split(' '),
+        ],
+      });
+    }
   });
 });

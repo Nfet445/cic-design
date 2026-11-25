@@ -11,8 +11,10 @@
  */
 
 import {describe, expect, it} from 'vitest';
+import {reducedMotionCrossFade} from '../motion/uikit/timing';
 import {
   interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
   interactionOverlayPressedBackgroundColorClassName,
 } from './interactionOverlayClasses';
 
@@ -58,6 +60,38 @@ describe('the overlay colour arms', () => {
   it('adds no hover arm to the pressed-only arm', () => {
     expect(interactionOverlayPressedBackgroundColorClassName).not.toContain(
       HOVER_ARM,
+    );
+  });
+});
+
+describe('the touch press strength and release arm', () => {
+  it('declares the press paint formula and animates the strength 1 -> 0 on fading', () => {
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[--_press-paint:color-mix(in_srgb,var(--color-overlay-pressed)_calc(var(--astryx-press-alpha)*100%),transparent)]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[--_press-paint-image:linear-gradient(var(--_press-paint),var(--_press-paint))]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=on]]:[--astryx-press-alpha:1]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=fading]]:[--astryx-press-alpha:1]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=fading]]:[animation-name:astryxPressRelease]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=fading]]:[animation-duration:var(--duration-exit)]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      `[&[data-astryx-press=fading]]:motion-reduce:[animation-duration:min(var(--duration-exit),${reducedMotionCrossFade.durationMs}ms)]`,
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=fading]]:[animation-timing-function:var(--ease-exit)]',
+    );
+    expect(interactionOverlayPressedAlphaClassName).toContain(
+      '[&[data-astryx-press=fading]]:[animation-fill-mode:both]',
     );
   });
 });

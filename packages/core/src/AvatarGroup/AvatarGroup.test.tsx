@@ -2,8 +2,6 @@
 import {describe, it, expect} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import * as stylex from '@stylexjs/stylex';
-import {avatarGroupStyles} from '../Avatar/avatarGroupRing.stylex';
 import {AvatarGroup} from './AvatarGroup';
 import {AvatarGroupOverflow} from './AvatarGroupOverflow';
 import {Avatar, AvatarStatusDot} from '../Avatar';
@@ -225,15 +223,8 @@ describe('AvatarGroup — overlap', () => {
   // avatar's own StyleX rule, which the group's property feeds.
   const groupOverlap = (group: HTMLElement) =>
     group.style.getPropertyValue('--_avatar-group-overlap');
-  // An avatar takes the margin from its own StyleX rule; the overflow
-  // indicator takes the same margin from a utility class. Both read the
-  // property the group publishes, so the check is per kind.
-  const avatarOverlapClass = stylex.props(avatarGroupStyles.overlap).className;
   const takesOverlapMargin = (el: HTMLElement) =>
-    (avatarOverlapClass != null &&
-      avatarOverlapClass
-        .split(' ')
-        .every(atom => el.classList.contains(atom))) ||
+    el.classList.contains('ms-[var(--astryx-avatar-group-overlap)]') ||
     el.classList.contains('ms-[var(--_avatar-group-overlap)]');
 
   it('overlaps every avatar, including the first', () => {
@@ -251,7 +242,7 @@ describe('AvatarGroup — overlap', () => {
     const group = screen.getByRole('group');
     // The class gives the first item back the space its own margin takes.
     expect(group.className).toContain(
-      'ps-[calc(-1*var(--_avatar-group-overlap))]',
+      'ps-[calc(-1_*_var(--_avatar-group-overlap))]',
     );
     // md = 36px; the overlap is a quarter of that, negated.
     expect(groupOverlap(group)).toBe('-9px');
@@ -287,7 +278,7 @@ describe('AvatarGroup — overlap', () => {
 
     // The padding class is there for a populated row; `:empty` takes it back.
     expect(screen.getByTestId('empty').className).toContain(
-      'ps-[calc(-1*var(--_avatar-group-overlap))]',
+      'ps-[calc(-1_*_var(--_avatar-group-overlap))]',
     );
     expect(screen.getByTestId('empty').className).toContain('empty:ps-0');
   });

@@ -8,12 +8,13 @@
  * prefers-reduced-motion rules, and that the touch press's release ships as a
  * real fade: the press strength is a registered `<number>` the fading arm
  * animates on the machine's own clock (utils/interactionOverlay.stylex.ts),
- * and a list row's compositor press layer (privateAttributes/press.stylex.ts) releases
- * its opacity on the cell clock and curve.
+ * and the compositor press layer in astryx-tailwind.css releases its opacity
+ * on the same clock and curve.
  */
 
 import {describe, it, expect, beforeAll} from 'vitest';
 import fs from 'node:fs/promises';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ensureCoreBuilt} from '../packages/cli/clients/cli/commands/ensure-core-built.mjs';
@@ -53,6 +54,9 @@ const compact = value => value.replace(/\s+/g, '');
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CORE_DIST = path.resolve(ROOT, 'packages/core/dist');
+const postcss = createRequire(path.resolve(CORE_DIST, '../package.json'))(
+  'postcss',
+);
 
 /**
  * Extract all @media blocks from a CSS string.
@@ -141,6 +145,7 @@ function selectorFromRule(rule) {
 
 describe('build-css astryx.css', () => {
   let astryxCss;
+  let tailwind;
 
   beforeAll(async () => {
     // Core — including its `build:css` step that emits astryx.css — is built
@@ -151,6 +156,9 @@ describe('build-css astryx.css', () => {
     // rest of the suite, starving other tests into nondeterministic timeouts.
     ensureCoreBuilt();
     astryxCss = await fs.readFile(path.join(CORE_DIST, 'astryx.css'), 'utf8');
+    tailwind = postcss.parse(
+      await fs.readFile(path.join(CORE_DIST, 'astryx-tailwind.css'), 'utf8'),
+    );
   }, 180_000);
 
   it('contains @media rules', () => {
@@ -328,17 +336,28 @@ describe('build-css astryx.css', () => {
         /color-mix\(in srgb,\s*var\(--color-overlay-pressed\)\s*calc\(/g,
       );
       expect(formulas).toHaveLength(1);
-      // Every overlay variant, the cards' `--_press-overlay`, and the
-      // ancestor-scoped paints (switch, the checkbox and radio overlays, tab)
-      // read it back: twelve lines today, fewer than the arms because StyleX
-      // deduplicates identical rules. A regex that stopped matching would
-      // fall well below this floor.
-      const paints = lines().filter(
-        line =>
-          /\[data-astryx-press="(?:on|fading)"\]/.test(line) &&
-          line.includes('var(--_press-paint'),
-      );
-      expect(paints.length).toBeGreaterThanOrEqual(10);
+      for (const state of ['on', 'fading']) {
+        expect(
+          lines().some(
+            line =>
+              line.includes(`[data-astryx-press="${state}"]`) &&
+              line.includes('var(--_press-paint'),
+          ),
+        ).toBe(true);
+      }
+      const rowPaint = [];
+      tailwind.walkRules('.astryx-row-press-layer', rule => {
+        rule.walkDecls('background-image', declaration => {
+          rowPaint.push({
+            media: declaration.parent.params,
+            paint: declaration.value,
+          });
+        });
+      });
+      expect(rowPaint).toEqual([
+        {media: 'not (pointer: coarse)', paint: 'var(--_press-paint-image)'},
+        {media: '(pointer: coarse)', paint: 'none'},
+      ]);
       // Not the hover strength: under a finger there is no hover to land on,
       // and a paint that stepped there would still have to step off.
       const arms = lines().filter(line =>
@@ -349,48 +368,17 @@ describe('build-css astryx.css', () => {
       );
     });
   });
-  describe('the compositor press layer (privateAttributes/press.stylex.ts `cell`)', () => {
-    const layerLines = arm =>
-      astryxCss
-        .split('\n')
-        .filter(line => line.includes(arm) && line.includes('::before'));
-
-    it("releases with an opacity keyframe animation on the strength's clock and curve, the exit tokens", async () => {
-      // Opacity, the property engines run on the compositor: the release
-      // keeps fading while script runs.
-      const keyframes = astryxCss.match(
-        /@keyframes ([\w-]+)\{from\{opacity:1;?\}to\{opacity:0;?\}\}/,
-      );
-      expect(keyframes).not.toBeNull();
-      const fading = layerLines('[data-astryx-press="fading"]');
-      expect(
-        fading.some(line => line.includes(`animation-name:${keyframes[1]}`)),
-      ).toBe(true);
-      const clocks = await releaseClocks();
-      const durations = fading
-        .map(line => line.match(/animation-duration:\s*([^;}]+)/))
-        .filter(Boolean)
-        .map(match => compact(match[1]));
-      expect(new Set(durations)).toEqual(
-        new Set([clocks.plain, clocks.reduced]),
-      );
-      const curves = fading
-        .map(line => line.match(/animation-timing-function:\s*([^;}]+)/))
-        .filter(Boolean)
-        .map(match => compact(match[1]));
-      // One curve, whether the Reduce Motion arm restates it or not.
-      expect([...new Set(curves)]).toEqual(['var(--ease-exit)']);
-    });
-
-    it('shows the layer at once on the on arm, and rests it at 0 on the fading arm under its release', () => {
-      const on = layerLines('[data-astryx-press="on"]');
-      expect(on.some(line => /\{opacity:1;?\}/.test(line))).toBe(true);
-      expect(on.some(line => line.includes('animation'))).toBe(false);
-      // Nothing of the layer at rest (a row's own `::before` is untouched):
-      // its opacity is only ever a press arm's.
-      const fading = layerLines('[data-astryx-press="fading"]');
-      expect(fading.some(line => /\{opacity:0;?\}/.test(line))).toBe(true);
-    });
+  it('ships the compositor release in the packed Tailwind sheet', async () => {
+    const css = compact(tailwind.toString());
+    const {plain, reduced} = await releaseClocks();
+    expect(css).toContain(
+      '@keyframesastryxRowPressRelease{from{opacity:1;}to{opacity:0;}}',
+    );
+    expect(css).toContain('&[data-astryx-press=on]{&::before{opacity:1;}}');
+    expect(css).toContain(
+      `&[data-astryx-press=fading]{&::before{opacity:0;animation-duration:${plain};animation-timing-function:var(--ease-exit);animation-fill-mode:both;@media(prefers-reduced-motion:reduce){animation-duration:${reduced};}`,
+    );
+    expect(css).toContain('::before{animation-name:astryxRowPressRelease;}');
   });
 
   describe('Layout header/footer padding collapse (Layout/layoutEdges.stylex.ts)', () => {
@@ -408,43 +396,48 @@ describe('build-css astryx.css', () => {
   });
 
   describe("the list rows' touch hit layer", () => {
-    /**
-     * A rule the build puts inside the touch gate (TOUCH_QUERY,
-     * utils/touchQueries.ts): a coarse primary pointer, iOS and Android alike,
-     * never a mouse. No engine condition: one touch model.
-     */
-    const TOUCH_GATED = /^@media \(pointer: coarse\)\{(?!@supports)/;
-    const rules = () => astryxCss.split('\n').map(line => line.trim());
-
-    it('gives an interactive row its hit layer only under a finger, and no row a new height', () => {
-      // Each edge grows by the inset utils/hitArea.ts measures, plus the
-      // border the row declares on that side. The layer's offsets start at the
-      // row's padding box, but the insets start at its border box. One inset
-      // per side, in physical order: top, right, bottom, left.
-      const offset = side =>
-        `calc\\(\\(var\\(--astryx-hit-inset-${side}, ?0px\\) ?\\+ ?var\\(--_hit-border-${side}, ?0px\\)\\) ?\\* ?-1\\)`;
-      const band = new RegExp(
-        `::after\\{inset:${offset('top')} ${offset('right')} ${offset('bottom')} ${offset('left')}\\}`,
-      );
-      const edges = rules().filter(rule => band.test(rule));
-      expect(edges.length).toBeGreaterThan(0);
-      for (const rule of edges) {
-        expect(rule).toMatch(TOUCH_GATED);
+    it('gives an interactive row its hit layer only under a coarse pointer', () => {
+      const inset = ['top', 'right', 'bottom', 'left']
+        .map(
+          side =>
+            `calc((var(--astryx-hit-inset-${side},0px)+var(--_hit-border-${side},0px))*-1)`,
+        )
+        .join('');
+      const bands = [];
+      tailwind.walkDecls('inset', declaration => {
+        if (
+          declaration.parent.selector === '&::after' &&
+          declaration.value.includes('--astryx-hit-inset-top')
+        ) {
+          bands.push(declaration);
+        }
+      });
+      expect(bands).toHaveLength(1);
+      const [band] = bands;
+      expect(compact(band.value)).toBe(inset);
+      expect(band.parent.parent).toMatchObject({
+        name: 'media',
+        params: '(pointer:coarse)',
+      });
+      const fixedHeights = [];
+      for (const sheet of [postcss.parse(astryxCss), tailwind]) {
+        sheet.walkDecls('min-height', declaration => {
+          if (/^(52|62)px$/.test(declaration.value))
+            fixedHeights.push(declaration);
+        });
       }
-      // Row height and geometry stay as they are, under every pointer.
-      expect(
-        rules().filter(rule => /\{min-height:(52|62)px\}/.test(rule)),
-      ).toEqual([]);
+      expect(fixedHeights).toEqual([]);
     });
 
     it('declares a row’s border width on its layer alone, so content inside the row never inherits it', () => {
-      const declared = rules().filter(rule =>
-        /\{--_hit-border-(top|right|bottom|left):/.test(rule),
-      );
-      expect(declared.length).toBeGreaterThan(0);
-      for (const rule of declared) {
-        expect(rule).toMatch(/::after\{--_hit-border-/);
-      }
+      const borders = [];
+      tailwind.walkDecls(/^--_hit-border-/, declaration => {
+        borders.push([declaration.parent.selector, declaration.value]);
+      });
+      expect(borders).toEqual([
+        ['&::after', 'var(--border-width)'],
+        ['&:last-child::after', '0px'],
+      ]);
     });
   });
 });

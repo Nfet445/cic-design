@@ -36,7 +36,7 @@ import {useTooltip} from '@astryxdesign/core/Tooltip';
 import {
   focusOutlineFocusVisibleClassName,
   interactionOverlayBackgroundImageClassName,
-  interactionOverlayStyles,
+  interactionOverlayPressedAlphaClassName,
   mergeProps,
   themeProps,
   xstyleProps,
@@ -300,10 +300,7 @@ export function CommentPin({
       ? visibleParticipants
       : [{id: '__anonymous__', name: '', avatarSrc: undefined}];
 
-  const consumerXstyle = xstyleProps([
-    interactionOverlayStyles.pressedAlpha,
-    xstyle,
-  ]);
+  const consumerXstyle = xstyleProps(xstyle);
 
   const marker = (
     <button
@@ -366,6 +363,7 @@ export function CommentPin({
             : isDimmed && !isSelected && commentPinDimmedOpacityClassName,
           focusOutlineFocusVisibleClassName,
           interactionOverlayBackgroundImageClassName,
+          interactionOverlayPressedAlphaClassName,
           consumerXstyle.className,
           className,
         ),

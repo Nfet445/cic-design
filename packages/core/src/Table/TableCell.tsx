@@ -28,7 +28,7 @@ import {
 } from './tableCellClasses';
 import {useTableContext} from './useTableCellStyles';
 import {mergeProps} from '../utils';
-import {xstyleProps} from '../utils/xstyle';
+import {legacyXstyleProps, xstyleProps} from '../utils/xstyle';
 import {glidingDividerCellClassName} from './glidingDivider';
 import {themeProps} from '../utils/themeProps';
 
@@ -72,15 +72,25 @@ export interface TableCellProps extends BaseProps<HTMLTableCellElement> {
  * </TableRow>
  * ```
  */
-export function TableCell({
+type InternalTableCellProps = Omit<TableCellProps, 'scope'> & {
+  scope?: string;
+  pluginXstyle?: StyleXStyles[];
+};
+
+export function TableCell(props: TableCellProps) {
+  return InternalTableCell(props);
+}
+
+export function InternalTableCell({
   children,
   xstyle,
+  pluginXstyle,
   ref,
   className: incomingClassName,
   style: incomingStyle,
   contextMenuActions,
   ...props
-}: TableCellProps) {
+}: InternalTableCellProps) {
   const ctx = useTableContext();
 
   const hasContextMenu = hasTableContextActions(contextMenuActions);
@@ -124,7 +134,13 @@ export function TableCell({
         }),
         // A glide moves the row's divider with the row; the class follows the
         // attribute the glide sets.
-        mergeProps(glidingDividerCellClassName, xstyleProps(xstyle)),
+        mergeProps(
+          mergeProps(
+            glidingDividerCellClassName,
+            legacyXstyleProps(...(pluginXstyle ?? [])),
+          ),
+          xstyleProps(xstyle),
+        ),
         incomingClassName,
         incomingStyle,
       )}>

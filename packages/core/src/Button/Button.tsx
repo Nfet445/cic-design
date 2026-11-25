@@ -29,7 +29,6 @@ import {
 } from 'react';
 import type {BaseProps} from '../BaseProps';
 import type {Elevation, SizeValue} from '../utils/types';
-import * as stylex from '@stylexjs/stylex';
 import {useTooltip} from '../Tooltip/useTooltip';
 import {Spinner} from '../Spinner/Spinner';
 import {Icon} from '../Icon/Icon';
@@ -60,11 +59,12 @@ import {useLinkComponent} from '../Link/useLinkComponent';
 import type {LinkComponentType} from '../Link/types';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {
   controlPressHeldClassName,
-  rowPressLayerStyles,
-} from '../privateAttributes/press.stylex';
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../privateAttributes/pressClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import type {ButtonVariantMap} from './index';
 import {
@@ -478,9 +478,6 @@ export function Button({
   const isFlat = variant === 'ghost';
   const edgeCompAttr = isFlat ? {[EDGE_COMP_ATTR]: ''} : null;
 
-  // The button's own layout comes from utility classes. The shared modules it
-  // borrows — focus ring, interaction overlay, press layers, touch band — still
-  // lower through StyleX until they migrate themselves.
   const layoutClassName = tw(
     buttonClassName({
       variant,
@@ -510,32 +507,23 @@ export function Button({
       ? null
       : {[buttonWidthVar]: typeof width === 'number' ? `${width}px` : width};
 
-  // Shared StyleX props for both button and link rendering.
-  const sharedStylexProps = stylex.props(
-    interactionOverlayStyles.backgroundImage,
-    // The press the controller writes, on a layer under the label whose
-    // release runs on the compositor.
-    rowPressLayerStyles.cell,
-    rowPressLayerStyles.cellOnImage,
-  );
-
   const sharedMergedProps = mergeProps(
     // Inside a group the group owns the surface's elevation, so the button
     // reflects the tier it actually paints rather than the prop it was handed.
-    mergeProps(
-      themeProps('button', {
-        variant,
-        size,
-        elevation: buttonGroup ? 'none' : elevation,
-      }),
-      sharedStylexProps,
-    ),
+    themeProps('button', {
+      variant,
+      size,
+      elevation: buttonGroup ? 'none' : elevation,
+    }),
     {
       // Under a coarse primary pointer the button keeps its press layer from
       // the touch to the end of the release (`controlPressHeldClassName`).
       className: tw(
         layoutClassName,
         controlPressHeldClassName,
+        rowPressLayerClassName,
+        rowPressImageClassName,
+        interactionOverlayPressedAlphaClassName,
         focusOutlineFocusVisibleClassName,
         // Inside a group the addon runs the row's height and squares the
         // corners it shares with a neighbour.

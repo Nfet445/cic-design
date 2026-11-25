@@ -30,7 +30,11 @@ import {
   layerPlacementBlockStartClassName,
 } from '../Layer/layerClasses';
 import {LAYER_CLEARANCE_PROPERTY} from '../Layer/layerSlideRules';
-import {classesOf} from '../__tests__/classNameAssertions';
+import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 
 const originalMatches = HTMLElement.prototype.matches;
 
@@ -2010,7 +2014,7 @@ describe('ComplexSelector disabledMessage', () => {
   });
 
   it('keeps aria-disabled and the reason on the ghost toolbar trigger', async () => {
-    const {container} = render(
+    render(
       <ComplexSelector
         label="View options"
         value={[]}
@@ -2023,11 +2027,19 @@ describe('ComplexSelector disabledMessage', () => {
       </ComplexSelector>,
     );
 
-    expect(container.querySelector('.astryx-complex-selector')).toHaveAttribute(
-      'data-variant',
-      'ghost',
-    );
     const trigger = screen.getByRole('combobox', {name: 'View options'});
+    const root = trigger.closest('.astryx-complex-selector')!;
+    expect(root).toHaveAttribute('data-variant', 'ghost');
+    expectClassSet(root, {
+      includes: [
+        ...interactionOverlayBackgroundImageClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+        '[&.astryx-complex-selector:hover]:[background-image:none]',
+        '[&.astryx-complex-selector:active]:[background-image:none]',
+        '[&.astryx-complex-selector[data-astryx-press=on]]:[background-image:none]',
+        '[&.astryx-complex-selector[data-astryx-press=fading]]:[background-image:none]',
+      ],
+    });
     expect(trigger).not.toBeDisabled();
     expect(trigger).toHaveAttribute('aria-disabled', 'true');
 

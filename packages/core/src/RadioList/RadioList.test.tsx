@@ -15,7 +15,6 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, fireEvent, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {hasReleaseFade, readsPressStrength} from '../__tests__/pressState';
 import {RadioList} from './RadioList';
 import {RadioListItem} from './RadioListItem';
 import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
@@ -25,7 +24,11 @@ import {
 } from '../utils/rtlClasses';
 import {__resetInteractionModalityForTest} from '../utils/interactionModality';
 import {indicatorPressImageClassName} from '../Indicator/indicatorClasses';
-import {rowPressPaintRadioRowClassName} from '../privateAttributes/pressClasses';
+import {
+  radioRowPressIndicatorOnlyClassName,
+  rowPressPaintRadioRowClassName,
+} from '../privateAttributes/pressClasses';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {radioListItemRowClassName} from './radioListItemClasses';
 
 // A disabled row blocks pointers with a class, and jsdom has no sheet to
@@ -1196,7 +1199,10 @@ describe('pressed state', () => {
     // The controller writes the row; the row owns the strength and its
     // release, and the owner-drawn layer over the circle paints the pressed
     // token at that strength on both touch arms.
-    expect(hasReleaseFade(row)).toBe(true);
+    expect(row).toHaveClass(
+      radioRowPressIndicatorOnlyClassName,
+      ...interactionOverlayPressedAlphaClassName.split(' '),
+    );
     // The image arm names both press states of the row, so the layer paints
     // through the whole release at the strength the row runs.
     for (const name of indicatorPressImageClassName.split(' ')) {
@@ -1207,7 +1213,7 @@ describe('pressed state', () => {
     );
     // The row itself paints nothing under a finger, as under a mouse: only
     // the circle answers.
-    expect(readsPressStrength(row, '[data-astryx-press="on"]')).toBe(false);
+    expect(row).toHaveClass(radioRowPressIndicatorOnlyClassName);
   });
 });
 

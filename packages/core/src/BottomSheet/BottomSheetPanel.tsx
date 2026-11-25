@@ -32,7 +32,6 @@ import {
   type Ref,
 } from 'react';
 import {useCommittedRef} from '../hooks/useCommittedRef';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import {useDevWarning} from '../hooks/useDevWarning';
 import {useMediaQuery} from '../hooks/useMediaQuery';
@@ -46,14 +45,14 @@ import {
   bottomSheetClearsGrabBarClassName,
   bottomSheetContentClassName,
   bottomSheetHandleBarClassName,
+  bottomSheetMotionClassName,
   bottomSheetPanelClassName,
   bottomSheetPastGrabBarClassName,
   type BottomSheetPanelInstanceStyle,
 } from './bottomSheetPanelClasses';
-import {bottomSheetSheetMotionStyles} from './bottomSheetPanelMotion.stylex';
 import {themeProps} from '../utils/themeProps';
 import {tw} from '../utils/tw';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {layerTextResetClassName} from '../Layer/layerTextResetClasses';
 import {layerStructureResetClassName} from '../Layer/layerStructureResetClasses';
 import {LayerContentBoundary} from '../Layer/layerScopedContext';
@@ -109,6 +108,11 @@ const MOBILE_KEYBOARD_BOTTOM_CLEARANCE = 48;
 // How many more frames a drag's close looks for its scrim's fade to adopt.
 const MAX_SCRIM_FADE_ADOPT_FRAMES = 3;
 const TRANSITION_BACKSTOP_BUFFER_MS = 50;
+// A document that does not carry the sheet's stylesheet exposes no computed
+// transition list. Wait this long for a native event before settling anyway,
+// so a close cannot hang without one. The buffer covers the default medium
+// duration; a loaded sheet always supplies its own list.
+const MISSING_TRANSITION_BACKSTOP_MS = TRANSITION_BACKSTOP_BUFFER_MS + 300;
 const BLOCK_SIZE_PROPERTIES = [
   'height',
   'minHeight',
@@ -437,6 +441,20 @@ function waitForTransition(
   ) {
     finish();
     return () => {};
+  }
+  if (
+    computedStyle.transitionProperty.trim() === '' &&
+    computedStyle.transitionDuration.trim() === ''
+  ) {
+    backstopMs = MISSING_TRANSITION_BACKSTOP_MS;
+    timer = setTimeout(finish, backstopMs);
+    return () => {
+      if (timer != null) {
+        clearTimeout(timer);
+      }
+      element.removeEventListener('transitionend', handleTransitionEnd);
+      element.removeEventListener('transitioncancel', handleTransitionEnd);
+    };
   }
   const properties = computedStyle.transitionProperty
     .split(',')
@@ -1000,16 +1018,13 @@ export function BottomSheetPanel({
       }}
       {...mergeProps(
         themeProps('bottom-sheet'),
-        stylex.props(
-          bottomSheetSheetMotionStyles.sheet,
-          isClosing && bottomSheetSheetMotionStyles.sheetClosing,
-          isClosing &&
-            isCrossFade &&
-            bottomSheetSheetMotionStyles.sheetClosingCrossFade,
-          isFading && bottomSheetSheetMotionStyles.sheetFading,
-          isEntrySettled && bottomSheetSheetMotionStyles.sheetSettled,
-        ),
         tw(
+          bottomSheetMotionClassName({
+            isClosing,
+            isCrossFade,
+            isFading,
+            isEntrySettled,
+          }),
           overlayPaddingReset.reset,
           layerTextResetClassName,
           layerStructureResetClassName,
@@ -1045,7 +1060,7 @@ export function BottomSheetPanel({
             scrollElementProps({
               ...bodyProps,
               ...mergeProps(
-                stylex.props(focusOutlineStyles.focusVisible),
+                {className: focusOutlineFocusVisibleClassName},
                 bottomSheetBodyClassName(height === 'tall'),
                 bodyEndPadding != null ? {paddingBlockEnd: bodyEndPadding} : {},
               ),

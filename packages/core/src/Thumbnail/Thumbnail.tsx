@@ -4,7 +4,7 @@
 
 /**
  * @file Thumbnail.tsx
- * @input Uses React, stylex, the thumbnail class map, Button, Skeleton, Spinner
+ * @input Uses React, the thumbnail class map, Button, Skeleton, Spinner
  * @output Exports Thumbnail component, ThumbnailProps
  * @position Core implementation; consumed by index.ts
  *
@@ -26,7 +26,6 @@
  */
 
 import {useRef, useState} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {Skeleton} from '../Skeleton';
@@ -55,7 +54,7 @@ import {
 } from './thumbnailClasses';
 import {focusOutlineWithinClassName} from '../utils/focusOutlineClasses';
 import {xstyleProps} from '../utils/xstyle';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   registerEnglishFallback,
@@ -326,15 +325,13 @@ export function Thumbnail({
         {...(isInteractive ? pressable : undefined)}
         {...mergeProps(
           isHoverReveal ? getContainerProps() : {},
-          stylex.props(
-            // The touch press's strength and release, on the element the
-            // controller writes to; the `::after` above paints off it.
-            isInteractive && interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
             thumbnailImageContainerClassName,
             isInteractive && thumbnailInteractiveClassName,
             isInteractive && thumbnailOverlayClassName,
+            // The touch press's strength and release, on the element the
+            // controller writes to; the `::after` above paints off it.
+            isInteractive && interactionOverlayPressedAlphaClassName,
             focusOutlineWithinClassName,
           ),
         )}>

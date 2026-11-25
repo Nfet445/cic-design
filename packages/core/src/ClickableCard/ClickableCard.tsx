@@ -46,7 +46,7 @@ import type {BaseProps} from '../BaseProps';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineWithinClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {tw} from '../utils/tw';
 import {
@@ -278,18 +278,16 @@ export function ClickableCard({
             ? clickableCardBorderedClassName
             : clickableCardBorderlessClassName,
           !isDisabled && clickableCardOverlayClassName,
+          // The touch press's strength and release, on the element the
+          // controller writes to; the `::after` above paints off it.
+          !isDisabled && interactionOverlayPressedAlphaClassName,
           isDisabled && clickableCardDisabledClassName,
           focusOutlineWithinClassName,
           classNameProp,
         ),
         style,
       )}
-      xstyle={[
-        // The touch press's strength and release, on the element the
-        // controller writes to; the `::after` above paints off it.
-        !isDisabled && interactionOverlayStyles.pressedAlpha,
-        xstyleProp,
-      ]}
+      xstyle={xstyleProp}
       onClick={!isDisabled ? onClick : undefined}
       onMouseUp={!isDisabled ? handleMouseUp : undefined}
       onPointerDown={

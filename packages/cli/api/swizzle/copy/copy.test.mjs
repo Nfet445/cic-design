@@ -307,26 +307,23 @@ describe('swizzle.copy — private attribute owner modules (spec:AST-110 FR4)', 
   });
 
   it(
-    'copies the owner module a component imports, and its unexported style module, beside it',
+    'copies the focus owner module and its unexported class module beside the component',
     async () => {
       const r = await swizzle('Item', {cwd: REPO, output: './' + OWNER_OUT});
       expect(r.type).toBe('swizzle.copy');
       expect(r.data.files).toEqual(
         expect.arrayContaining([
-          '../privateAttributes/press.stylex.ts',
-          '../motion/reducedMotion.stylex.ts',
+          '../privateAttributes/focusOwner.stylex.ts',
+          '../privateAttributes/focusOwnerClasses.ts',
         ]),
       );
       expect(r.data.filesCopied).toBe(r.data.files.length);
-      // The component's import of the owner module stays relative.
       expect(
         fs.readFileSync(path.join(out(), 'Item/Item.tsx'), 'utf-8'),
-      ).toContain("from '../privateAttributes/press.stylex'");
-      // The owner module keeps its relative import of the unexported module,
-      // and every package import in any copied file resolves.
-      const owner = path.join(out(), 'privateAttributes/press.stylex.ts');
+      ).toContain("from '../privateAttributes/focusOwner.stylex'");
+      const owner = path.join(out(), 'privateAttributes/focusOwner.stylex.ts');
       expect(fs.readFileSync(owner, 'utf-8')).toContain(
-        "from '../motion/reducedMotion.stylex'",
+        "from './focusOwnerClasses'",
       );
       const keys = exportKeys();
       for (const file of [
@@ -334,7 +331,7 @@ describe('swizzle.copy — private attribute owner modules (spec:AST-110 FR4)', 
           .readdirSync(path.join(out(), 'Item'))
           .map(f => path.join(out(), 'Item', f)),
         owner,
-        path.join(out(), 'motion/reducedMotion.stylex.ts'),
+        path.join(out(), 'privateAttributes/focusOwnerClasses.ts'),
       ]) {
         for (const specifier of coreImportsOf(file)) {
           expect(
@@ -349,7 +346,7 @@ describe('swizzle.copy — private attribute owner modules (spec:AST-110 FR4)', 
           fs.readFileSync(
             path.join(
               REPO,
-              'packages/core/src/privateAttributes/press.stylex.ts',
+              'packages/core/src/privateAttributes/focusOwner.stylex.ts',
             ),
             'utf-8',
           ),
@@ -363,31 +360,29 @@ describe('swizzle.copy — private attribute owner modules (spec:AST-110 FR4)', 
     'reuses an identical copy for a second component, and refuses a changed one without --overwrite',
     async () => {
       await swizzle('Item', {cwd: REPO, output: './' + OWNER_OUT});
-      const second = await swizzle('CheckboxList', {
+      const second = await swizzle('Token', {
         cwd: REPO,
         output: './' + OWNER_OUT,
       });
-      // The identical owner module is part of the second copy too.
       expect(second.data.files).toContain(
-        '../privateAttributes/press.stylex.ts',
+        '../privateAttributes/focusOwner.stylex.ts',
       );
       expect(second.data.filesCopied).toBe(second.data.files.length);
 
-      const owner = path.join(out(), 'privateAttributes/press.stylex.ts');
+      const owner = path.join(out(), 'privateAttributes/focusOwner.stylex.ts');
       const copied = fs.readFileSync(owner, 'utf-8');
       fs.writeFileSync(owner, copied + '\n// edited\n');
-      fs.rmSync(path.join(out(), 'CheckboxList'), {
+      fs.rmSync(path.join(out(), 'Token'), {
         recursive: true,
         force: true,
       });
       await expect(
-        swizzle('CheckboxList', {cwd: REPO, output: './' + OWNER_OUT}),
+        swizzle('Token', {cwd: REPO, output: './' + OWNER_OUT}),
       ).rejects.toMatchObject({code: 'ERR_FILE_EXISTS'});
-      // The refusal wrote nothing.
-      expect(fs.existsSync(path.join(out(), 'CheckboxList'))).toBe(false);
+      expect(fs.existsSync(path.join(out(), 'Token'))).toBe(false);
       expect(fs.readFileSync(owner, 'utf-8')).toBe(copied + '\n// edited\n');
 
-      await swizzle('CheckboxList', {
+      await swizzle('Token', {
         cwd: REPO,
         output: './' + OWNER_OUT,
         overwrite: true,
@@ -401,7 +396,10 @@ describe('swizzle.copy — private attribute owner modules (spec:AST-110 FR4)', 
     'a failed shared-module write leaves no folder it created behind',
     async () => {
       // A folder where the owner module goes makes its write fail.
-      const blocked = path.join(out(), 'privateAttributes/press.stylex.ts');
+      const blocked = path.join(
+        out(),
+        'privateAttributes/focusOwner.stylex.ts',
+      );
       fs.mkdirSync(blocked, {recursive: true});
       await expect(
         swizzle('Item', {cwd: REPO, output: './' + OWNER_OUT, overwrite: true}),

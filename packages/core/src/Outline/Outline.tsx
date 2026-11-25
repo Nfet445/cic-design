@@ -25,7 +25,6 @@
  */
 
 import {useRef} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import {mergeProps} from '../utils';
 import {tw} from '../utils/tw';
@@ -34,8 +33,10 @@ import {useScrollSpy} from './useScrollSpy';
 import type {OutlineItem} from './types';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
@@ -323,11 +324,8 @@ export function Outline({
                     active: isActive ? 'active' : null,
                     level: item.level,
                   }),
-                  stylex.props(
-                    // The strength and the release; the colour is a class below.
-                    interactionOverlayStyles.pressedAlpha,
-                  ),
                   tw(
+                    interactionOverlayPressedAlphaClassName,
                     outlineLinkClassName(density, item.level, isActive),
                     interactionOverlayBackgroundColorClassName,
                     focusOutlineFocusVisibleClassName,

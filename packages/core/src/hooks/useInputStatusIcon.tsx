@@ -14,16 +14,14 @@
 
 import {useCallback, useEffect, useState} from 'react';
 import type {ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {Icon, type IconSize} from '../Icon/Icon';
 import type {IconName} from '../Icon/globalIconRegistry';
 import type {InputStatus, InputStatusType} from '../Field/types';
 import {useTooltip} from '../Tooltip/useTooltip';
-import {mergeProps} from '../utils/mergeProps';
 import {themeProps} from '../utils/themeProps';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {tw} from '../utils/tw';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {inputStatusIconButtonClassName} from './inputStatusIconClasses';
-import {inputStatusIconFocusStyles} from './inputStatusIconFocus.stylex';
 import type {FieldStatusPlacement} from '../Field/fieldStatusPlacement';
 import {
   registerEnglishFallback,
@@ -188,11 +186,8 @@ export function useInputStatusIcon({
           aria-describedby={tooltip.describedBy}
           onClick={handleButtonClick}
           onBlur={handleButtonBlur}
-          {...mergeProps(
-            stylex.props(
-              focusOutlineStyles.focusVisible,
-              inputStatusIconFocusStyles.offset,
-            ),
+          className={tw(
+            focusOutlineFocusVisibleClassName,
             inputStatusIconButtonClassName,
           )}>
           {icon}

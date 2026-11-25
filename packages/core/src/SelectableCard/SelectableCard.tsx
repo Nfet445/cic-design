@@ -50,7 +50,7 @@ import {closestLayerRoot} from '../privateAttributes/layerRoot.stylex';
 import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineWithinClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {tw} from '../utils/tw';
 import {
@@ -364,13 +364,11 @@ export function SelectableCard({
         isDisabled && selectableCardDisabledClassName,
         focusOutlineWithinClassName,
         classNameProp,
-      )}
-      xstyle={[
         // The touch press's strength and release, on the element the
         // controller writes to; the `::after` above paints off it.
-        !isDisabled && interactionOverlayStyles.pressedAlpha,
-        xstyleProp,
-      ]}
+        !isDisabled && interactionOverlayPressedAlphaClassName,
+      )}
+      xstyle={xstyleProp}
       onClick={!isDisabled ? composedOnClick : undefined}
       onMouseUp={!isDisabled ? composedOnMouseUp : undefined}
       onPointerDown={

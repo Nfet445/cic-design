@@ -34,7 +34,6 @@ import {
   readTouchPresentation,
   useTouchPresentation,
 } from './touchPresentation';
-import {touchKeys} from './touchPresentation.stylex';
 
 /**
  * A device: what its primary pointer is, how big its viewport is, and
@@ -209,15 +208,13 @@ describe('touch presentation', () => {
     });
   });
 
-  it('holds the same keys the resolver defines', () => {
-    expect(touchKeys.touch).toBe(`@media ${TOUCH_QUERY}`);
-    expect(touchKeys.compact).toBe(`@media ${COMPACT_QUERY}`);
-    expect(touchKeys.compactTouch).toBe(`@media ${COMPACT_TOUCH_QUERY}`);
-    expect(touchKeys.iosSupports).toBe(`@supports ${IOS_SUPPORTS_QUERY}`);
-    expect(IOS_TOUCH_STYLE_KEYS).toEqual([
-      touchKeys.touch,
-      touchKeys.iosSupports,
-    ]);
+  it('keeps the resolver queries at their defined conditions', () => {
+    expect(TOUCH_QUERY).toBe('(pointer: coarse)');
+    expect(COMPACT_QUERY).toBe('(width < 768px), (height < 500px)');
+    expect(COMPACT_TOUCH_QUERY).toBe(
+      '(width < 768px) and (pointer: coarse), (height < 500px) and (pointer: coarse)',
+    );
+    expect(IOS_SUPPORTS_QUERY).toBe('(-webkit-touch-callout: none)');
   });
 
   it('keeps every touch and Reduce Motion key literal in core: no computed StyleX key', () => {
@@ -266,15 +263,18 @@ describe('touch presentation', () => {
     //   is that spelling exactly: a capital, a digit or a typo anywhere, in
     //   the at-rule, a feature or a value, fails.
     const pointerKeys = new Set<string>([
-      touchKeys.touch,
-      touchKeys.compactTouch,
-      touchKeys.iosSupports,
+      `@media ${TOUCH_QUERY}`,
+      `@media ${COMPACT_TOUCH_QUERY}`,
+      `@supports ${IOS_SUPPORTS_QUERY}`,
       '@media (any-pointer: coarse)',
       '@media (pointer: fine)',
       reducedMotionKeys.fade,
       reducedMotionKeys.instant,
     ]);
-    const references = new Set<string>([...pointerKeys, touchKeys.compact]);
+    const references = new Set<string>([
+      ...pointerKeys,
+      `@media ${COMPACT_QUERY}`,
+    ]);
     const lowered = [...references].map(reference => reference.toLowerCase());
     const root = path.resolve(__dirname, '..');
     const drifted: string[] = [];
@@ -341,8 +341,7 @@ describe('touch presentation', () => {
         } else if (
           /\.(ts|tsx)$/.test(entry.name) &&
           !/\.test\.|\.spec\./.test(entry.name) &&
-          entry.name !== 'touchPresentation.ts' &&
-          entry.name !== 'touchPresentation.stylex.ts'
+          entry.name !== 'touchPresentation.ts'
         ) {
           const lines = fs.readFileSync(full, 'utf8').split('\n');
           lines.forEach((line, index) => {

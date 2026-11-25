@@ -14,7 +14,7 @@ import {describe, it, expect, vi, beforeAll, afterAll} from 'vitest';
 import {act, render, screen, fireEvent, waitFor} from '@testing-library/react';
 import {__resetMenuPressForTest} from '../hooks/useMenuPress';
 import userEvent from '@testing-library/user-event';
-import {hasReleaseFade} from '../__tests__/pressState';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
 import {TabList} from './TabList';
 import type {TabListProps} from './TabList';
@@ -1896,9 +1896,9 @@ describe('pressed state', () => {
     // release, and the surface paints the pressed image on both touch arms.
     // The arm is read off the surface's class list: jsdom cannot parse the
     // built Tailwind sheet, so a computed style would assert nothing.
-    expect(hasReleaseFade(tab)).toBe(true);
     expectClassSet(tab, {
       includes: [
+        ...interactionOverlayPressedAlphaClassName.split(' '),
         'pointer-coarse:[&[data-astryx-press=on]]:[--_tab-press-image:var(--_press-paint-image)]',
         'pointer-coarse:[&[data-astryx-press=fading]]:[--_tab-press-image:var(--_press-paint-image)]',
       ],

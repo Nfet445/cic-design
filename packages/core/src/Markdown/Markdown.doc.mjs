@@ -252,6 +252,13 @@ export const docs = {
         default: 'auto',
         private: true,
       },
+      {
+        name: '--astryx-markdown-cell-min-width',
+        description:
+          'Minimum width of a table column. Markdown computes it from the content and writes it in ch units inline on each header cell; the cell reads it through its min-width class.',
+        default: 'auto',
+        private: true,
+      },
     ],
   },
   usage: {

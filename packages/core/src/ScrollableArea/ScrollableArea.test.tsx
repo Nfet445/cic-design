@@ -79,12 +79,28 @@ describe('ScrollableArea', () => {
 
   it('renders one native viewport and one real content box', () => {
     render(
-      <ScrollableArea label="Messages" data-testid="viewport">
+      <ScrollableArea
+        label="Messages"
+        data-testid="viewport"
+        className="consumer-class"
+        xstyle="consumer-xstyle">
         <p>Message history</p>
       </ScrollableArea>,
     );
 
     const viewport = screen.getByTestId('viewport');
+    expect(viewport).toHaveClass(
+      'astryx-scrollable-area',
+      'consumer-class',
+      'consumer-xstyle',
+      '[outline-width:0]',
+      '[outline-style:none]',
+      '[outline-offset:0]',
+      'focus-visible:[outline-width:var(--focus-outline-width)]',
+      'focus-visible:[outline-style:var(--focus-outline-style)]',
+      'focus-visible:[outline-color:var(--focus-outline-color)]',
+      'focus-visible:[outline-offset:var(--focus-outline-offset)]',
+    );
     expect(viewport).toHaveAccessibleName('Messages');
     expect(viewport).toHaveAttribute('role', 'group');
     expect(viewport).toHaveAttribute('data-scroll-axis', 'block');

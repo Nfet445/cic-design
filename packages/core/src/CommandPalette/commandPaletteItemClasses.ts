@@ -6,8 +6,8 @@
  * @output Utility class names for the item row and its three state backgrounds
  * @position Style primitives; scanned by the Tailwind build
  *
- * The pressed background stays a StyleX input (`interactionOverlayStyles`), so
- * it is not part of this map.
+ * The pressed background is the shared class arm
+ * (`interactionOverlayClasses`), so it is not part of this map.
  */
 
 /** The row itself: one line, full width, no native control chrome. */

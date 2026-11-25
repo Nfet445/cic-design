@@ -26,7 +26,6 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 
 import type {BaseProps} from '../BaseProps';
 import {useMergedRefs} from '../hooks/useMergedRefs';
@@ -38,7 +37,7 @@ import {
   useComponentTranslator,
 } from '../i18n/useComponentTranslator';
 import english from '../i18n/generated-english/InfoTip/InfoTip.generated';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {mergeProps} from '../utils/mergeProps';
 import {useTouchHitArea} from '../utils/touchHitArea';
 import {touchHitAreaLayerClassName} from '../internal/touchHitAreaClasses';
@@ -172,8 +171,14 @@ export function InfoTip({
         onPointerDownCapture={handlePointerDownCapture}
         onClick={handleClick}
         {...mergeProps(
-          {className: tw(infoTipTriggerClassName, touchHitAreaLayerClassName)},
-          stylex.props(focusOutlineStyles.focusVisible),
+          {
+            className: tw(
+              infoTipTriggerClassName,
+              touchHitAreaLayerClassName,
+              focusOutlineFocusVisibleClassName,
+            ),
+          },
+          undefined,
           tw(className, xstyleProps(xstyle).className),
           {...xstyleProps(xstyle).style, ...style},
         )}>

@@ -30,7 +30,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import type {SizeValue} from '../utils/types';
 import {FieldLabel} from '../Field/FieldLabel';
@@ -47,7 +46,7 @@ import {
 } from '../utils/rtlClasses';
 import {withholdCallerHandlers} from '../utils/disabledInteraction';
 import {indicatorScopeProps} from '../privateAttributes/indicatorScope.stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {useIndicatorFocusRing} from '../hooks/useIndicatorFocusRing';
 import {useBusyAnnouncement} from '../hooks/useBusyAnnouncement';
 import {usePressFeedback} from '../hooks/usePressFeedback';
@@ -57,7 +56,7 @@ import {themeProps} from '../utils/themeProps';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import {useTouchHitArea} from '../utils/touchHitArea';
 import {pressBoxProps} from '../privateAttributes/pressBox.stylex';
-import {indicatorPressPaintHandDownClassName} from '../privateAttributes/press.stylex';
+import {indicatorPressPaintHandDownClassName} from '../privateAttributes/pressClasses';
 import {registerBoxHold} from '../utils/boxHold';
 import {xstyleProps} from '../utils/xstyle';
 import {touchHitAreaLayerClassName} from '../internal/touchHitAreaClasses';
@@ -401,35 +400,26 @@ export function CheckboxInput({
         onClick={hasHitArea ? handleRowClick : undefined}
         {...(ownsPress ? pressable : undefined)}
         {...(!isDisabled ? indicatorScopeProps : undefined)}
-        {...mergeProps(
-          {
-            className: tw(
-              checkboxInputRowClassName({isLabelHidden, hasHitArea}),
-              // The touch hit band. Hover and focus reach the checkbox visual
-              // through the row's scope attribute rather than props, so the
-              // whole row drives it.
-              hasHitArea && touchHitAreaLayerClassName,
-              // An indicator in another package may not name the private press
-              // attribute. So the row hands its press image down to an
-              // indicator that paints its own press
-              // (`indicatorPressPaintHandDownClassName`). Under a row that owns
-              // the press, the box takes the row's painted strength instead.
-              !isDisabled &&
-                isRowPressSurface &&
-                checkboxInputRowPressImageClassName,
-              !isDisabled &&
-                !isRowPressSurface &&
-                indicatorPressPaintHandDownClassName,
-            ),
-          },
-          stylex.props(
-            // The touch press's strength and release live on the row the
-            // controller writes to; the layer over the checkbox box inherits
-            // and paints it. Under a row that owns the press, the box inherits
-            // that row's strength instead.
-            ownsPress && interactionOverlayStyles.pressedAlpha,
+        {...mergeProps({
+          className: tw(
+            checkboxInputRowClassName({isLabelHidden, hasHitArea}),
+            // The touch hit band. Hover and focus reach the checkbox visual
+            // through the row's scope attribute rather than props, so the
+            // whole row drives it.
+            hasHitArea && touchHitAreaLayerClassName,
+            // An indicator in another package may not name the private press
+            // attribute. So the row hands its press image down to an
+            // indicator that paints its own press
+            // (`indicatorPressPaintHandDownClassName`). Under a row that owns
+            // the press, the box takes the row's painted strength instead.
+            !isDisabled &&
+              isRowPressSurface &&
+              checkboxInputRowPressImageClassName,
+            // The press owner hands its current strength down to the indicator.
+            ownsPress && interactionOverlayPressedAlphaClassName,
+            ownsPress && indicatorPressPaintHandDownClassName,
           ),
-        )}>
+        })}>
         <div
           // iOS answers a long hold on the box with a text selection and no
           // click. The press controller holds the row's selection for a press

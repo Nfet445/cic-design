@@ -36,6 +36,7 @@ import {
 } from '../utils/focusOutlineClasses';
 import {
   classesOf,
+  expectClassSet,
   stylesheetOf,
   type Stylesheet,
 } from '../__tests__/classNameAssertions';
@@ -47,6 +48,10 @@ import {
   sideNavItemPrimaryIndentClassName,
 } from './sideNavItemClasses';
 import {navItemSelectedClassName} from '../NavItem/navItemClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {Button} from '../Button';
 import {SideNav} from './SideNav';
 import {__resetMenuPressForTest} from '../hooks/useMenuPress';
@@ -1054,6 +1059,13 @@ describe('SideNavItem', () => {
     render(<SideNavItem label="Dashboard" isSelected />);
     const button = screen.getByRole('button');
     expect(button).toHaveAttribute('aria-current', 'page');
+    expectClassSet(button, {
+      includes: [
+        ...navItemSelectedClassName().split(' '),
+        ...interactionOverlayBackgroundColorClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
+    });
   });
 
   it('does not set aria-current when not selected', () => {
@@ -3446,9 +3458,10 @@ describe('forced colors (WCAG 1.4.11)', () => {
     // it outranks the overlay's own hover rule by specificity rather than by
     // the sheet's order.
     expect(
-      classesOf(row).some(className =>
-        className.includes('aria-current=page]:hover') &&
-        className.includes('forced-colors:bg-[color:Highlight]'),
+      classesOf(row).some(
+        className =>
+          className.includes('aria-current=page]:hover') &&
+          className.includes('forced-colors:bg-[color:Highlight]'),
       ),
     ).toBe(true);
   });

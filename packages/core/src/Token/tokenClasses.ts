@@ -7,9 +7,10 @@
  *   invisible action control and its remove button
  * @position Style primitives; scanned by the Tailwind build
  *
- * The pressed background stays a StyleX input (`interactionOverlayStyles`):
- * it is the shared press machine, not this component's paint. Everything a
- * theme reads by name — surface, text, size — is a class here.
+ * The pressed background is the shared class arm
+ * (`interactionOverlayClasses`): it is the shared press machine, not this
+ * component's paint. Everything a theme reads by name — surface, text, size —
+ * is a class here.
  */
 
 import {tw} from '../utils/tw';

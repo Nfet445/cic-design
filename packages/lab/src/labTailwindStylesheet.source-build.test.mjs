@@ -11,10 +11,20 @@
  *   FR8, FR10); the components' own tests assert the class set
  */
 
+import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 
 import {buildTailwindStylesheet} from '../../build/src/tailwind-stylesheet.mjs';
+import {buildAstryxTailwindCss} from '../../core/scripts/build-css-tailwind.mjs';
+import {buttonClassName} from '../../core/src/Button/buttonClasses';
+import {
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../../core/src/privateAttributes/pressClasses';
+import {interactionOverlayPressedAlphaClassName} from '../../core/src/utils/interactionOverlayClasses';
 import {
   describeTailwindStylesheet,
   STYLEX_GZIP_BUDGETS,
@@ -149,3 +159,194 @@ describeTailwindStylesheet({
   classNames: labClassNames(),
   budget: STYLEX_GZIP_BUDGETS.lab,
 });
+
+describe.runIf(existsSync(chromium.executablePath()))(
+  'TransferList header action cascade',
+  () => {
+    let browser;
+    let coreSheet;
+
+    beforeAll(async () => {
+      coreSheet = await buildAstryxTailwindCss();
+      browser = await chromium.launch();
+    }, 60_000);
+
+    afterAll(async () => {
+      await browser?.close();
+    });
+
+    const buttonClasses = [
+      'astryx-button',
+      buttonClassName({
+        variant: 'ghost',
+        size: 'sm',
+        elevation: 'none',
+        isIconOnly: false,
+        isInactive: false,
+        isTrulyDisabled: false,
+        isGrouped: false,
+        orientation: 'horizontal',
+      }),
+      rowPressImageClassName,
+      rowPressLayerClassName,
+      interactionOverlayPressedAlphaClassName,
+      transferListClasses.transferListHeaderActionClassName,
+    ].join(' ');
+
+    async function mountAction(page, core, order) {
+      await page.setContent(`
+      <style>${order === 'core first' ? core + sheet : sheet + core}</style>
+      <style>
+        :root {
+          --size-element-sm: 28px;
+          --spacing-2: 8px;
+          --spacing-3: 12px;
+          --radius-element: 6px;
+          --text-label-size: 12px;
+          --text-label-leading: 16px;
+          --font-weight-medium: 500;
+          --text-body-size: 14px;
+          --text-body-weight: 400;
+          --text-body-leading: 20px;
+          --color-text-primary: rgb(0, 0, 0);
+          --color-text-accent: rgb(45, 80, 195);
+          --color-overlay-hover: rgb(235, 235, 235);
+          --color-overlay-pressed: rgb(215, 215, 215);
+          --duration-exit: 400ms;
+          --ease-exit: ease-out;
+        }
+        @layer utilities { .consumer-reset { background-image: none; } }
+        .legacy-reset:not(#\\#) { background-image: none; }
+      </style>
+      <button class="${buttonClasses}">Add all</button>
+    `);
+      return page.getByRole('button', {name: 'Add all'});
+    }
+
+    it.each(['core first', 'lab first'])(
+      'preserves a mouse press and header layout (%s)',
+      async order => {
+        const page = await browser.newPage();
+        try {
+          const action = await mountAction(page, coreSheet, order);
+          const style = () =>
+            action.evaluate(element => {
+              const css = getComputedStyle(element);
+              return {
+                image: css.backgroundImage,
+                decoration: css.textDecorationLine,
+                color: css.color,
+                padding: css.padding,
+                radius: css.borderRadius,
+                font: [css.fontSize, css.fontWeight, css.lineHeight],
+              };
+            });
+          expect(await style()).toEqual({
+            image: 'none',
+            decoration: 'none',
+            color: 'rgb(45, 80, 195)',
+            padding: '0px',
+            radius: '0px',
+            font: ['14px', '400', '20px'],
+          });
+          const box = await action.boundingBox();
+          expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(24);
+          await action.hover();
+          expect(await style()).toMatchObject({
+            image: 'linear-gradient(rgb(235, 235, 235), rgb(235, 235, 235))',
+            decoration: 'underline',
+          });
+          await page.mouse.down();
+          expect((await style()).image).toBe(
+            'linear-gradient(rgb(215, 215, 215), rgb(215, 215, 215))',
+          );
+          await page.mouse.up();
+          for (const override of ['consumer-reset', 'legacy-reset']) {
+            await action.evaluate(
+              (element, className) => element.classList.add(className),
+              override,
+            );
+            expect((await style()).image).toBe('none');
+            await page.mouse.down();
+            expect((await style()).image).toBe('none');
+            await page.mouse.up();
+            await action.evaluate(
+              (element, className) => element.classList.remove(className),
+              override,
+            );
+          }
+          await action.evaluate(element => {
+            element.setAttribute('aria-disabled', 'true');
+            element.setAttribute('data-astryx-press', 'on');
+          });
+          expect(await style()).toMatchObject({
+            image: 'none',
+            decoration: 'none',
+          });
+        } finally {
+          await page.close();
+        }
+      },
+    );
+
+    it.each(['core first', 'lab first'])(
+      'paints a coarse press only on the compositor layer (%s)',
+      async order => {
+        const page = await browser.newPage({
+          hasTouch: true,
+          isMobile: true,
+          reducedMotion: 'reduce',
+        });
+        try {
+          expect(
+            await page.evaluate(() => matchMedia('(pointer: coarse)').matches),
+          ).toBe(true);
+          // Keep hover rules active too, as on a hover-capable coarse pointer.
+          const hybridSheet = coreSheet.replaceAll(
+            /\(hover\s*:\s*hover\)/g,
+            '(pointer: coarse)',
+          );
+          const action = await mountAction(page, hybridSheet, order);
+          await action.hover();
+          expect(
+            await action.evaluate(
+              element => getComputedStyle(element).backgroundImage,
+            ),
+          ).toContain('rgb(235, 235, 235)');
+          await page.mouse.down();
+          expect(
+            await action.evaluate(
+              element => getComputedStyle(element).backgroundImage,
+            ),
+          ).toBe('none');
+          await page.mouse.up();
+          for (const state of ['on', 'fading']) {
+            const paint = await action.evaluate((element, press) => {
+              element.setAttribute('data-astryx-press', press);
+              const host = getComputedStyle(element);
+              const layer = getComputedStyle(element, '::before');
+              return {
+                image: host.backgroundImage,
+                hostAnimation: host.animationName,
+                layer: layer.content,
+                layerColor: layer.backgroundColor,
+                layerAnimation: layer.animationName,
+                layerDuration: layer.animationDuration,
+              };
+            }, state);
+            expect(paint).toMatchObject({
+              image: 'none',
+              hostAnimation: 'none',
+              layer: '""',
+              layerColor: 'rgb(215, 215, 215)',
+              layerAnimation: state === 'on' ? 'none' : 'astryxRowPressRelease',
+            });
+            if (state === 'fading') expect(paint.layerDuration).toBe('0.2s');
+          }
+        } finally {
+          await page.close();
+        }
+      },
+    );
+  },
+);

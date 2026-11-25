@@ -104,8 +104,18 @@ const PRESS_PAINT = new RegExp(
 );
 
 const PRESS_ARM = new RegExp(
-  `':active|'(?::is\\()?\\[data-astryx-press=|interactionOverlayStyles\\.|indicatorPressPaintStyles\\.|rowPressPaintStyles\\.|${PRESS_PAINT.source}`,
+  `':active|'(?::is\\()?\\[data-astryx-press=|interactionOverlayStyles\\.|interactionOverlayPressedAlphaClassName|indicatorPressPaintStyles\\.|rowPressPaintStyles\\.|${PRESS_PAINT.source}`,
 );
+function hasPressArm(text: string): boolean {
+  // Importing or re-exporting the shared alpha recipe does not apply it.
+  return PRESS_ARM.test(
+    text.replace(
+      /^(?:import|export)\s*\{[^}]*\}\s*from\s+'[^']*interactionOverlayClasses';/gm,
+      '',
+    ),
+  );
+}
+
 const ANCESTOR_ARM =
   /stylex\.when\.ancestor\(\s*'(?::active|\[data-astryx-press=[^)]*)',\s*(\w+)\s*,?\s*\)/g;
 
@@ -184,7 +194,7 @@ function importers(file: string): string[] {
 }
 
 const pressArmFiles = [...source.entries()]
-  .filter(([file, text]) => !MODEL_FILES.has(file) && PRESS_ARM.test(text))
+  .filter(([file, text]) => !MODEL_FILES.has(file) && hasPressArm(text))
   .map(([file]) => file)
   .sort();
 
@@ -247,6 +257,19 @@ describe('every surface that paints a press is reachable by the touch press cont
     },
   );
 
+  it('counts an applied alpha recipe, not its barrel re-export', () => {
+    const reexport =
+      "export {\n  interactionOverlayPressedAlphaClassName,\n} from './interactionOverlayClasses';";
+    expect(hasPressArm(reexport)).toBe(false);
+    expect(hasPressArm(reexport.replace('export', 'import'))).toBe(false);
+    expect(
+      hasPressArm(
+        `${reexport}\nconst className = interactionOverlayPressedAlphaClassName;`,
+      ),
+    ).toBe(true);
+    expect(pressArmFiles).toContain('AvatarGroup/AvatarGroupOverflow.tsx');
+  });
+
   it('counts a ListItem or Item handed an interactiveRef as marked', () => {
     expect(delegatesToItem('<ListItem label="a" interactiveRef={ref} />')).toBe(
       true,
@@ -276,7 +299,7 @@ describe('every surface that paints a press is reachable by the touch press cont
     );
     const unexplained = marked.filter(file => {
       const text = source.get(file) ?? '';
-      if (PRESS_ARM.test(text)) {
+      if (hasPressArm(text)) {
         return false;
       }
       return ![...scopeNames].some(scope =>

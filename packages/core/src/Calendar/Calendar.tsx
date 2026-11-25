@@ -27,7 +27,6 @@ import {
   useRef,
 } from 'react';
 import type {BaseProps} from '../BaseProps';
-import * as stylex from '@stylexjs/stylex';
 import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {useAnnounce, useGridFocus} from '../hooks';
@@ -99,8 +98,10 @@ import {
 } from '../utils/calendarSystem';
 import {mergeProps, composeEventHandlers} from '../utils';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {useToday} from '../hooks/useToday';
 import {getInitialFocusDate} from './getInitialFocusDate';
@@ -1505,11 +1506,8 @@ function DayCell({
             //   'today-in-range' → today, not single-selected, inside a range
             marker: markerState,
           }),
-          stylex.props(
-            // The strength and the release; the paint is a class below.
-            interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            interactionOverlayPressedAlphaClassName,
             interactionOverlayBackgroundImageClassName,
             dayButtonClassName({
               isOutside,

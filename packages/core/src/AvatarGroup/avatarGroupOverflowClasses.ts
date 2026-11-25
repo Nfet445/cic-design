@@ -26,9 +26,21 @@ const BASE_CLASS = tw(
   'border-2 border-[color:var(--color-background-surface)] box-border',
   // Breathing room so multi-digit counts do not crowd the pill's edges.
   'px-[var(--spacing-2)]',
-  // Neutral tint layer, painted over the opaque base from `base`.
-  'bg-[linear-gradient(var(--color-neutral),var(--color-neutral))]',
+  '[--_avatar-overflow-neutral:linear-gradient(var(--color-neutral),var(--color-neutral))]',
+  // The button's image also wins over a same-layer background utility.
+  '[&:where(:not(button)),&:is(button)]:[background-image:var(--_avatar-overflow-neutral)]',
 );
+
+// A hover-capable coarse pointer keeps the mouse active arm, as in the
+// legacy recipe. On touch-only pointers the base image covers native active.
+/* eslint-disable @astryx/no-raw-private-attribute -- Tailwind scans class
+   text, so the press attribute has to appear literally in a class name. */
+const BUTTON_PAINT_CLASS = tw(
+  '[@media(hover:hover)]:[&:hover:where(:not(:active,:disabled,[aria-disabled=true]))]:[background-image:linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover)),var(--_avatar-overflow-neutral)]',
+  '[@media(hover:hover),not_(pointer:coarse)]:[&:active:where(:not(:disabled,[aria-disabled=true]))]:[background-image:linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed)),var(--_avatar-overflow-neutral)]',
+  '[&[data-astryx-press]:is([data-astryx-press=on],[data-astryx-press=fading]):where(:not(:disabled,[aria-disabled=true]))]:[background-image:var(--_press-paint-image),var(--_avatar-overflow-neutral)]',
+);
+/* eslint-enable @astryx/no-raw-private-attribute */
 
 export const avatarGroupOverflowClassName = {
   base: BASE_CLASS,
@@ -40,6 +52,7 @@ export const avatarGroupOverflowClassName = {
     'cursor-pointer py-0',
     'disabled:cursor-default',
     'aria-disabled:cursor-default',
+    BUTTON_PAINT_CLASS,
   ),
   /**
    * Matches Avatar's own overlap rule. AvatarGroup pads its start edge by the

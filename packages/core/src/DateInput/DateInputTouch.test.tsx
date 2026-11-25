@@ -42,6 +42,7 @@ import {fileURLToPath} from 'node:url';
 import {useState} from 'react';
 import type {ISODateString} from '../utils';
 import {classesOf} from '../__tests__/classNameAssertions';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {dayButtonClassName} from '../Calendar/calendarClasses';
 import type {DayButtonState} from '../Calendar/calendarClasses';
 import {InputGroup} from '../InputGroup';
@@ -319,6 +320,17 @@ function weekdayRow(): HTMLElement {
   }
   return row as HTMLElement;
 }
+
+describe('DateInput touch header focus ring', () => {
+  it('draws the shared ring on the month/year header', () => {
+    renderAndOpen();
+    const header = document.querySelector('[data-title="month-year"]');
+    expect(header).not.toBeNull();
+    for (const className of focusOutlineFocusVisibleClassName.split(/\s+/)) {
+      expect(header).toHaveClass(className);
+    }
+  });
+});
 
 describe('DateInput — open-sheet disablement', () => {
   it('blocks selection after the open sheet becomes disabled, retaining value and focus', () => {

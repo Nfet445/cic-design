@@ -18,7 +18,6 @@
  */
 
 import React, {type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {navItemClassName} from '../NavItem/navItemClasses';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import type {LinkComponentType} from '../Link/types';
@@ -28,8 +27,10 @@ import type {BaseProps} from '../BaseProps';
 import {useCloseMobileDrawerOnActivate} from '../AppShell/useCloseMobileDrawerOnActivate';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {isRenderable} from '../utils/isRenderable';
 import {tw} from '../utils/tw';
@@ -141,11 +142,8 @@ export function TopNavMegaMenuItem({
         {...elementProps}
         {...mergeProps(
           themeProps('top-nav-mega-menu-item', {mode: 'drawer'}),
-          stylex.props(
-            // The strength and the release; the colour is a class below.
-            interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            interactionOverlayPressedAlphaClassName,
             navItemClassName(),
             topNavMegaMenuItemDrawerClassName(),
             className,
@@ -185,11 +183,8 @@ export function TopNavMegaMenuItem({
       tabIndex={tabIndex}
       {...mergeProps(
         themeProps('top-nav-mega-menu-item'),
-        stylex.props(
-          // The strength and the release; the colour is a class below.
-          interactionOverlayStyles.pressedAlpha,
-        ),
         tw(
+          interactionOverlayPressedAlphaClassName,
           topNavMegaMenuItemClassName(),
           className,
           interactionOverlayBackgroundColorClassName,

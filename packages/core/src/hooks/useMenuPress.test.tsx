@@ -534,16 +534,16 @@ describe('useMenuPress — the row a held press lights (spec:AST-094 FR27, FR43)
         'utf8',
       );
       expect(source).toContain('menuPressLitRowClassName,');
-      expect(source).toContain('menuRowStateStyles.');
+      expect(source).toMatch(/menuRow(State|PaintedState)ClassName,/);
     }
     // The row's focus paint reads the variable the lit class sets.
     const rowState = readFileSync(
-      resolve(__dirname, '../DropdownMenu/menuRowState.stylex.ts'),
+      resolve(__dirname, '../DropdownMenu/menuRowStateClasses.ts'),
       'utf8',
     );
-    expect(rowState).toContain('var(--_menu-row-focus-paint, ');
+    expect(rowState).toContain('var(--_menu-row-focus-paint,');
     // The one family with an :active background reads its variable there too.
-    expect(rowState).toContain('var(--_menu-row-active-paint, ');
+    expect(rowState).toContain('var(--_menu-row-active-paint,');
     // Both variables are set by the lit class, not by the row's own map.
     const litClasses = readFileSync(
       resolve(__dirname, '../privateAttributes/menuPressLitClasses.ts'),

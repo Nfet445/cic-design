@@ -31,6 +31,7 @@ import type {BaseProps} from '../BaseProps';
 import {
   avatarContentClassName,
   avatarFallbackClassName,
+  avatarGroupRingClassName,
   avatarImageClassName,
   avatarInitialsClassName,
   avatarInteractiveClassName,
@@ -42,10 +43,6 @@ import {
   avatarStatusCornerClassName,
   avatarVars,
 } from './avatarClasses';
-import {
-  avatarGroupDynamicStyles,
-  avatarGroupStyles,
-} from './avatarGroupRing.stylex';
 
 /** A per-instance value reaches CSS as one of the avatar's own variables. */
 type AvatarInstanceStyle = React.CSSProperties &
@@ -61,7 +58,6 @@ import {mergeProps} from '../utils';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import {themeProps} from '../utils/themeProps';
 import {firstCharacter} from '../utils/characters';
-import * as stylex from '@stylexjs/stylex';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {useTooltip} from '../Tooltip/useTooltip';
@@ -711,13 +707,9 @@ export function Avatar({
   // `<a>`/`<button>` and the static `<div>` carry the exact same box.
   const rootStylexProps = mergeProps(
     themeProps('avatar', {size: resolvedSize, shape: resolvedShape}),
-    stylex.props(
-      avatarGroup && avatarGroupStyles.ring,
-      avatarGroup && avatarGroupStyles.overlap,
-      avatarGroup && avatarGroupDynamicStyles.overlap(-avatarGroup.overlap),
-    ),
     tw(
       avatarRootClassName,
+      avatarGroup && avatarGroupRingClassName,
       avatarShapeClassName[resolvedShape],
       isInteractive && avatarInteractiveClassName,
       focusOutlineFocusVisibleClassName,
@@ -728,6 +720,9 @@ export function Avatar({
     // variable the sizing classes read; a caller's `style` still wins.
     {
       [avatarVars.size]: `${numericSize}px`,
+      ...(avatarGroup && {
+        [avatarVars.groupOverlap]: `${-avatarGroup.overlap}px`,
+      }),
       ...xstyleProps(xstyle).style,
       ...style,
     } as AvatarInstanceStyle,

@@ -156,7 +156,7 @@ describe('FieldStatus', () => {
 
       // jsdom cannot resolve the class, so the assertion quotes its text.
       expect(classesOf(screen.getByTestId('fs'))).toContain(
-        '[margin-top:calc(-1*var(--_field-status-overlap,var(--spacing-1-5)))]',
+        '[margin-top:calc(-1_*_var(--_field-status-overlap,var(--spacing-1-5)))]',
       );
     });
 

@@ -68,8 +68,7 @@ import {
 import english from '../i18n/generated-english/Switch/Switch.generated';
 
 registerEnglishFallback(english);
-import * as stylex from '@stylexjs/stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {pressHoldsDragProps} from '../privateAttributes/pressHoldsDrag.stylex';
 import {useSwitchTouch, type SwitchTouchParts} from './useSwitchTouch';
 import {useIsomorphicLayoutEffect} from '../hooks/useIsomorphicLayoutEffect';
@@ -507,8 +506,7 @@ export function Switch({
             isLabelHidden,
             isSpread: labelSpacing === 'spread',
           }),
-          !isDisabled &&
-            stylex.props(interactionOverlayStyles.pressedAlpha).className,
+          !isDisabled && interactionOverlayPressedAlphaClassName,
           !isDisabled && switchPressOwnerClassName,
         )}>
         {' '}

@@ -16,17 +16,17 @@ import {readFileSync} from 'node:fs';
 import {describe, it, expect, vi, beforeEach, afterEach} from 'vitest';
 import {render, screen, fireEvent, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {hasReleaseFade} from '../__tests__/pressState';
 import {CheckboxInput} from './CheckboxInput';
 import {Theme} from '../theme/Theme';
 import {defineTheme} from '../theme/defineTheme';
 import {expectClassSet} from '../__tests__/classNameAssertions';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {
   rtlCenterInlineBlockOffsetClassName,
   rtlCenterInlineClassName,
 } from '../utils/rtlClasses';
 import {__resetLiveRegionsForTest} from '../hooks/useAnnounce';
-import {FOCUS_OUTLINE_PARTS} from '../utils/focusOutline.stylex';
+import {FOCUS_OUTLINE_PARTS} from '../utils/focusOutlineValues';
 import {
   indicatorPressFillClassName,
   indicatorPressImageClassName,
@@ -36,30 +36,6 @@ import {
   checkboxInputPressOverlayClassName,
 } from './checkboxInputClasses';
 import {indicatorPressPaintHandDownClassName} from '../privateAttributes/pressClasses';
-
-interface InjectedRule {
-  selector: string;
-  text: string;
-  media: string | null;
-}
-
-function injectedRules(): InjectedRule[] {
-  const walk = (rules: CSSRuleList, condition: string | null): InjectedRule[] =>
-    [...rules].flatMap((rule): InjectedRule[] => {
-      const {selectorText} = rule as CSSStyleRule;
-      if (typeof selectorText === 'string') {
-        return [{selector: selectorText, text: rule.cssText, media: condition}];
-      }
-      const nested = (rule as CSSGroupingRule).cssRules;
-      if (nested == null) {
-        return [];
-      }
-      const own = (rule as CSSMediaRule).media?.mediaText;
-      return walk(nested, own != null && own !== '' ? own : condition);
-    });
-
-  return [...document.styleSheets].flatMap(sheet => walk(sheet.cssRules, null));
-}
 
 afterEach(() => {
   __resetLiveRegionsForTest();
@@ -1074,6 +1050,9 @@ describe('pressed state', () => {
       throw new Error('the checkbox has no indicator wrapper');
     }
     expect(wrapper.classList.contains(indicatorPressFillClassName)).toBe(false);
+    expectClassSet(wrapper.parentElement!, {
+      excludes: interactionOverlayPressedAlphaClassName.split(' '),
+    });
     for (const name of indicatorPressImageClassName.split(' ')) {
       expect(wrapper.classList.contains(name)).toBe(false);
     }
@@ -1092,7 +1071,9 @@ describe('pressed state', () => {
     // The controller writes the row; the row owns the strength and its
     // release, and the owner-drawn layer over the indicator paints the pressed
     // token at that strength on both touch arms.
-    expect(hasReleaseFade(row)).toBe(true);
+    expectClassSet(row, {
+      includes: interactionOverlayPressedAlphaClassName.split(' '),
+    });
     // The image arm names both the on and the fading state of the row, so the
     // layer paints through the whole release at the strength the row runs.
     for (const name of indicatorPressImageClassName.split(' ')) {
@@ -1135,24 +1116,9 @@ describe('an indicator that paints its own press', () => {
     const {container} = render(
       <CheckboxInput label="Accept terms" value={false} onChange={() => {}} />,
     );
-    const {row} = partsOf(container);
-    const handed = indicatorPressPaintHandDownClassName.split(' ');
-    expect(handed.length).toBeGreaterThan(0);
-    for (const name of handed) {
-      expect(row.classList.contains(name)).toBe(true);
-      // A pressed ancestor row hands nothing down: only the row's own states do.
-      expect(name).toMatch(/^\[&\[data-astryx-press=(on|fading)\]\]/);
-    }
-    const imageArms = handed.filter(name =>
-      name.includes('[--_indicator-press-image:var(--_press-paint-image)]'),
-    );
-    expect(imageArms.length).toBeGreaterThan(0);
-    // No default of its own: a default would print beside the arm and beat it.
-    expect(
-      row.className
-        .split(' ')
-        .filter(name => name.includes('--_indicator-press-image')),
-    ).toEqual(imageArms);
+    const {row, wrapper} = partsOf(container);
+    expect(row).toHaveClass(indicatorPressPaintHandDownClassName);
+    expect(wrapper).not.toHaveClass(indicatorPressPaintHandDownClassName);
   });
 
   it('hands nothing down from a disabled checkbox', () => {
@@ -1165,10 +1131,7 @@ describe('an indicator that paints its own press', () => {
       />,
     );
     const {row} = partsOf(container);
-    for (const name of indicatorPressPaintHandDownClassName.split(' ')) {
-      expect(row.classList.contains(name)).toBe(false);
-    }
-    expect(row.className).not.toContain('--_indicator-press-image');
+    expect(row).not.toHaveClass(indicatorPressPaintHandDownClassName);
   });
 
   it('leaves its rounded-square press layer off over an indicator marked as painting its own press', () => {

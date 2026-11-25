@@ -114,7 +114,7 @@ export const chatReasoningContentInnerClassName = tw(
 /** The text starts past the 16px icon and its gap. */
 export const chatReasoningContentPaddingClassName = tw(
   'pt-2',
-  'ps-[calc(16px_+_var(--spacing-1.5))]',
+  'ps-[calc(16px_+_var(--spacing-1-5))]',
   'font-sans',
   'text-[length:var(--text-supporting-size)]',
   'leading-[var(--text-supporting-leading)]',

@@ -5,7 +5,7 @@ import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {CommentPin} from './CommentPin';
 import * as stylex from '@stylexjs/stylex';
-import {interactionOverlayStyles} from '@astryxdesign/core/utils';
+import {interactionOverlayPressedAlphaClassName} from '@astryxdesign/core/utils';
 
 const legacyOverride = stylex.create({
   root: {
@@ -42,14 +42,23 @@ describe('CommentPin', () => {
       />,
     );
     const pin = screen.getByRole('button', {name: 'Open'});
-    const expected = stylex.props(
-      interactionOverlayStyles.pressedAlpha,
-      legacyOverride.root,
+    expect(pin).toHaveClass(
+      ...interactionOverlayPressedAlphaClassName.split(' '),
     );
-    expect(expected.className).toBeTruthy();
-    for (const className of (expected.className ?? '').split(' ')) {
-      expect(pin).toHaveClass(className);
-    }
+    pin.setAttribute('data-astryx-press', 'fading');
+
+    // The built alpha recipe assigns `both` in astryx-base. Only top-level
+    // matching rules are collected here: an unlayered normal rule wins over it.
+    const unlayeredFillModes = Array.from(document.styleSheets)
+      .flatMap(sheet => Array.from(sheet.cssRules))
+      .filter(
+        (rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule &&
+          rule.style.getPropertyValue('animation-fill-mode') !== '' &&
+          pin.matches(rule.selectorText),
+      )
+      .map(rule => rule.style.getPropertyValue('animation-fill-mode'));
+    expect(unlayeredFillModes).toEqual(['forwards']);
   });
 
   it('applies consumer xstyle and preserves style precedence', () => {

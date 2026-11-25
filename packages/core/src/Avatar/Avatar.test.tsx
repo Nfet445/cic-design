@@ -5,6 +5,7 @@ import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
 import {act, render, screen, fireEvent} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {Avatar} from './Avatar';
+import {avatarGroupRingClassName, avatarVars} from './avatarClasses';
 import {AvatarStatusDot} from './AvatarStatusDot';
 import {AvatarGroup} from '../AvatarGroup';
 import {expectClassSet} from '../__tests__/classNameAssertions';
@@ -33,6 +34,73 @@ function initialsElement(initials: string): HTMLElement {
   }
   return el;
 }
+
+describe('Avatar group styling', () => {
+  it.each([
+    ['static', {}],
+    ['button', {onClick: () => {}}],
+    ['link', {href: '/ada'}],
+  ])('applies group styles to a %s root', (_variant, rootProps) => {
+    render(
+      <AvatarGroup>
+        <Avatar
+          name="Ada"
+          data-testid="grouped-avatar"
+          data-example="caller"
+          className="caller-class"
+          xstyle={{color: 'red'}}
+          style={{color: 'blue'}}
+          {...rootProps}
+        />
+      </AvatarGroup>,
+    );
+    const root = screen.getByTestId('grouped-avatar');
+    expect(root.className).toContain('astryx-avatar');
+    expectClassSet(root, {includes: avatarGroupRingClassName.split(/\s+/)});
+    expect(root.classList.contains('caller-class')).toBe(true);
+    expect(root.style.getPropertyValue(avatarVars.groupOverlap)).toBe('-9px');
+    expect(root.style.color).toBe('blue');
+    expect(root).toHaveAttribute('data-example', 'caller');
+    expect(root).toHaveAttribute('data-size', 'md');
+    expect(root).toHaveAttribute('data-shape', 'circle');
+    if (_variant !== 'static') {
+      expect(root).toHaveAttribute('data-avatar-item', '');
+    }
+  });
+
+  it('uses the group size and lets the caller override the dynamic value', () => {
+    const {rerender} = render(
+      <AvatarGroup size="lg">
+        <Avatar name="Ada" data-testid="sized-avatar" />
+      </AvatarGroup>,
+    );
+    expect(
+      screen
+        .getByTestId('sized-avatar')
+        .style.getPropertyValue(avatarVars.groupOverlap),
+    ).toBe('-12px');
+    const override = {[avatarVars.groupOverlap]: '21px', color: 'red'};
+    rerender(
+      <AvatarGroup size="lg">
+        <Avatar name="Ada" data-testid="sized-avatar" style={override} />
+      </AvatarGroup>,
+    );
+    expect(
+      screen
+        .getByTestId('sized-avatar')
+        .style.getPropertyValue(avatarVars.groupOverlap),
+    ).toBe('21px');
+  });
+
+  it('does not apply group styles to a standalone avatar', () => {
+    render(<Avatar name="Ada" data-testid="standalone-avatar" />);
+    const root = screen.getByTestId('standalone-avatar');
+    for (const name of avatarGroupRingClassName.split(/\s+/)) {
+      expect(root.classList.contains(name)).toBe(false);
+    }
+    expect(root.style.getPropertyValue(avatarVars.groupOverlap)).toBe('');
+  });
+});
 
 describe('Avatar', () => {
   it('exposes role="img" with the name as accessible name', () => {

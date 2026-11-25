@@ -20,7 +20,7 @@
 import {use, useMemo, type ReactElement, type Ref} from 'react';
 import {TableRuntimeContext, registerTableScrollWrapper} from './tableRuntime';
 import {mergeRefs} from '../utils/mergeRefs';
-import * as stylex from '@stylexjs/stylex';
+import {legacyXstyleProps} from '../utils/xstyle';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {BaseTable} from './BaseTable';
 import {TableContext} from './TableContext';
@@ -198,7 +198,7 @@ function TableScrollWrapper({
     ref: wrapperRef,
     ...mergeProps(
       themeProps('table-scroll-wrapper'),
-      stylex.props(...(pluginStyles ?? [])),
+      legacyXstyleProps(...(pluginStyles ?? [])),
       tw(
         TABLE_SCROLL_WRAPPER_CLASS,
         // A tab stop once the table scrolls inline: the shared ring, which a

@@ -16,6 +16,9 @@ import {readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 
 import {beforeAll, describe, expect, it} from 'vitest';
+import {createElement} from 'react';
+import {render, screen} from '@testing-library/react';
+import {ComplexSelector} from './ComplexSelector/ComplexSelector';
 
 import {buildAstryxTailwindCss} from '../scripts/build-css-tailwind.mjs';
 import {stylesheetOf, type Stylesheet} from './__tests__/classNameAssertions';
@@ -48,10 +51,9 @@ const FLOORED_FLOOR_FILES = [
   'Field/panelSearchInputClasses.ts',
   'Typeahead/typeaheadClasses.ts',
   'NumberInput/numberInputClasses.ts',
-  // Still on StyleX: the component source carries the declaration.
-  'ComplexSelector/ComplexSelector.tsx',
+  'ComplexSelector/complexSelectorClasses.ts',
   'DateTimeInput/nativePickerSegmentClasses.ts',
-  'Selector/Selector.tsx',
+  'Selector/selectorClasses.ts',
   // The rich-text package carries the same floor; its path is relative to
   // packages/core/src.
   '../../richtext/src/richTextEditorClasses.ts',
@@ -60,6 +62,13 @@ const FLOORED_FLOOR_FILES = [
 /** The utility class that states the floor, both variants in order. */
 const IOS_GATED_CLASS_FLOOR =
   /pointer-coarse:\[@supports\(-webkit-touch-callout:none\)\]:text-\[length:max\(1rem,var\(--text-(?:body|label)-size\)\)\]/;
+
+const SELECTOR_FLOOR_CLASSES: Record<string, string> = {
+  'ComplexSelector/complexSelectorClasses.ts':
+    'pointer-coarse:[@supports(-webkit-touch-callout:none)]:[&.astryx-complex-selector]:[font-size:max(1rem,var(--text-label-size))]',
+  'Selector/selectorClasses.ts':
+    'pointer-coarse:[@supports(-webkit-touch-callout:none)]:[&.astryx-selector]:[font-size:max(1rem,var(--text-label-size))]',
+};
 
 /** The same floor as a StyleX declaration: the coarse query's only member. */
 const IOS_GATED_STYLEX_FLOOR =
@@ -108,9 +117,12 @@ describe('the 16px input floor', () => {
     expect(FLOORED_FLOOR_FILES.length).toBeGreaterThanOrEqual(16);
     for (const file of FLOORED_FLOOR_FILES) {
       const source = readFileSync(path.resolve(__dirname, file), 'utf8');
+      const specificClass = SELECTOR_FLOOR_CLASSES[file];
       expect(
-        IOS_GATED_CLASS_FLOOR.test(source) ||
-          IOS_GATED_STYLEX_FLOOR.test(source),
+        specificClass != null
+          ? source.includes(specificClass)
+          : IOS_GATED_CLASS_FLOOR.test(source) ||
+              IOS_GATED_STYLEX_FLOOR.test(source),
         file,
       ).toBe(true);
       for (const bare of BARE_COARSE_FLOORS) {
@@ -154,6 +166,36 @@ describe('the 16px input floor', () => {
       // floor every touch device.
       expect(stylesheet.blockOf(SHIPPED_FLOOR_CLASS)).toBe(
         '@media(pointer:coarse){@supports(-webkit-touch-callout:none){font-size:max(1rem,var(--text-body-size));}}',
+      );
+    });
+
+    it('ships the ComplexSelector floor on its trigger under both gates', () => {
+      render(
+        createElement(ComplexSelector, {
+          label: 'Fruit',
+          value: 'Apple',
+          children: () => createElement('div', null, 'Options'),
+        }),
+      );
+      const combobox = screen.getByRole('combobox');
+      const wrapper = combobox.closest('.astryx-complex-selector');
+      expect(combobox.parentElement).toBe(wrapper);
+      expect(combobox.classList.contains('[font-size:inherit]')).toBe(true);
+      expect(stylesheet.blockOf('[font-size:inherit]')).toBe(
+        'font-size:inherit;',
+      );
+      expect(wrapper).not.toBeNull();
+      expect(
+        wrapper?.classList.contains(
+          SELECTOR_FLOOR_CLASSES['ComplexSelector/complexSelectorClasses.ts'],
+        ),
+      ).toBe(true);
+      expect(
+        stylesheet.blockOf(
+          SELECTOR_FLOOR_CLASSES['ComplexSelector/complexSelectorClasses.ts'],
+        ),
+      ).toBe(
+        '@media(pointer:coarse){@supports(-webkit-touch-callout:none){&.astryx-complex-selector{font-size:max(1rem,var(--text-label-size));}}}',
       );
     });
 

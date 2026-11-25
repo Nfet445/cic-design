@@ -121,6 +121,7 @@ import {
   dropdownMenuSheetClassName,
   dropdownMenuStepsAsideForViewClassName,
   dropdownMenuSurfaceHostClassName,
+  dropdownMenuTriggerFocusSuppressedClassName,
   dropdownMenuTriggerOpenClassName,
   dropdownMenuTriggerPressableClassName,
   dropdownMenuMaxBlockSizeVar,
@@ -135,7 +136,6 @@ import {
   getInteractionModality,
   useInteractionModalityTracking,
 } from '../utils/interactionModality';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {
   registerEnglishFallback,
@@ -671,13 +671,12 @@ function DropdownMenuBottomSheet({
         <Button
           {...button}
           ref={triggerRef}
-          className={tw(isOpen && dropdownMenuTriggerOpenClassName)}
-          // The Button paints its ring from a class. Only an unlayered
-          // declaration outranks it, so the suppression stays StyleX.
-          xstyle={[
-            button.xstyle,
-            isFocusRingSuppressed && focusOutlineStyles.suppressed,
-          ]}
+          className={tw(
+            isOpen && dropdownMenuTriggerOpenClassName,
+            isFocusRingSuppressed &&
+              dropdownMenuTriggerFocusSuppressedClassName,
+          )}
+          xstyle={button.xstyle}
           tooltip={isOpen ? undefined : button.tooltip}
           endContent={resolvedEndContent}
           onPointerDown={event => {
@@ -1669,13 +1668,10 @@ function DropdownMenuPopover({
           className={tw(
             dropdownMenuTriggerPressableClassName,
             isOpen && dropdownMenuTriggerOpenClassName,
+            isFocusRingSuppressed &&
+              dropdownMenuTriggerFocusSuppressedClassName,
           )}
-          // The Button paints its ring from a class. Only an unlayered
-          // declaration outranks it, so the suppression stays StyleX.
-          xstyle={[
-            button.xstyle,
-            isFocusRingSuppressed && focusOutlineStyles.suppressed,
-          ]}
+          xstyle={button.xstyle}
           tooltip={isOpen ? undefined : button.tooltip}
           endContent={resolvedEndContent}
           onClick={handleButtonClick}

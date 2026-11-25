@@ -17,15 +17,16 @@
 
 import {useId, useMemo, useRef, type ReactNode} from 'react';
 import {isRenderable} from '../utils/isRenderable';
-import * as stylex from '@stylexjs/stylex';
 import {spacingVarNames} from '../theme/tokenVars';
 import {
   focusOutlinePublishVarsClassName,
   focusOutlineWithinOrPublishedClassName,
 } from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
-import {rowPressLayerStyles} from '../privateAttributes/press.stylex';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
+import {
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../privateAttributes/pressClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   cancelNestedPress,
@@ -485,30 +486,26 @@ export function TreeListItem({
               selected: isSelected ? 'selected' : null,
               disabled: isDisabled ? 'disabled' : null,
             }),
-            isInteractive || (hasChildren && onClick == null)
-              ? stylex.props(
-                  interactionOverlayStyles.pressedAlpha,
-                  // The touch press on a compositor layer (after the
-                  // overlay, whose own touch paint it turns off).
-                  rowPressLayerStyles.cell,
-                  rowPressLayerStyles.cellOnImage,
-                )
-              : {},
+            {
+              className: tw(
+                treeListItemClassName.contentWrapper,
+                treeListItemDensityClassName[density],
+                (isInteractive || (hasChildren && onClick == null)) &&
+                  treeListItemClassName.focusLift,
+                (isInteractive || (hasChildren && onClick == null)) &&
+                  treeListItemClassName.interactive,
+                isDisabled && treeListItemClassName.disabled,
+                isSelected && treeListItemClassName.selected,
+                (isInteractive || (hasChildren && onClick == null)) &&
+                  tw(
+                    focusOutlineWithinOrPublishedClassName,
+                    rowPressImageClassName,
+                    rowPressLayerClassName,
+                    interactionOverlayPressedAlphaClassName,
+                  ),
+              ),
+            },
             tw(
-              treeListItemClassName.contentWrapper,
-              treeListItemDensityClassName[density],
-              (isInteractive || (hasChildren && onClick == null)) &&
-                treeListItemClassName.focusLift,
-              (isInteractive || (hasChildren && onClick == null)) &&
-                treeListItemClassName.interactive,
-              isDisabled && treeListItemClassName.disabled,
-              isSelected && treeListItemClassName.selected,
-              // The ring, plus the hover and press paint; their strength and
-              // release stay the StyleX arm above.
-              (isInteractive || (hasChildren && onClick == null)) &&
-                focusOutlineWithinOrPublishedClassName,
-              (isInteractive || (hasChildren && onClick == null)) &&
-                interactionOverlayBackgroundImageClassName,
               xStyle.className,
               // Consumer row props are merged last so useContainerReveal can
               // publish both its classes and inline custom properties. Seed

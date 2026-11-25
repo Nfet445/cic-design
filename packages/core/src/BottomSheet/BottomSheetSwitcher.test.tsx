@@ -1625,10 +1625,12 @@ describe('BottomSheetSwitcher', () => {
       // Present on page load, the active sheet opens where it rests
       // (spec:AST-013 FR13).
       expect(
-        getComputedStyle(
-          withId[0].querySelector('.astryx-bottom-sheet') as HTMLElement,
-        ).transitionDuration,
-      ).toBe('.01s');
+        (
+          withId[0].querySelector('.astryx-bottom-sheet') as HTMLElement
+        ).className
+          .split(/\s+/)
+          .includes('[transition-duration:0.01s]'),
+      ).toBe(true);
       // The open flow holds the sheet stack and the page's scroll lock; leave
       // nothing behind for the next test.
       act(() => root.unmount());

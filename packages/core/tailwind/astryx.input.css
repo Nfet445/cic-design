@@ -479,6 +479,266 @@
   }
 }
 
+/* ProgressBar: the determinate fill spans the whole track and slides with a
+   transform, so a value change animates on the compositor and keeps moving
+   while a script runs; animating `width` would lay out and repaint every frame
+   on the main thread. `--_progress-bar-fill` is the filled share, set inline;
+   the leading edge sits exactly there, mirrored for a bar whose own direction
+   is RTL (`:dir(rtl)`, the nearest `dir`, not any RTL ancestor).
+
+   The rule is one scoped utility rather than a stack of variant classes: a
+   forced-colors utility and a coarse one would carry the same specificity and
+   the same class, so only the sheet order would decide between them, and
+   Tailwind fixes that order per variant — the forced-colors arm cannot be made
+   to beat the coarse arm. Inside one utility the nested `@media` blocks keep
+   the source order a browser reads.
+
+   Under forced colors the fill is sized by `width` instead: the track's clip
+   would cut the CanvasText outline's start cap off a slid fill, and that
+   outline is what keeps the fill's shape visible.
+
+   Under a finger the fill moves as UIProgressView does: from where it is
+   drawn, linearly, for `progress.fillTrackMs` times the share moved
+   (`--_progress-bar-move`, `--_progress-bar-curve`, written by the touch
+   layer). Above zero it never draws shorter than `--_progress-bar-min`; at
+   zero it paints nothing. Under reduced motion it lands at once. */
+@utility astryx-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  transform: translateX(calc(var(--_progress-bar-fill, 0%) - 100%));
+  will-change: transform;
+  transition-property: transform;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-standard);
+
+  /* The bar's own direction, not any RTL ancestor. */
+  &:where(:dir(rtl)) {
+    transform: translateX(calc(100% - var(--_progress-bar-fill, 0%)));
+  }
+
+  /* A finger: at least the minimum fill, and the flip nudge that keeps a
+     return from being read as the running transition's own start value. */
+  @media (pointer: coarse) {
+    transform: translateX(
+      calc(
+        max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) -
+          100% + var(--_progress-bar-flip, 0) * 0.01px
+      )
+    );
+    transition-duration: calc(
+      var(--_progress-bar-move, 0s) * var(--_astryx-motion-tempo, 1)
+    );
+    transition-timing-function: var(--_progress-bar-curve, linear);
+    /* A finger in an RTL bar: the fill stops at the same minimum from the
+       right. Repeating `&:where(:dir(rtl))` inside the touch block keeps it
+       above the block's LTR transform. */
+    &:where(:dir(rtl)) {
+      transform: translateX(
+        calc(
+          min(
+              calc(100% - var(--_progress-bar-fill, 0%)),
+              calc(100% - var(--_progress-bar-min, 0px))
+            ) -
+            var(--_progress-bar-flip, 0) * 0.01px
+        )
+      );
+    }
+  }
+
+  /* Forced colors: the fill is sized to the value, so the track's clip never
+     cuts its CanvasText outline. The arms below repeat the class name so they
+     outrank the touch block above, which they follow: a variant utility could
+     not state that order, an `@utility` keeps it. */
+  @media (forced-colors: active) {
+    &.astryx-progress-fill {
+      width: var(--_progress-bar-fill, 0%);
+      outline-width: 1px;
+      outline-style: solid;
+      outline-color: CanvasText;
+      outline-offset: -1px;
+      transform: none;
+      will-change: auto;
+      transition-property: width;
+    }
+  }
+  @media (pointer: coarse) and (forced-colors: active) {
+    &.astryx-progress-fill {
+      width: calc(
+        max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) +
+          var(--_progress-bar-flip, 0) * 0.01px
+      );
+      /* Touch motion never animates a layout property, so with a finger the
+         new size lands at once. */
+      transition-duration: 0s;
+    }
+  }
+
+  /* Reduced motion: a new value lands at once, with a mouse as with a finger. */
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+
+@utility astryx-indicator-press-hand-down {
+  &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+    --_indicator-press-image: var(--_press-paint-image);
+    --_indicator-active-press: transparent;
+  }
+}
+
+@utility astryx-control-press-held {
+  @media (pointer: coarse) {
+    &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+      will-change: transform;
+    }
+  }
+}
+
+@utility astryx-row-press-layer {
+  /* The indicator-only row keeps its host release and has no press layer. */
+  &:where(:not(.astryx-radio-row-press-indicator-only)) {
+    &:is([data-astryx-press=on],[data-astryx-press=fading]):where(:not(:disabled,[aria-disabled=true])) {
+      @media not (pointer: coarse) {
+        background-image: var(--_press-paint-image);
+      }
+      @media (pointer: coarse) {
+        background-image: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      &[data-astryx-press=fading]:not(.astryx-checkbox-row-press-paint) {
+        animation-name: none;
+      }
+
+      &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+        isolation: isolate;
+      }
+      &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+        &::before {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          border-radius: inherit;
+          pointer-events: none;
+          background-color: var(--color-overlay-pressed);
+        }
+        &:where(:not(:disabled,[aria-disabled=true]))::before {
+          content: '';
+        }
+      }
+
+      &[data-astryx-press=on] {
+        &::before {
+          opacity: 1;
+        }
+      }
+      &[data-astryx-press=fading] {
+        &::before {
+          opacity: 0;
+          animation-duration: var(--duration-exit);
+          animation-timing-function: var(--ease-exit);
+          animation-fill-mode: both;
+          @media (prefers-reduced-motion: reduce) {
+            animation-duration: min(var(--duration-exit), 200ms);
+          }
+        }
+        &:where(:not(:disabled,[aria-disabled=true]))::before {
+          animation-name: astryxRowPressRelease;
+        }
+      }
+    }
+  }
+}
+
+@utility astryx-row-press-image {
+  &:where(:not(:disabled,[aria-disabled=true],[data-astryx-press=on],[data-astryx-press=fading])) {
+    @media (hover: hover) {
+      &:where(:not(:active)) {
+        &:hover {
+          background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
+        }
+      }
+    }
+    &:active {
+      @media not (pointer: coarse) {
+        background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed));
+      }
+      @media (pointer: coarse) {
+        background-image: none;
+      }
+    }
+  }
+}
+
+@utility astryx-row-press-over-dividers {
+  box-shadow: var(--_travelling-surface, none);
+
+  /* Match the travelling selector and add the divider owner and its state. */
+  &.astryx-list-item:not(:first-child):where(:not(:disabled,[aria-disabled=true])) {
+    @media (hover: hover) {
+      &:hover:where(:not(:active,[data-astryx-press=on],[data-astryx-press=fading])) {
+        box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-hover), var(--_travelling-surface, 0 0 transparent);
+      }
+    }
+    @media not (pointer: coarse) {
+      &:active:where(:not([data-astryx-press=on],[data-astryx-press=fading])) {
+        box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-pressed), var(--_travelling-surface, 0 0 transparent);
+      }
+      &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+        box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--_press-paint), var(--_travelling-surface, 0 0 transparent);
+      }
+    }
+  }
+
+  @media (pointer: coarse) {
+    &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+      &:not(:first-child) {
+        &::before {
+          inset-block-start: calc(-1 * var(--border-width));
+        }
+      }
+      &:not(:last-child) {
+        &::before {
+          inset-block-end: calc(-1 * var(--border-width));
+        }
+      }
+    }
+  }
+}
+
+@utility astryx-radio-row-press-indicator-only {
+  background-image: none;
+
+  @media (pointer: coarse) {
+    &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+      isolation: auto;
+    }
+    &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+      &:where(:not(:disabled,[aria-disabled=true]))::before {
+        content: none;
+      }
+    }
+  }
+}
+
+@utility astryx-checkbox-row-press-paint {
+  --_checkbox-row-press-paint: none;
+  &:is([data-astryx-press=on],[data-astryx-press=fading]) {
+    --_checkbox-row-press-paint: var(--_press-paint-image);
+  }
+}
+
+@keyframes astryxRowPressRelease {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @utility astryx-switch-press-layer {
   @media (forced-colors: none) and (not (pointer: coarse)) {
     [data-astryx-switch-scope]:active & {
@@ -509,6 +769,24 @@
         animation-duration: min(var(--duration-exit), 200ms);
       }
     }
+  }
+}
+
+/* Touch press strength and release: registered as an inherited `<number>` so
+   gradients reading `--_press-paint` interpolate frame by frame from 1 to 0
+   over the theme's exit duration. */
+@property --astryx-press-alpha {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes astryxPressRelease {
+  from {
+    --astryx-press-alpha: 1;
+  }
+  to {
+    --astryx-press-alpha: 0;
   }
 }
 
@@ -589,5 +867,111 @@
   }
   100% {
     opacity: 0.3;
+  }
+}
+@utility astryx-reveal {
+  &.astryx-cr-container {
+    --_hover-delay: 0s;
+    --_reveal-opacity: 0;
+    --_reveal-position: absolute;
+    --_reveal-delay: 0s, var(--duration-fast);
+    --_reveal-delay-reduced: 0s, 0s;
+    --_conceal-opacity: 1;
+    --_fade-delay: 0s;
+    &:focus-within {
+      --_reveal-opacity: 1;
+      --_reveal-position: static;
+      --_reveal-delay: 0s, 0s;
+      --_fade-delay: 0s;
+    }
+    @media (pointer: coarse) {
+      --_reveal-opacity: 1;
+      --_reveal-position: static;
+      --_reveal-delay: 0s, 0s;
+      --_fade-delay: 0s;
+    }
+    @media (hover: hover) {
+      &:hover:hover:where(:not(:disabled, [aria-disabled='true'])) {
+        --_reveal-opacity: 1;
+        --_reveal-position: static;
+        --_reveal-delay: var(--_hover-delay), var(--_hover-delay);
+        --_reveal-delay-reduced: var(--_hover-delay), var(--_hover-delay);
+        --_conceal-opacity: 0;
+        --_fade-delay: var(--_hover-delay);
+      }
+    }
+    &.astryx-cr-active {
+      --_reveal-opacity: 1;
+      --_reveal-position: static;
+      --_reveal-delay: 0s, 0s;
+      --_reveal-delay-reduced: 0s, 0s;
+      --_conceal-opacity: 0;
+      --_fade-delay: 0s;
+    }
+    @media (hover: hover) {
+      &.astryx-cr-active:hover:hover:where(:not(:disabled, [aria-disabled='true'])) {
+        --_reveal-delay: 0s, 0s;
+        --_reveal-delay-reduced: 0s, 0s;
+        --_fade-delay: 0s;
+      }
+      &.astryx-cr-inactive:hover:hover:where(
+          :not(:disabled, [aria-disabled='true'])
+        ) {
+        --_reveal-opacity: 0;
+        --_reveal-position: absolute;
+        --_reveal-delay: 0s, var(--duration-fast);
+        --_reveal-delay-reduced: 0s, 0s;
+        --_conceal-opacity: 1;
+        --_fade-delay: 0s;
+      }
+    }
+  }
+  &:where(.astryx-cr-content) {
+    transition-timing-function: var(--ease-standard);
+    &:where(:not(.astryx-cr-collapse)) {
+      transition-property: opacity;
+      transition-duration: var(--duration-fast);
+      transition-delay: var(--_fade-delay, 0s);
+    }
+    &:where(:not(.astryx-cr-inverted)) {
+      opacity: var(--_reveal-opacity, 1);
+    }
+    &:where(.astryx-cr-inverted) {
+      opacity: var(--_conceal-opacity, 1);
+    }
+    &:where(.astryx-cr-collapse) {
+      transition-property: opacity, position;
+      transition-duration: var(--duration-fast), 0s;
+      transition-delay: var(--_reveal-delay, 0s, 0s);
+      transition-behavior: allow-discrete;
+      position: var(--_reveal-position, static);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &.astryx-reveal:where(:not(.astryx-cr-collapse)) {
+        transition-duration: 0s;
+      }
+      &.astryx-reveal:where(.astryx-cr-collapse) {
+        transition-duration: 0s, 0s;
+        transition-delay: var(--_reveal-delay-reduced, 0s, 0s);
+      }
+    }
+    &.astryx-cr-shown.astryx-cr-shown {
+      opacity: 1;
+      position: static;
+      transition-delay: 0s;
+    }
+    &.astryx-cr-hidden.astryx-cr-hidden {
+      opacity: 0;
+      transition-delay: 0s;
+      &:not(.astryx-cr-preserved) {
+        position: absolute;
+      }
+      &:focus-within {
+        opacity: 1;
+        &:not(.astryx-cr-preserved) {
+          position: static;
+        }
+      }
+    }
   }
 }

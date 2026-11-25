@@ -15,7 +15,8 @@ import {renderToString} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
-import {classesOf} from '../__tests__/classNameAssertions';
+import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {
   BottomSheetPanel,
   type BottomSheetPanelMotion,
@@ -205,6 +206,15 @@ const callerSizeStyles = stylex.create({
 });
 
 describe('BottomSheetPanel', () => {
+  it('applies the focus-visible ring to the scrolling body', () => {
+    renderPanel({kind: 'open', entering: false});
+    const content = screen.getByText('Panel content');
+    const body = content.parentElement;
+    expect(body).not.toBeNull();
+    expectClassSet(body as HTMLElement, {
+      includes: focusOutlineFocusVisibleClassName.split(/\s+/),
+    });
+  });
   it('keeps 40% of the viewport of its surface below the screen, for the whole stretch past the top', () => {
     stubTouchPointer();
     renderPanel({kind: 'open', entering: false});
@@ -815,104 +825,46 @@ describe('BottomSheetPanel', () => {
    * presentation keeps its own curve, which the exit tokens do not change
    * (spec:AST-090 FR12).
    */
-  it('closes on the exit curve, not the entrance timing', () => {
-    const declarationsFor = (element: HTMLElement) => {
-      const classes = new Set(element.className.split(/\s+/));
-      const out: string[] = [];
-      for (const styleSheet of Array.from(document.styleSheets)) {
-        let rules: CSSRuleList;
-        try {
-          rules = styleSheet.cssRules;
-        } catch {
-          continue;
-        }
-        for (const rule of Array.from(rules)) {
-          const selector = (rule as CSSStyleRule).selectorText;
-          const owner = selector?.match(/^\.([\w-]+)/)?.[1];
-          if (owner != null && classes.has(owner)) {
-            out.push(rule.cssText);
-          }
-        }
-      }
-      return out.join('\n');
-    };
-    // The rules inside an `@media` block with the given condition.
-    const mediaDeclarationsFor = (element: HTMLElement, condition: string) => {
-      const classes = new Set(element.className.split(/\s+/));
-      const out: string[] = [];
-      for (const styleSheet of Array.from(document.styleSheets)) {
-        let rules: CSSRuleList;
-        try {
-          rules = styleSheet.cssRules;
-        } catch {
-          continue;
-        }
-        for (const rule of Array.from(rules)) {
-          if (
-            !(rule instanceof CSSMediaRule) ||
-            rule.media.mediaText.replace(/\s/g, '') !== condition
-          ) {
-            continue;
-          }
-          for (const inner of Array.from(rule.cssRules)) {
-            const selector = (inner as CSSStyleRule).selectorText;
-            const owner = selector?.match(/^\.([\w-]+)/)?.[1];
-            if (owner != null && classes.has(owner)) {
-              out.push(inner.cssText);
-            }
-          }
-        }
-      }
-      return out.join('\n');
-    };
-
-    const {container: closing} = render(
+  it('selects the exit curve only while closing', () => {
+    const {container, rerender} = render(
       <BottomSheetPanel
         label="Sheet details"
         state={{kind: 'exiting'}}
         height="hug"
+        style={panelTransitionStyle}
         onDismiss={() => {}}
         onScrimOpacity={() => {}}>
         Panel content
       </BottomSheetPanel>,
     );
-    const closingSheet = closing.querySelector(
+    const sheet = container.querySelector(
       '.astryx-bottom-sheet',
     ) as HTMLElement;
-    const closingRules = declarationsFor(closingSheet);
-    // The theme's exit curve, not a curve restated locally.
-    expect(closingRules).toContain(
-      'transition-timing-function: var(--ease-exit)',
-    );
-    expect(closingRules).not.toContain('cubic-bezier(.3,0,.6,.6)');
-    // Under a coarse pointer the close keeps its own curve, so a theme's
-    // `--ease-exit` does not reach a touch presentation.
-    const coarseClosingRules = mediaDeclarationsFor(
-      closingSheet,
-      '(pointer:coarse)',
-    );
-    expect(coarseClosingRules).toContain(
-      'transition-timing-function: cubic-bezier(.3,0,.6,.6)',
-    );
-    expect(coarseClosingRules).not.toContain('--ease-exit');
-
-    const {container: resting} = render(
+    expectClassSet(sheet, {
+      includes: [
+        '[transition-timing-function:var(--ease-exit)]',
+        'pointer-coarse:[&.astryx-bottom-sheet]:[transition-timing-function:cubic-bezier(0.3,0,0.6,0.6)]',
+      ],
+      excludes: ['[transition-timing-function:var(--ease-standard)]'],
+    });
+    rerender(
       <BottomSheetPanel
         label="Sheet details"
         state={{kind: 'open', entering: false}}
         height="hug"
+        style={panelTransitionStyle}
         onDismiss={() => {}}
         onScrimOpacity={() => {}}>
         Panel content
       </BottomSheetPanel>,
     );
-    const restingRules = declarationsFor(
-      resting.querySelector('.astryx-bottom-sheet') as HTMLElement,
-    );
-    expect(restingRules).toContain(
-      'transition-timing-function: var(--ease-standard)',
-    );
-    expect(restingRules).not.toContain('--ease-exit');
+    expectClassSet(sheet, {
+      includes: ['[transition-timing-function:var(--ease-standard)]'],
+      excludes: [
+        '[transition-timing-function:var(--ease-exit)]',
+        'pointer-coarse:[&.astryx-bottom-sheet]:[transition-timing-function:cubic-bezier(0.3,0,0.6,0.6)]',
+      ],
+    });
   });
 
   describe('container padding', () => {

@@ -10,9 +10,9 @@
  *
  * Every hover and press state is a variant over the same token the resting
  * state reads, so a theme restyles both at once and no class here repeats the
- * declarations of another. The focus ring and the pressed overlay stay StyleX
- * (`focusOutlineProps`, `interactionOverlay.stylex.ts`); this module carries
- * only what paints the link itself.
+ * declarations of another. The focus ring and the pressed overlay are shared
+ * classes (`focusOutlineClasses`, `interactionOverlayClasses`); this module
+ * carries only what paints the link itself.
  */
 
 import {tw} from '../utils/tw';

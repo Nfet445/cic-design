@@ -12,7 +12,6 @@
  */
 
 import {useCallback, useEffect, useMemo, useRef, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type {BaseProps} from '../BaseProps';
 import {mergeProps} from '../utils';
 import {tw} from '../utils/tw';
@@ -26,8 +25,10 @@ import {
 import {useCommandPaletteContext} from './CommandPaletteContext';
 import {useDialogContext} from '../Dialog/DialogContext';
 import {themeProps} from '../utils/themeProps';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 
@@ -177,14 +178,12 @@ export function CommandPaletteItem({
           selected: isSelected ? 'selected' : null,
           disabled: isDisabled ? 'disabled' : null,
         }),
-        stylex.props(!isDisabled && interactionOverlayStyles.pressedAlpha),
         tw(
+          !isDisabled && interactionOverlayPressedAlphaClassName,
           commandPaletteItemClassName,
           isHighlighted && commandPaletteItemHighlightedClassName,
           isSelected && commandPaletteItemSelectedClassName,
           isDisabled && commandPaletteItemDisabledClassName,
-          // The hover and press colour; its strength and release stay the
-          // StyleX arm above.
           !isDisabled && interactionOverlayBackgroundColorClassName,
           xstyleSlots.className,
           className,

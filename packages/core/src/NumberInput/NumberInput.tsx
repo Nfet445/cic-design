@@ -35,7 +35,6 @@ import {
   type ReactNode,
 } from 'react';
 import {flushSync} from 'react-dom';
-import * as stylex from '@stylexjs/stylex';
 import {
   NUMBER_INPUT_DECREMENT_CLASS,
   NUMBER_INPUT_INCREMENT_ICON_CLASS,
@@ -61,8 +60,10 @@ import {useTooltip} from '../Tooltip';
 import {getInputARIA} from '../utils';
 import {joinAriaIDs} from '../utils/inputAria';
 import {withholdCallerHandlers} from '../utils/disabledInteraction';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {lockSelection, locksSelectionFor} from '../utils/selectionLock';
 import {useSize} from '../SizeContext/SizeContext';
@@ -1366,11 +1367,9 @@ export function NumberInput({
                 numberInputStepperButtonClassName({
                   isDisabled: isDisabled || isReadOnly || !canIncrement,
                 }),
-                // The hover and press paint; its strength and release stay the
-                // StyleX arm in the next slot.
                 interactionOverlayBackgroundImageClassName,
+                interactionOverlayPressedAlphaClassName,
               ),
-              stylex.props(interactionOverlayStyles.pressedAlpha),
             )}>
             <Icon
               icon="numberInput:stepperDown"
@@ -1420,11 +1419,9 @@ export function NumberInput({
                   isDisabled: isDisabled || isReadOnly || !canDecrement,
                 }),
                 NUMBER_INPUT_DECREMENT_CLASS,
-                // The hover and press paint; its strength and release stay the
-                // StyleX arm in the next slot.
                 interactionOverlayBackgroundImageClassName,
+                interactionOverlayPressedAlphaClassName,
               ),
-              stylex.props(interactionOverlayStyles.pressedAlpha),
             )}>
             <Icon icon="numberInput:stepperDown" size="xsm" color="inherit" />
           </button>

@@ -5062,13 +5062,12 @@ describe('BottomSheet', () => {
       const dialog = screen.getByRole('dialog', {hidden: true});
       dialog.style.setProperty('--_sheet-scrim-opacity', '0.5');
       dialog.style.setProperty('--_sheet-scrim-duration', '120ms');
-      const computed = window.getComputedStyle(getSheet());
-      expect(computed.getPropertyValue('--_sheet-scrim-opacity')).toBe(
-        'initial',
-      );
-      expect(computed.getPropertyValue('--_sheet-scrim-duration')).toBe(
-        'initial',
-      );
+      // The panel's classes declare `initial`, so the drag values on the
+      // dialog stop at its subtree instead of inheriting into the panel.
+      const className = getSheet().className;
+      expect(className).toContain('[--_sheet-scrim-opacity:initial]');
+      expect(className).toContain('[--_sheet-scrim-duration:initial]');
+      expect(className).toContain('[--_sheet-scrim-easing:initial]');
     });
   });
 

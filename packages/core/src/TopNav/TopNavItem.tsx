@@ -17,7 +17,6 @@
  */
 
 import {useRef, type ReactNode} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import type {BaseProps} from '../BaseProps';
 import {useLinkComponent} from '../Link/useLinkComponent';
@@ -33,8 +32,10 @@ import {
 import {mergeProps} from '../utils';
 import {useCloseMobileDrawerOnActivate} from '../AppShell/useCloseMobileDrawerOnActivate';
 import {themeProps} from '../utils/themeProps';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
   disabledInteractionProps,
@@ -258,11 +259,8 @@ export function TopNavItem({
             mode: 'drawer',
             selected: isSelected ? 'selected' : null,
           }),
-          stylex.props(
-            // The strength and the release; the colour is a class below.
-            interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            interactionOverlayPressedAlphaClassName,
             navItemClassName(),
             navItemSizeClassName(size),
             isSelected && navItemSelectedClassName(),
@@ -305,11 +303,8 @@ export function TopNavItem({
         themeProps('top-nav-item', {
           selected: isSelected ? 'selected' : null,
         }),
-        stylex.props(
-          // The strength and the release; the colour is a class below.
-          interactionOverlayStyles.pressedAlpha,
-        ),
         tw(
+          interactionOverlayPressedAlphaClassName,
           isDisabled && navItemDisabledClassName(),
           topNavItemClassName(),
           isSelected && topNavItemSelectedClassName(),

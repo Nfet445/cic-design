@@ -24,6 +24,12 @@ import {CheckboxListItem} from './CheckboxListItem';
 import {__resetLiveRegionsForTest} from '../hooks/useAnnounce';
 import {__resetInteractionModalityForTest} from '../utils/interactionModality';
 import {List} from '../List/List';
+import {
+  indicatorPressPaintHandDownClassName,
+  rowPressLayerClassName,
+  rowPressPaintCheckboxRowClassName,
+} from '../privateAttributes/pressClasses';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {CheckboxInput} from '../CheckboxInput/CheckboxInput';
 import {
   checkboxInputRowPressImageClassName,
@@ -31,11 +37,7 @@ import {
 } from '../CheckboxInput/checkboxInputClasses';
 import {FormLayout} from '../FormLayout/FormLayout';
 import {stubMatchMedia} from '../__tests__/stubMatchMedia';
-import {
-  declaresPressPaint,
-  hasPressedArm,
-  hasReleaseFade,
-} from '../__tests__/pressState';
+import {hasPressedArm} from '../__tests__/pressState';
 
 // FieldStatus announces status messages through the persistent useAnnounce
 // singletons; remove them between tests so role/aria-live queries in this
@@ -1596,58 +1598,8 @@ describe('CheckboxListItem press surface', () => {
     return element.className.split(/\s+/);
   }
 
-  /**
-   * The rules for an element's own classes that declare a property, each
-   * with its selector, the media conditions around it and the value.
-   */
-  function rulesFor(
-    element: Element,
-    read: (style: CSSStyleDeclaration) => string,
-  ): {selector: string; conditions: string[]; value: string}[] {
-    const classes = Array.from(element.classList).map(name => `.${name}`);
-    const rules: {selector: string; conditions: string[]; value: string}[] = [];
-    const walk = (list: CSSRuleList, conditions: string[]) => {
-      for (const rule of Array.from(list)) {
-        if (rule instanceof CSSMediaRule) {
-          walk(rule.cssRules, [...conditions, rule.media.mediaText]);
-        } else if (
-          rule instanceof CSSStyleRule &&
-          classes.some(cls => rule.selectorText.startsWith(cls))
-        ) {
-          const value = read(rule.style).trim();
-          if (value !== '') {
-            rules.push({selector: rule.selectorText, conditions, value});
-          }
-        }
-      }
-    };
-    for (const sheet of Array.from(document.styleSheets)) {
-      walk(sheet.cssRules, []);
-    }
-    return rules;
-  }
-
-  /**
-   * Does the row declare its own press paint for its box? It is none at rest.
-   * Under a coarse pointer it is the press paint, only inside the row's own
-   * `data-astryx-press` arms (on the row itself, not an ancestor).
-   */
   function declaresRowPressPaint(row: Element): boolean {
-    const declared = classesOf(row).filter(name =>
-      name.includes('--_checkbox-row-press-paint'),
-    );
-    const rest = declared.filter(name =>
-      name.includes('[--_checkbox-row-press-paint:none]'),
-    );
-    const pressed = declared.filter(name =>
-      name.includes('var(--_press-paint-image)'),
-    );
-    return (
-      rest.length > 0 &&
-      pressed.length > 0 &&
-      pressed.length + rest.length === declared.length &&
-      pressed.every(name => /\[&\[data-astryx-press=(on|fading)\]\]/.test(name))
-    );
+    return row.classList.contains(rowPressPaintCheckboxRowClassName);
   }
 
   /**
@@ -1686,8 +1638,9 @@ describe('CheckboxListItem press surface', () => {
       // the release. It hands its box that paint through its own press
       // paint, set only while the row itself is pressed. The box reads
       // nothing else: no outer row or pressed ancestor.
-      expect(declaresPressPaint(row)).toBe(true);
-      expect(hasReleaseFade(row)).toBe(true);
+      expect(row).toHaveClass(
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      );
       expect(declaresRowPressPaint(row)).toBe(true);
       expect(readsRowPressPaint(wrapper)).toBe(true);
       // Hover stays the checkbox's own: the control marks its own hover
@@ -1707,16 +1660,14 @@ describe('CheckboxListItem press surface', () => {
       </CheckboxList>,
     );
     const row = rowOf('Email');
-    // Item's row layer turns the release off under a finger. A row that owns
-    // the press must not keep that arm, or its box stays at full strength.
-    const dropped = rulesFor(row, style => style.animationName).filter(
-      rule =>
-        rule.selector.includes('[data-astryx-press="fading"]') &&
-        !rule.selector.includes('::') &&
-        rule.value === 'none',
+    // The hand-down owner is excluded from the coarse host animation reset.
+    expect(row).toHaveClass(
+      rowPressLayerClassName,
+      rowPressPaintCheckboxRowClassName,
     );
-    expect(dropped).toEqual([]);
-    expect(hasReleaseFade(row)).toBe(true);
+    expect(row).toHaveClass(
+      ...interactionOverlayPressedAlphaClassName.split(' '),
+    );
   });
 
   it('makes a standalone row with a check handler its press surface too', () => {
@@ -1733,7 +1684,9 @@ describe('CheckboxListItem press surface', () => {
     const row = rowOf('Accept terms');
     expect(row).toHaveAttribute('data-astryx-pressable');
     expect(row.querySelectorAll('[data-astryx-pressable]')).toHaveLength(0);
-    expect(declaresPressPaint(row)).toBe(true);
+    expect(row).toHaveClass(
+      ...interactionOverlayPressedAlphaClassName.split(' '),
+    );
   });
 
   it('hands an indicator that paints its own press the row’s press paint, as the box reads it', () => {
@@ -1746,6 +1699,7 @@ describe('CheckboxListItem press surface', () => {
     const {control} = parts(rowOf('Email'));
     // The checkbox's own row is never pressed here, so its own press states
     // would hand the indicator nothing.
+    expect(control).not.toHaveClass(indicatorPressPaintHandDownClassName);
     const handed = classesOf(control).filter(name =>
       name.includes('--_indicator-press-image'),
     );

@@ -13,7 +13,10 @@ import {describe, it, expect, vi} from 'vitest';
 import {render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {expectClassSet} from '../__tests__/classNameAssertions';
-import {interactionOverlayPressedBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayPressedAlphaClassName,
+  interactionOverlayPressedBackgroundColorClassName,
+} from '../utils/interactionOverlayClasses';
 import {Collapsible} from './Collapsible';
 import {CollapsibleGroup} from './CollapsibleGroup';
 
@@ -608,7 +611,10 @@ describe('pressed state', () => {
       </Collapsible>,
     );
     expectClassSet(screen.getByRole('button'), {
-      includes: interactionOverlayPressedBackgroundColorClassName.split(' '),
+      includes: [
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+        ...interactionOverlayPressedBackgroundColorClassName.split(' '),
+      ],
     });
   });
 
@@ -619,7 +625,10 @@ describe('pressed state', () => {
       </Collapsible>,
     );
     expectClassSet(screen.getByRole('button'), {
-      excludes: interactionOverlayPressedBackgroundColorClassName.split(' '),
+      excludes: [
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+        ...interactionOverlayPressedBackgroundColorClassName.split(' '),
+      ],
     });
   });
 });

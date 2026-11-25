@@ -205,6 +205,17 @@ export const dropdownMenuTriggerOpenClassName =
   '[background-image:linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))]';
 
 /**
+ * The trigger's suppression while a pointer-restored focus returns to it. The
+ * Button paints its ring from a class at (0,2,0), so each arm repeats the
+ * element's own `[class]` to outrank it whatever order the sheet prints in.
+ */
+export const dropdownMenuTriggerFocusSuppressedClassName = tw(
+  '[&[class][class]]:[outline-width:0]',
+  '[&[class][class]]:[outline-style:none]',
+  '[&[class][class]]:[outline-offset:0]',
+);
+
+/**
  * The menu's own surface: the rows' column, the menu's radius and padding
  * handed to the rows, both viewport caps, and the step aside while a
  * drilled-in sub-menu view shows beside it. The ring is the focus owner's, so

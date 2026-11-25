@@ -43,7 +43,7 @@ import {__resetLiveRegionsForTest} from '../hooks/useAnnounce';
 import {__resetInteractionModalityForTest} from '../utils/interactionModality';
 import {defineTheme} from '../theme/defineTheme';
 import {generateThemeCSS} from '../theme/generateThemeRules';
-import {selectorPresentationStyles} from '../Selector/selectorPresentation.stylex';
+import {selectorPointerRestoredFocusClassName} from '../Selector/selectorPresentationClasses';
 import {inputGroupMemberClassName} from '../InputGroup/inputGroupClasses';
 import {InputGroup, InputGroupText} from '../InputGroup';
 import {colorVars} from '../theme/tokens.stylex';
@@ -264,7 +264,7 @@ describe('MultiSelector', () => {
     trigger.focus();
     expect(trigger).toHaveFocus();
     expect(trigger.parentElement).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
+      selectorPointerRestoredFocusClassName,
     );
   });
 
@@ -301,9 +301,7 @@ describe('MultiSelector', () => {
       .className!.split(' ')
       .pop()!;
     const wrapper = screen.getByRole('combobox').parentElement!;
-    expect(wrapper).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
-    );
+    expect(wrapper).toHaveClass(selectorPointerRestoredFocusClassName);
     expect(wrapper).not.toHaveClass(ring);
   });
 
@@ -3796,7 +3794,7 @@ describe('MultiSelector popup theme target', () => {
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(trigger.parentElement).toHaveClass(
-      stylex.props(selectorPresentationStyles.pointerRestoredFocus).className!,
+      selectorPointerRestoredFocusClassName,
     );
   });
 });

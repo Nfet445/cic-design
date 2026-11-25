@@ -30,7 +30,6 @@ import React, {
   useTransition,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {useTooltip} from '../Tooltip';
 import {Icon, renderIconSlot, type IconType} from '../Icon';
 import type {IconName} from '../Icon';
@@ -114,8 +113,10 @@ import {
   focusOutlineFocusVisibleClassName,
   focusOutlineWithinClassName,
 } from '../utils/focusOutlineClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import {
@@ -135,7 +136,7 @@ import {VisuallyHidden} from '../VisuallyHidden';
 import type {AdaptivePresentation} from '../hooks/useAdaptivePresentation';
 import {SelectorBottomSheet} from '../Selector/SelectorBottomSheet';
 import {useSelectorPresentation} from '../Selector/useSelectorPresentation';
-import {selectorPresentationStyles} from '../Selector/selectorPresentation.stylex';
+import {selectorPointerRestoredFocusClassName} from '../Selector/selectorPresentationClasses';
 import type {FieldStatusPlacement} from '../Field/fieldStatusPlacement';
 import {
   registerEnglishFallback,
@@ -2263,11 +2264,6 @@ export function MultiSelector<T extends MultiSelectorOptionType>({
             disabled: isDisabled ? 'disabled' : null,
             readonly: isEffectivelyReadOnly ? 'readonly' : null,
           }),
-          stylex.props(
-            variant !== 'input' && interactionOverlayStyles.pressedAlpha,
-            surface.isTriggerFocusRingSuppressed &&
-              selectorPresentationStyles.pointerRestoredFocus,
-          ),
           tw(
             multiSelectorTriggerContainerClassName({
               variant,
@@ -2285,9 +2281,11 @@ export function MultiSelector<T extends MultiSelectorOptionType>({
               fieldInputWrapperFocusScopeClassName.direct,
             variant !== 'input' && focusOutlineWithinClassName,
             controlClassName,
-            // The hover and press paint; its strength and release stay the
-            // StyleX arm above.
+            // The hover and press paint, its strength and its release.
             variant !== 'input' && interactionOverlayBackgroundImageClassName,
+            variant !== 'input' && interactionOverlayPressedAlphaClassName,
+            surface.isTriggerFocusRingSuppressed &&
+              selectorPointerRestoredFocusClassName,
             // The group's row is the height wherever `inputGroupMemberClassName`
             // applies, as it was when both were StyleX declarations in one
             // sheet.

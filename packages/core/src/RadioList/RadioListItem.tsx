@@ -19,7 +19,6 @@
  */
 
 import React, {use, useId, useRef, type ReactNode} from 'react';
-import type {AstryxXStyle} from '../utils/xstyle';
 import type {BaseProps} from '../BaseProps';
 import {RadioListContext} from './RadioList';
 import {RadioListReasonContext} from './RadioListReasonContext';
@@ -43,9 +42,9 @@ import {useIndicator} from '../Indicator/useIndicator';
 import {Item, type ItemAlign} from '../Item/Item';
 import {themeProps} from '../utils/themeProps';
 import {
-  rowPressLayerStyles,
+  radioRowPressIndicatorOnlyClassName,
   rowPressPaintRadioRowClassName,
-} from '../privateAttributes/press.stylex';
+} from '../privateAttributes/pressClasses';
 import {indicatorPressImageClassName} from '../Indicator/indicatorClasses';
 import {
   radioListItemIndicatorSlotClassName,
@@ -313,16 +312,7 @@ export function RadioListItem({
       }
       endContent={endContent}
       align={align}
-      xstyle={
-        [
-          // Hover reaches the radio visual through the row's scope attribute
-          // rather than props, so hovering the row tints the control.
-          // The row keeps no press paint of its own: the circle paints, and
-          // reads the strength whose release the row keeps.
-          rowPressLayerStyles.cellWithoutLayer,
-          xstyle,
-        ] as AstryxXStyle
-      }
+      xstyle={xstyle}
       {...mergeProps(
         // One target for every row, carrying its size and runtime state so a
         // theme can express "selected option at large" or restyle disabled
@@ -339,15 +329,11 @@ export function RadioListItem({
         }),
         {
           className: tw(
-            // Restore the bare default look: zero Item's padding/radius and
-            // its interactive hover/press background. Each class names the row
-            // twice, so it wins within the base layer; a `radio-list-item`
-            // theme still overrides it from the higher `astryx-theme` layer.
             radioListItemRowClassName,
+            // The indicator reads the host strength and paints the press.
+            radioRowPressIndicatorOnlyClassName,
             !isDisabled && rowPressPaintRadioRowClassName,
-            // Under a finger the row takes taps past its own box. It lands
-            // here, not in `xstyle`: Item resolves a list carrying a StyleX
-            // value as StyleX alone, which drops a class.
+            // Under a finger the row takes taps past its own box.
             !isDisabled && touchHitAreaLayerClassName,
             className,
           ),

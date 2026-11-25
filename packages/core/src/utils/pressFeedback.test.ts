@@ -23,7 +23,8 @@ import {
   rulesDeclaredFor,
   rulesWithSelector,
 } from '../__tests__/pressState';
-import {reducedMotionFadeConsts} from '../motion/reducedMotion.stylex';
+import {REDUCED_MOTION_QUERY} from '../motion/reducedMotion';
+import {reducedMotionCrossFade} from '../motion/uikit/timing';
 import {interactionOverlayStyles} from './interactionOverlay.stylex';
 import {
   installPressFeedback,
@@ -855,7 +856,7 @@ describe('the release clock on the pressed element', () => {
 });
 
 /** The Reduce Motion fade, ms: the longest a finger's release plays there. */
-const REDUCED_FADE_MS = Number.parseFloat(reducedMotionFadeConsts.duration);
+const REDUCED_FADE_MS = reducedMotionCrossFade.durationMs;
 
 /** Stubs `prefers-reduced-motion: reduce` on; `vi.unstubAllGlobals` undoes it. */
 function stubReducedMotion(): void {
@@ -947,7 +948,9 @@ describe('the release', () => {
       press(rows[0], 'pointerdown', 10, 10);
       vi.advanceTimersByTime(PRESS_ONSET_MS);
       press(rows[0], 'pointerup', 10, 10);
-      vi.advanceTimersByTime(120);
+      vi.advanceTimersByTime(119);
+      expect(rows[0].getAttribute(PRESSED_ATTRIBUTE)).toBe('fading');
+      vi.advanceTimersByTime(1);
       expect(rows[0].hasAttribute(PRESSED_ATTRIBUTE)).toBe(false);
     } finally {
       rows[0].classList.remove('slow-row', 'quick-row');
@@ -956,7 +959,7 @@ describe('the release', () => {
     }
   });
 
-  it("the stylesheet's release plays the exit tokens, with DR2's bound under Reduce Motion", () => {
+  it('keeps the legacy StyleX release on the same exit tokens and media query', () => {
     const source = readFileSync(
       join(
         dirname(fileURLToPath(import.meta.url)),
@@ -971,8 +974,8 @@ describe('the release', () => {
       '`min(var(--duration-exit), ${reducedMotionFadeConsts.duration})`',
     );
     expect(source).toContain("const RELEASE_EASE = 'var(--ease-exit)';");
-    expect(source).toMatch(
-      /'@media \(prefers-reduced-motion: reduce\)': PRESS_RELEASE_DURATION_REDUCED/,
+    expect(source).toContain(
+      `'@media ${REDUCED_MOTION_QUERY}': PRESS_RELEASE_DURATION_REDUCED`,
     );
     // No clock of its own: the tokens already follow the theme's tempo.
     expect(source).not.toContain('--_astryx-motion-tempo');

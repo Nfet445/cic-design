@@ -115,7 +115,7 @@ describe('Calendar', () => {
     render(<Calendar />);
 
     const today = new Date();
-    const formatter = new Intl.DateTimeFormat(undefined, {
+    const formatter = new Intl.DateTimeFormat('en', {
       year: 'numeric',
       month: 'long',
     });

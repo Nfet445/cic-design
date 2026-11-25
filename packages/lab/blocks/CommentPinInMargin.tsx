@@ -15,7 +15,6 @@ import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
-import {colorVars, spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {CommentPin} from '@astryxdesign/lab';
 
 const styles = stylex.create({
@@ -25,21 +24,21 @@ const styles = stylex.create({
     minHeight: 220,
   },
   content: {
-    padding: spacingVars['--spacing-5'],
+    padding: 'var(--spacing-5)',
   },
   margin: {
     position: 'relative',
     borderInlineStartWidth: 1,
     borderInlineStartStyle: 'solid',
-    borderInlineStartColor: colorVars['--color-border'],
-    backgroundColor: colorVars['--color-background-muted'],
+    borderInlineStartColor: 'var(--color-border)',
+    backgroundColor: 'var(--color-background-muted)',
   },
   // Inset far enough from the clipped Card edges that the selected ring and
   // the farther-out keyboard focus outline stay fully visible.
   pin: {
     position: 'absolute',
-    insetInlineStart: spacingVars['--spacing-3'],
-    insetBlockStart: spacingVars['--spacing-10'],
+    insetInlineStart: 'var(--spacing-3)',
+    insetBlockStart: 'var(--spacing-10)',
     transform: 'translateY(-100%)',
   },
 });
@@ -49,7 +48,7 @@ export default function CommentPinInMargin() {
   return (
     <Card padding={0} width={520}>
       <div {...stylex.props(styles.document)}>
-        <VStack gap={3} xstyle={styles.content}>
+        <VStack gap={3} className={stylex.props(styles.content).className}>
           <Text as="h2" type="display-3" weight="bold">
             Review notes
           </Text>
@@ -63,13 +62,14 @@ export default function CommentPinInMargin() {
           </Text>
         </VStack>
         <div aria-label="Comment margin" {...stylex.props(styles.margin)}>
-          <CommentPin
-            label="Open comment from Maya"
-            participants={[{id: 'maya', name: 'Maya Chen'}]}
-            isSelected={isSelected}
-            onClick={() => setIsSelected(current => !current)}
-            xstyle={styles.pin}
-          />
+          <div {...stylex.props(styles.pin)}>
+            <CommentPin
+              label="Open comment from Maya"
+              participants={[{id: 'maya', name: 'Maya Chen'}]}
+              isSelected={isSelected}
+              onClick={() => setIsSelected(current => !current)}
+            />
+          </div>
         </div>
       </div>
     </Card>

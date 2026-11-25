@@ -6,15 +6,11 @@
  * @output Exports shared focus-outline prop builders
  * @position Internal utility for consistent keyboard focus outlines across core components
  * @deprecated Internal seam: it is not a public API. The class faces of all
- *   seven arms already exist in utils/focusOutlineClasses.ts, and the modules
- *   below are why the ring itself has not moved: each states the same outline
- *   longhands on the same element as the ring, inside one `stylex.props` call,
- *   and they are still StyleX. The ring keeps one tier with them until they
- *   move — `menuRowState.stylex.ts` (the row's inset offset),
- *   `lightboxOverrides.stylex.ts` (the zoom button's), 
- *   `codeBlockViewportFocusRing.stylex.ts` (the viewport's) and
- *   `selectorPresentation.stylex.ts` (`outline-width: 0` on a pointer-restored
- *   focus, which must erase the ring it is composed with).
+ *   seven arms already exist in utils/focusOutlineClasses.ts, and the values a
+ *   hook applies imperatively live in utils/focusOutlineValues.ts. The ring
+ *   itself has one StyleX consumer left: `lightboxOverrides.stylex.ts` states
+ *   the zoom button's inset offset in the same `stylex.props` call as the
+ *   ring.
  */
 
 // Every ring in core and lab comes from here, except Switch's: its condition
@@ -26,6 +22,7 @@
 
 import * as stylex from '@stylexjs/stylex';
 import {focusVars} from '../theme/tokens.stylex';
+import {legacyXstyleProps} from './xstyle';
 
 const FOCUS_OUTLINE_WIDTH = focusVars['--focus-outline-width'];
 const FOCUS_OUTLINE_STYLE = focusVars['--focus-outline-style'];
@@ -59,44 +56,12 @@ const focusOutlineLonghands = {
   outlineColor: FOCUS_OUTLINE_COLOR,
 } as const;
 
-/**
- * The standard focus ring as plain CSS values, for the one case that has to
- * apply it imperatively: a control whose focusable input is visually hidden and
- * whose ring must land on a *themeable indicator* beside it (see
- * `useIndicatorFocusRing`). Everything else should use the styles above.
- *
- * Longhands, not the `outline` shorthand, for the same reason the styles are:
- * a shorthand resets every longhand it covers, so a caller could not re-color
- * the ring without restating its width and style. Split, each part is
- * independently overridable — and every part stays a var, so a theme's
- * `--focus-outline-*` overrides still flow through.
- *
- * NOT usable inside another file's `stylex.create`, for the same reason as
- * {@link FOCUS_OUTLINE}: StyleX compiles each member there to a CSS variable
- * nothing defines. Compose the `focusVars` tokens instead.
- *
- * Keys are camelCase to match `HTMLElement.style`, so this spreads straight
- * onto an element:
- *
- * ```ts
- * Object.assign(el.style, FOCUS_OUTLINE_PARTS);        // draw
- * Object.assign(el.style, FOCUS_OUTLINE_PARTS_NONE);   // clear
- * ```
- */
-export const FOCUS_OUTLINE_PARTS = {
-  outlineWidth: FOCUS_OUTLINE_WIDTH,
-  outlineStyle: FOCUS_OUTLINE_STYLE,
-  outlineColor: FOCUS_OUTLINE_COLOR,
-  outlineOffset: FOCUS_OUTLINE_OFFSET,
-} as const;
-
-/** Clears {@link FOCUS_OUTLINE_PARTS}, one key per part so nothing lingers. */
-export const FOCUS_OUTLINE_PARTS_NONE = {
-  outlineWidth: '',
-  outlineStyle: '',
-  outlineColor: '',
-  outlineOffset: '',
-} as const;
+// The plain values moved beside the styles, so the hook that writes them no
+// longer loads StyleX. The subpath keeps the names it published.
+export {
+  FOCUS_OUTLINE_PARTS,
+  FOCUS_OUTLINE_PARTS_NONE,
+} from './focusOutlineValues';
 
 export const focusOutlineStyles = stylex.create({
   focusVisible: {
@@ -240,7 +205,7 @@ function makeFocusOutlineProps(style: StyleXPropsArg) {
     // guard it — this file states the rule, and the ring is written as
     // LONGHANDS, so an override has to name `outlineStyle`/`outlineWidth`
     // explicitly rather than erasing them through the `outline` shorthand.
-    stylex.props(style as never, ...(styles as never[]));
+    legacyXstyleProps(style as never, ...(styles as never[]));
 }
 
 export const focusOutlineProps = {

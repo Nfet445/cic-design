@@ -4,7 +4,7 @@
 
 /**
  * @file Step.tsx
- * @input Uses React, stylex, theme tokens (including the motion duration token
+ * @input Uses React, theme tokens (including the motion duration token
  *   the connector fill animates on), StepperContext, and per-step theme selector
  *   state
  * @output Exports Step component and StepProps
@@ -40,7 +40,6 @@
 
 import {useId, useLayoutEffect, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import * as stylex from '@stylexjs/stylex';
 
 import {
   colorVarNames,
@@ -124,8 +123,10 @@ import {
   verticalBodyClassName,
   verticalRootClassName,
 } from './stepClasses';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundColorClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {xstyleProps} from '../utils/xstyle';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import type {BaseProps} from '../BaseProps';
@@ -1055,12 +1056,11 @@ export function Step({
               aria-disabled={isDisabled || undefined}
               {...pressable}
               {...mergeProps(
-                stylex.props(interactionOverlayStyles.pressedAlpha),
+                {className: interactionOverlayPressedAlphaClassName},
                 tw(
                   otInteractiveClassName,
                   otRowWrapClassName,
-                  // The hover and press colour; its strength and release stay
-                  // the StyleX arm above.
+                  // The hover and press colour; the arm above supplies its release.
                   interactionOverlayBackgroundColorClassName,
                   focusOutlineFocusVisibleClassName,
                 ),
@@ -1146,13 +1146,12 @@ export function Step({
             aria-disabled={isDisabled || undefined}
             {...pressable}
             {...mergeProps(
-              stylex.props(interactionOverlayStyles.pressedAlpha),
+              {className: interactionOverlayPressedAlphaClassName},
               tw(
                 otInteractiveClassName,
                 otColWrapClassName,
                 otPadBlockClassName,
-                // The hover and press colour; its strength and release stay the
-                // StyleX arm above.
+                // The hover and press colour; the arm above supplies its release.
                 interactionOverlayBackgroundColorClassName,
                 focusOutlineFocusVisibleClassName,
               ),
@@ -1211,13 +1210,12 @@ export function Step({
               aria-disabled={isDisabled || undefined}
               {...pressable}
               {...mergeProps(
-                stylex.props(interactionOverlayStyles.pressedAlpha),
+                {className: interactionOverlayPressedAlphaClassName},
                 tw(
                   buttonResetClassName,
                   densityBlockClassName,
                   densityInlineClassName,
-                  // The hover and press colour; its strength and release stay
-                  // the StyleX arm above.
+                  // The hover and press colour; the arm above supplies its release.
                   interactionOverlayBackgroundColorClassName,
                   focusOutlineFocusVisibleClassName,
                 ),
@@ -1282,13 +1280,12 @@ export function Step({
           }
           aria-disabled={isDisabled || undefined}
           {...mergeProps(
-            stylex.props(interactionOverlayStyles.pressedAlpha),
+            {className: interactionOverlayPressedAlphaClassName},
             tw(
               buttonResetClassName,
               densityBlockClassName,
               densityInlineClassName,
-              // The hover and press colour; its strength and release stay the
-              // StyleX arm above.
+              // The hover and press colour; the arm above supplies its release.
               interactionOverlayBackgroundColorClassName,
               focusOutlineFocusVisibleClassName,
             ),

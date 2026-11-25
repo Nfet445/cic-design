@@ -13,7 +13,11 @@ import {describe, it, expect, vi} from 'vitest';
 import {fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {expectClassSet} from '../__tests__/classNameAssertions';
-import {interactionOverlayPressedBackgroundColorClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+  interactionOverlayPressedBackgroundColorClassName,
+} from '../utils/interactionOverlayClasses';
 import type {ReactNode} from 'react';
 import {InteractiveRoleContext} from '../InteractiveRoleContext/InteractiveRoleContext';
 import {LayerContentBoundary} from '../Layer/layerScopedContext';
@@ -471,14 +475,22 @@ describe('pressed state', () => {
   it('paints the pressed overlay behind a link while it is pressed', () => {
     render(<Link href="/docs">Docs</Link>);
     expectClassSet(screen.getByRole('link', {name: 'Docs'}), {
-      includes: interactionOverlayPressedBackgroundColorClassName.split(' '),
+      includes: [
+        ...interactionOverlayPressedBackgroundColorClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
+      excludes: interactionOverlayBackgroundImageClassName.split(' '),
     });
   });
 
   it('paints it on the button form too', () => {
     render(<Link onClick={() => {}}>Open</Link>);
     expectClassSet(screen.getByRole('button', {name: 'Open'}), {
-      includes: interactionOverlayPressedBackgroundColorClassName.split(' '),
+      includes: [
+        ...interactionOverlayPressedBackgroundColorClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
+      excludes: interactionOverlayBackgroundImageClassName.split(' '),
     });
   });
 
@@ -489,7 +501,10 @@ describe('pressed state', () => {
       </Link>,
     );
     expectClassSet(screen.getByText('Docs').closest('a')!, {
-      excludes: interactionOverlayPressedBackgroundColorClassName.split(' '),
+      excludes: [
+        ...interactionOverlayPressedBackgroundColorClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+      ],
     });
   });
 });

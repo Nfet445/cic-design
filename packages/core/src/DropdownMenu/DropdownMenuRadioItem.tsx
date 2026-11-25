@@ -32,7 +32,7 @@ import {renderIconSlot, type IconType} from '../Icon';
 import {useIndicator} from '../Indicator';
 import {Item} from '../Item';
 import {useDropdownMenuContext} from './DropdownMenuContext';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {menuPressLitRowClassName} from '../privateAttributes/menuPressLit.stylex';
 import {tw} from '../utils/tw';
 import {
@@ -44,7 +44,7 @@ import {composeEventHandlers, mergeProps, themeProps} from '../utils';
 import type {BaseProps} from '../BaseProps';
 import {useDropdownMenuRadioGroupContext} from './DropdownMenuContext';
 import {keepDisabledRowUnfocused} from './menuItemRoles';
-import {menuRowStateStyles} from './menuRowState.stylex';
+import {menuRowStateClassName} from './menuRowStateClasses';
 
 // Matches the control sizes RadioList uses, so a radio reads the same in a
 // menu row as it does in a radio group.
@@ -185,11 +185,13 @@ export function DropdownMenuRadioItem({
       endContent={endContent}
       onClick={handleClick}
       isDisabled={isDisabled}
-      xstyle={[focusOutlineStyles.focusVisible, menuRowStateStyles.row, xstyle]}
+      xstyle={xstyle}
       {...mergeProps(themeProps('dropdown-menu-item', {size: menuSize}), {
         className: tw(
           dropdownMenuCheckableRowClassName({isDisabled}),
           menuPressLitRowClassName,
+          focusOutlineFocusVisibleClassName,
+          menuRowStateClassName,
           className,
         ),
         style,

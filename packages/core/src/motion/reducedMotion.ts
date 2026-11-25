@@ -35,8 +35,9 @@
  * },
  * ```
  *
- * reducedMotion.test.ts requires every such key in core to equal one of
- * `reducedMotionKeys`, exactly.
+ * The literal StyleX keys must match the queries below. The timing table also
+ * supplies the duration cap for a press release, which keeps its exit curve
+ * on any pointer.
  *
  * SYNC: When modified, update:
  * - /packages/core/src/motion/reducedMotion.stylex.ts
@@ -52,13 +53,13 @@ import {
   registerReducedMotionCrossFade,
 } from './uikit/timing';
 
+export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
 /** Reduce Motion on a coarse primary pointer: an opacity-only cross-fade. */
-export const REDUCED_MOTION_FADE_QUERY =
-  '(prefers-reduced-motion: reduce) and (pointer: coarse)';
+export const REDUCED_MOTION_FADE_QUERY = `${REDUCED_MOTION_QUERY} and (pointer: coarse)`;
 
 /** Reduce Motion on any other primary pointer: the change completes at once. */
-export const REDUCED_MOTION_INSTANT_QUERY =
-  '(prefers-reduced-motion: reduce) and (not (pointer: coarse))';
+export const REDUCED_MOTION_INSTANT_QUERY = `${REDUCED_MOTION_QUERY} and (not (pointer: coarse))`;
 
 /**
  * The fade to play under Reduce Motion. `duration` 0 means the change

@@ -48,6 +48,7 @@ import {
   dropdownMenuPopoverMinWidthClassName,
   dropdownMenuPopoverViewportClassName,
   dropdownMenuScrollClassName,
+  dropdownMenuTriggerFocusSuppressedClassName,
 } from './dropdownMenuClasses';
 import {
   dropdownMenuSubMenuTouchClassName,
@@ -55,7 +56,6 @@ import {
 } from './dropdownMenuSubMenuClasses';
 import {__resetInteractionModalityForTest} from '../utils/interactionModality';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
 import {spacingVars} from '../theme/tokens.stylex';
 import {COMPACT_TOUCH_PRESENTATION_QUERY} from '../hooks/useAdaptivePresentation';
 import {MENU_PRESS_LONG_PRESS_MS} from '../hooks/useMenuPress';
@@ -750,9 +750,7 @@ describe('DropdownMenu', () => {
     trigger.focus();
     expect(trigger).toHaveFocus();
     await waitFor(() =>
-      expect(trigger).toHaveClass(
-        stylex.props(focusOutlineStyles.suppressed).className!,
-      ),
+      expect(trigger).toHaveClass(dropdownMenuTriggerFocusSuppressedClassName),
     );
   });
 
@@ -1078,7 +1076,7 @@ describe('DropdownMenu', () => {
       expect(trigger).toHaveFocus();
       await waitFor(() =>
         expect(trigger).toHaveClass(
-          stylex.props(focusOutlineStyles.suppressed).className!,
+          dropdownMenuTriggerFocusSuppressedClassName,
         ),
       );
     } finally {
@@ -4381,9 +4379,7 @@ describe('DropdownMenu focus return after a pointer pick', () => {
     await user.click(item('Edit'));
     expect(trigger).toHaveFocus();
     await waitFor(() =>
-      expect(trigger).toHaveClass(
-        stylex.props(focusOutlineStyles.suppressed).className!,
-      ),
+      expect(trigger).toHaveClass(dropdownMenuTriggerFocusSuppressedClassName),
     );
   });
 
@@ -4393,9 +4389,7 @@ describe('DropdownMenu focus return after a pointer pick', () => {
     await user.click(trigger);
     await user.click(item('Edit'));
     await waitFor(() =>
-      expect(trigger).toHaveClass(
-        stylex.props(focusOutlineStyles.suppressed).className!,
-      ),
+      expect(trigger).toHaveClass(dropdownMenuTriggerFocusSuppressedClassName),
     );
 
     // The suppression belongs to the pointer that dismissed the menu, not to
@@ -4408,7 +4402,7 @@ describe('DropdownMenu focus return after a pointer pick', () => {
 
     await waitFor(() =>
       expect(trigger).not.toHaveClass(
-        stylex.props(focusOutlineStyles.suppressed).className!,
+        dropdownMenuTriggerFocusSuppressedClassName,
       ),
     );
   });

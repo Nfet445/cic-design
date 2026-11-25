@@ -16,6 +16,7 @@ import {cleanup, render, screen} from '@testing-library/react';
 import {createSwipe} from '../Swipe/createSwipe';
 import userEvent from '@testing-library/user-event';
 import {rulesDeclaredFor} from '../__tests__/pressState';
+import {rowPressOverDividersClassName} from '../privateAttributes/pressClasses';
 import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
 import {
   listCounterStartClassName,
@@ -491,6 +492,24 @@ describe('List', () => {
     // No <hr> elements should exist
     const hrs = container.querySelectorAll('hr');
     expect(hrs).toHaveLength(0);
+  });
+
+  it('adds the divider press modifier only to interactive divider rows', () => {
+    render(
+      <>
+        <List hasDividers>
+          <ListItem label="Action" onClick={() => {}} />
+          <ListItem label="Static" />
+        </List>
+        <List>
+          <ListItem label="No divider" onClick={() => {}} />
+        </List>
+      </>,
+    );
+    const [action, staticRow, noDivider] = screen.getAllByRole('listitem');
+    expectClassSet(action, {includes: [rowPressOverDividersClassName]});
+    expectClassSet(staticRow, {excludes: [rowPressOverDividersClassName]});
+    expectClassSet(noDivider, {excludes: [rowPressOverDividersClassName]});
   });
 
   it('does not add extra DOM elements for dividers', () => {

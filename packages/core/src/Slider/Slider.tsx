@@ -33,14 +33,13 @@ import {
 } from 'react';
 import {flushSync} from 'react-dom';
 import {useCommittedRef} from '../hooks/useCommittedRef';
-import * as stylex from '@stylexjs/stylex';
 import {Field} from '../Field/Field';
 import {useTooltip} from '../Tooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import type {InputStatus} from '../Field/types';
 import {mergeProps} from '../utils';
 import {rtlCenterInlineClassName} from '../utils/rtlClasses';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {withholdCallerHandlers} from '../utils/disabledInteraction';
 import {joinAriaIDs} from '../utils/inputAria';
 import {useInteractionModalityTracking} from '../utils/interactionModality';
@@ -1265,16 +1264,16 @@ export function Slider({ref, ...props}: SliderProps) {
             orientation,
             disabled: isDisabled ? 'disabled' : null,
           }),
-          stylex.props(
+          tw(
             keyboardFocusThumb === thumbIndex &&
-              focusOutlineStyles.focusVisible,
+              focusOutlineFocusVisibleClassName,
+            sliderThumbClassName({
+              isHorizontal,
+              isDisabled,
+              isPressed: !isDisabled && draggingThumb === thumbIndex,
+              hasTouchTarget: hasTouchTargets,
+            }),
           ),
-          sliderThumbClassName({
-            isHorizontal,
-            isDisabled,
-            isPressed: !isDisabled && draggingThumb === thumbIndex,
-            hasTouchTarget: hasTouchTargets,
-          }),
           positionStyle,
         )}
       />

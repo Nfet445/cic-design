@@ -26,7 +26,6 @@ import {
   useTransition,
   type KeyboardEvent,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {BottomSheet} from '../BottomSheet';
 import {Button} from '../Button';
 import {
@@ -62,7 +61,7 @@ import {
   touchTimeFieldWheelsInlineStyle,
 } from './touchTimeFieldClasses';
 import {tw} from '../utils/tw';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {themeProps} from '../utils/themeProps';
 import {
   clampTime,
@@ -337,8 +336,8 @@ export function TouchTimeField({
         aria-disabled={isEffectivelyDisabled || undefined}
         aria-label={t('@astryx.timeInput.openPicker', {label})}
         tabIndex={-1}
-        {...mergeProps(
-          stylex.props(focusOutlineStyles.focusVisible),
+        className={tw(
+          focusOutlineFocusVisibleClassName,
           touchTimeFieldIconButtonClassName({
             isDisabled: isEffectivelyDisabled,
           }),

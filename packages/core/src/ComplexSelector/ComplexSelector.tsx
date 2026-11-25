@@ -26,7 +26,6 @@ import React, {
   useTransition,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {
   useFieldInputStyling,
   type FieldInputBaseProps,
@@ -53,8 +52,10 @@ import {useInputStatusIcon} from '../hooks/useInputStatusIcon';
 import {focusOutlineWithinComboboxClassName} from '../utils/focusOutlineClasses';
 import {isRenderable, mergeProps} from '../utils';
 import {composeEventHandlers} from '../utils/composeEventHandlers';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
-import {interactionOverlayBackgroundImageClassName} from '../utils/interactionOverlayClasses';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 import {
   COMPLEX_SELECTOR_CONTENT_CLASS,
   COMPLEX_SELECTOR_STATUS_TIP_CLASS,
@@ -765,10 +766,8 @@ export function ComplexSelector<Value>({
             size,
             status: status?.type ?? null,
           }),
-          stylex.props(
-            variant !== 'input' && interactionOverlayStyles.pressedAlpha,
-          ),
           tw(
+            variant !== 'input' && interactionOverlayPressedAlphaClassName,
             complexSelectorTriggerClassName({
               variant,
               hasValue: triggerLabel != null,
@@ -785,8 +784,6 @@ export function ComplexSelector<Value>({
             // (architecture:interaction-modality INV3).
             focusOutlineWithinComboboxClassName,
             controlClassName,
-            // The hover and press paint; its strength and release stay the
-            // StyleX arm above.
             variant !== 'input' && interactionOverlayBackgroundImageClassName,
             xstyleProps(controlXstyle).className,
           ),

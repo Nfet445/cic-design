@@ -1446,7 +1446,9 @@ describe('BottomSheet replace: non-modal sheets', () => {
     expect(one).toHaveAttribute('inert');
     expect(one).toHaveAttribute('aria-hidden', 'true');
     expect(two).not.toHaveAttribute('aria-modal');
-    expect(getPanel(one).className).not.toContain('sheetClosing');
+    expect(getPanel(one).className).not.toContain(
+      '[transition-timing-function:var(--ease-exit)]',
+    );
     // No stack attributes and no z-index band on either dialog.
     expect(one).not.toHaveAttribute('data-sheet-stack');
     expect(two).not.toHaveAttribute('data-sheet-stack');
@@ -1614,7 +1616,9 @@ describe('BottomSheet replace: non-modal sheets', () => {
     tap(screen.getByRole('button', {name: 'Next'}));
     expect(summary()).toEqual(['B:top:0']);
     expect(getDialog('A')).not.toHaveAttribute('data-sheet-stack');
-    expect(getPanel(getDialog('A')).className).toContain('sheetClosing');
+    expect(getPanel(getDialog('A')).className).toContain(
+      '[transition-timing-function:var(--ease-exit)]',
+    );
     expect(calls()).toEqual(['showPopover:A', 'showModal:B']);
   });
 

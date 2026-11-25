@@ -18,15 +18,16 @@ import {
 import {createRef, useState} from 'react';
 import {render, screen, waitFor, fireEvent, act} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import * as stylex from '@stylexjs/stylex';
 import {DropdownMenu} from './DropdownMenu';
 import {DropdownMenuItem} from './DropdownMenuItem';
 import {DropdownMenuSubMenu} from './DropdownMenuSubMenu';
 import {
   dropdownMenuSubMenuFlyoutClassName,
   dropdownMenuSubMenuFlyoutViewportClassName,
+  dropdownMenuSubMenuFrameMenuClassName,
   dropdownMenuSubMenuScrollClassName,
 } from './dropdownMenuSubMenuClasses';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {
   dropdownMenuPopoverFixedWidthClassName,
   dropdownMenuPopoverViewportClassName,
@@ -2765,6 +2766,56 @@ describe('DropdownMenuSubMenu header and footer', () => {
       expect(create()).toHaveFocus();
       fireEvent.keyDown(create(), {key: 'Tab'});
       expect(field()).toHaveFocus();
+    });
+
+    it('applies the shared focus ring classes to the drilled-in menu only on keyboard focus', async () => {
+      await openLabels();
+      const menu = labelsMenu();
+      const ringClasses = focusOutlineFocusVisibleClassName
+        .split(' ')
+        .filter(Boolean);
+      const frameClasses = dropdownMenuSubMenuFrameMenuClassName
+        .split(' ')
+        .filter(Boolean);
+
+      expectClassSet(menu, {includes: frameClasses, excludes: ringClasses});
+
+      act(() => field().focus());
+      fireEvent.keyDown(field(), {key: 'Tab'});
+      await waitFor(() => {
+        expect(menu).toHaveFocus();
+        expectClassSet(menu, {includes: [...frameClasses, ...ringClasses]});
+      });
+
+      act(() => field().focus());
+      await waitFor(() => {
+        expectClassSet(menu, {includes: frameClasses, excludes: ringClasses});
+      });
+    });
+  });
+
+  it('applies the shared focus ring classes to the flyout menu only on keyboard focus', async () => {
+    await openLabels();
+    const menu = labelsMenu();
+    const ringClasses = focusOutlineFocusVisibleClassName
+      .split(' ')
+      .filter(Boolean);
+    const frameClasses = dropdownMenuSubMenuFrameMenuClassName
+      .split(' ')
+      .filter(Boolean);
+
+    expectClassSet(menu, {includes: frameClasses, excludes: ringClasses});
+
+    act(() => field().focus());
+    fireEvent.keyDown(field(), {key: 'Tab'});
+    await waitFor(() => {
+      expect(menu).toHaveFocus();
+      expectClassSet(menu, {includes: [...frameClasses, ...ringClasses]});
+    });
+
+    act(() => field().focus());
+    await waitFor(() => {
+      expectClassSet(menu, {includes: frameClasses, excludes: ringClasses});
     });
   });
 });

@@ -15,10 +15,9 @@ import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, act, fireEvent, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {classesOf} from '../__tests__/classNameAssertions';
-import * as stylex from '@stylexjs/stylex';
 import {Slider} from './Slider';
 import {FormLayout} from '../FormLayout';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {
   __resetInteractionModalityForTest,
   getInteractionModality,
@@ -1302,11 +1301,8 @@ describe('Slider', () => {
       __resetInteractionModalityForTest();
     });
 
-    // The ring is a stylex class, so derive it from the same source the
-    // component applies rather than hardcoding a hash.
-    const RING = stylex
-      .props(focusOutlineStyles.focusVisible)
-      .className!.split(' ');
+    // Derive the ring tokens from the shared class arm the component applies.
+    const RING = focusOutlineFocusVisibleClassName.split(' ');
     const isRinged = (el: HTMLElement) =>
       RING.every(c => el.classList.contains(c));
 
