@@ -21,11 +21,6 @@ import {
 } from '@astryxdesign/core/Text';
 import {Icon} from '@astryxdesign/core/Icon';
 import {IconButton} from '@astryxdesign/core/IconButton';
-import {
-  spacingVars,
-  durationVars,
-  easeVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 import {anchorHeadingScope} from './anchorHeading.markers.stylex';
 
 const styles = stylex.create({
@@ -33,7 +28,7 @@ const styles = stylex.create({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacingVars['--spacing-2'],
+    gap: 'var(--spacing-2)',
     // Clear the sticky app header (and, on mobile, the sticky on-this-page
     // selector via --docs-anchor-offset) when navigated to via the anchor.
     scrollMarginTop:
@@ -43,8 +38,8 @@ const styles = stylex.create({
     display: 'inline-flex',
     flexShrink: 0,
     transitionProperty: 'opacity',
-    transitionDuration: durationVars['--duration-fast'],
-    transitionTimingFunction: easeVars['--ease-standard'],
+    transitionDuration: 'var(--duration-fast)',
+    transitionTimingFunction: 'var(--ease-standard)',
     opacity: {
       default: 0,
       // Coarse pointers can't hover; keep the affordance visible there.

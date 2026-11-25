@@ -207,12 +207,14 @@ describe('playground-scope', () => {
     expect(scopeContent).toContain("'@astryxdesign/theme-matcha/built':");
   });
 
-  it('includes Theme controlled wrapper and tokens', () => {
-    expect(scopeContent).toContain("'@astryxdesign/core/theme': {Theme:");
+  it('exposes token groups and the controlled Theme through the public theme entry', () => {
     expect(scopeContent).toContain(
-      "'@astryxdesign/core/theme/tokens.stylex': astryxTokens,",
+      "  '@astryxdesign/core/theme': {...astryxTokens, Theme: ControlledTheme, defineTheme},",
     );
-    expect(scopeContent).toContain('ControlledTheme');
+    expect(scopeContent).toContain(
+      "import * as astryxTokens from '@astryxdesign/core/theme';",
+    );
+    expect(scopeContent).not.toMatch(/tokens\.stylex/i);
     expect(scopeContent).toContain('SCOPE_THEMES');
   });
 
