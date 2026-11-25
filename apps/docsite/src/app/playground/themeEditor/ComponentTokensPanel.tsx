@@ -157,13 +157,13 @@ export function ComponentTokensPanel({
                   key={v.name}
                   vAlign="center"
                   justify="between"
-                  xstyle={styles.row}>
-                  <StackItem size="fill" xstyle={styles.rowLabel}>
+                  {...stylex.props(styles.row)}>
+                  <StackItem size="fill" {...stylex.props(styles.rowLabel)}>
                     <Text type="label" color="secondary" maxLines={1}>
                       {v.description}
                     </Text>
                   </StackItem>
-                  <StackItem xstyle={styles.rowControl}>
+                  <StackItem {...stylex.props(styles.rowControl)}>
                     {!isPresetValue ? (
                       <TextInput
                         label={v.name}
@@ -189,7 +189,10 @@ export function ComponentTokensPanel({
                         label={v.name}
                         isLabelHidden
                         size="sm"
-                        controlXstyle={styles.fullWidthField}
+                        controlClassName={
+                          stylex.props(styles.fullWidthField).className
+                        }
+                        controlStyle={stylex.props(styles.fullWidthField).style}
                         options={[
                           ...v.options.map(o => ({
                             value: o.value,
@@ -226,7 +229,7 @@ export function ComponentTokensPanel({
         {customOverrides.map((override, i) => (
           <VStack key={override.id} gap={1}>
             <HStack gap={2} vAlign="end">
-              <StackItem size="fill" xstyle={styles.rowLabel}>
+              <StackItem size="fill" {...stylex.props(styles.rowLabel)}>
                 <Text type="supporting" color="secondary" maxLines={1}>
                   .astryx-{override.component} → {override.property}
                 </Text>

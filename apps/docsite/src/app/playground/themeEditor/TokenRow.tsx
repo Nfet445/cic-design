@@ -35,13 +35,13 @@ export function TokenRow({
   input: ReactNode;
 }) {
   return (
-    <HStack gap={3} vAlign="center" justify="between" xstyle={s.row}>
-      <StackItem size="fill" xstyle={s.label}>
+    <HStack gap={3} vAlign="center" justify="between" {...stylex.props(s.row)}>
+      <StackItem size="fill" {...stylex.props(s.label)}>
         <Text type="body" color="primary" maxLines={1}>
           {getTokenLabel(tokenName)}
         </Text>
       </StackItem>
-      <HStack gap={2} vAlign="center" xstyle={s.controls}>
+      <HStack gap={2} vAlign="center" {...stylex.props(s.controls)}>
         {preview}
         {input}
       </HStack>

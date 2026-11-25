@@ -98,7 +98,10 @@ function LiveNumberControl({
       onInput={liveNumber.handleInput}
       onBlur={liveNumber.handleBlur}
       onKeyDown={liveNumber.handleKeyDown}
-      controlXstyle={s.inputControl}
+      // A class string, because NumberInput applies `controlXstyle` only while
+      // it shows an entry error; controlClassName/controlStyle apply always.
+      // The sheet is static, so no style half.
+      controlXstyle={stylex.props(s.inputControl).className}
     />
   );
 }
@@ -206,7 +209,8 @@ function PropRow({prop, instance, code, onCodeChange}: PropRowProps) {
         value={value}
         options={control.options}
         onChange={next => commit('enum', coerceEnumOption(control, next))}
-        controlXstyle={s.inputControl}
+        controlClassName={stylex.props(s.inputControl).className}
+        controlStyle={stylex.props(s.inputControl).style}
       />
     );
   } else if (control.kind === 'string') {
@@ -218,7 +222,8 @@ function PropRow({prop, instance, code, onCodeChange}: PropRowProps) {
         placeholder="value"
         value={value}
         onChange={next => commit('string', next)}
-        controlXstyle={s.inputControl}
+        controlClassName={stylex.props(s.inputControl).className}
+        controlStyle={stylex.props(s.inputControl).style}
       />
     );
   } else {
@@ -305,7 +310,7 @@ export function PropertyEditor({
 
   if (instances.length === 0) {
     return (
-      <Center xstyle={s.emptyWrap}>
+      <Center {...stylex.props(s.emptyWrap)}>
         <EmptyState
           title="No components detected"
           description="Add a component in the Code tab to view properties."
@@ -358,7 +363,7 @@ export function PropertyEditor({
     <Layout
       height="auto"
       content={
-        <LayoutContent padding={3} xstyle={s.contentScroll}>
+        <LayoutContent padding={3} {...stylex.props(s.contentScroll)}>
           {body}
         </LayoutContent>
       }
@@ -369,7 +374,7 @@ export function PropertyEditor({
             variant="primary"
             isDisabled={!isDirty}
             onClick={applyChanges}
-            xstyle={s.applyBtn}
+            {...stylex.props(s.applyBtn)}
           />
         </LayoutFooter>
       }

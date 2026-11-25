@@ -7,11 +7,6 @@ import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
 import {HStack} from '@astryxdesign/core/Layout';
 import {Theme} from '@astryxdesign/core/theme';
-import {
-  radiusVars,
-  shadowVars,
-  spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 import {themeObjects} from '../../../generated/themeRegistry';
 import {useThemeMode} from '../../providers';
 
@@ -71,8 +66,8 @@ const styles = stylex.create({
     containerType: 'inline-size',
     containerName: 'themesPreview',
     flexShrink: 0,
-    width: `calc(100% + 2 * ${spacingVars['--spacing-10']})`,
-    marginInline: `calc(-1 * ${spacingVars['--spacing-10']})`,
+    width: `calc(100% + 2 * ${'var(--spacing-10)'})`,
+    marginInline: `calc(-1 * ${'var(--spacing-10)'})`,
   },
   // Horizontal composition: themed store preview + static swatches/"Aa" rail.
   // Narrow card (3-column grid): left-anchored and shifted further left so the
@@ -93,7 +88,7 @@ const styles = stylex.create({
       default: `calc(-1 * ${SHIFT_LEFT}px)`,
       [WIDE_CARD]: 0,
     },
-    gap: spacingVars['--spacing-4'],
+    gap: 'var(--spacing-4)',
     width: '100%',
   },
   // Window around the scaled store (no border — transparent Card), rounded on
@@ -106,8 +101,8 @@ const styles = stylex.create({
     minWidth: 0,
     width: `min(${STORE_MAX}px, calc(100cqw - ${RAIL_RESERVE}px))`,
     overflow: 'hidden',
-    borderRadius: radiusVars['--radius-inner'],
-    boxShadow: shadowVars['--shadow-med'],
+    borderRadius: 'var(--radius-inner)',
+    boxShadow: 'var(--shadow-med)',
   },
   // Clipping viewport — its aspect ratio crops the scaled store right under the
   // 3 product cards (showing the full nav + hero + products), cropping out the
@@ -141,7 +136,7 @@ const styles = stylex.create({
   swatch: {
     width: 22,
     height: 22,
-    borderRadius: radiusVars['--radius-full'],
+    borderRadius: 'var(--radius-full)',
     borderWidth: '1px',
     borderStyle: 'solid',
     // Subtle outline so the cream swatch stays visible on the card's pastel bg.
@@ -171,7 +166,10 @@ export function ThemesPreview({store}: {store: ReactNode}) {
   return (
     <div {...stylex.props(styles.container)}>
       <div {...stylex.props(styles.root)}>
-        <Card variant="transparent" padding={0} xstyle={styles.showcaseCard}>
+        <Card
+          variant="transparent"
+          padding={0}
+          {...stylex.props(styles.showcaseCard)}>
           <Theme theme={butterTheme} mode={themeMode}>
             <div
               {...stylex.props(styles.scaleViewport)}
@@ -186,7 +184,7 @@ export function ThemesPreview({store}: {store: ReactNode}) {
         {/* Butter <Theme> scope (display:contents, no layout box) so the
             swatches/"Aa" resolve the Butter --color-* tokens directly. */}
         <Theme theme={butterTheme} mode={themeMode}>
-          <HStack gap={2} xstyle={styles.rail}>
+          <HStack gap={2} {...stylex.props(styles.rail)}>
             <div
               {...stylex.props(styles.swatch, swatchColors.fill(BUTTER_BLUE))}
             />

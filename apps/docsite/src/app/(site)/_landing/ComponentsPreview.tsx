@@ -13,7 +13,6 @@ import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import {RadioList, RadioListItem} from '@astryxdesign/core/RadioList';
 import {Switch} from '@astryxdesign/core/Switch';
 import {TextInput} from '@astryxdesign/core/TextInput';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   root: {
@@ -24,7 +23,7 @@ const styles = stylex.create({
     pointerEvents: 'none',
   },
   controlsRow: {
-    rowGap: spacingVars['--spacing-3'],
+    rowGap: 'var(--spacing-3)',
   },
 });
 
@@ -40,13 +39,13 @@ export function ComponentsPreview() {
   const [search, setSearch] = useState('');
 
   return (
-    <VStack gap={4} align="stretch" xstyle={styles.root} inert>
+    <VStack gap={4} align="stretch" {...stylex.props(styles.root)} inert>
       <HStack
         gap={2}
         hAlign="evenly"
         vAlign="center"
         wrap="wrap"
-        xstyle={styles.controlsRow}>
+        {...stylex.props(styles.controlsRow)}>
         <Badge variant="orange" label="Badge" />
         <Badge variant="blue" label="Badge" />
         <RadioList
@@ -76,9 +75,13 @@ export function ComponentsPreview() {
         <Button
           variant="secondary"
           label="Secondary"
-          xstyle={buttonStyles.fill}
+          {...stylex.props(buttonStyles.fill)}
         />
-        <Button variant="primary" label="Primary" xstyle={buttonStyles.fill} />
+        <Button
+          variant="primary"
+          label="Primary"
+          {...stylex.props(buttonStyles.fill)}
+        />
       </Grid>
 
       <TextInput

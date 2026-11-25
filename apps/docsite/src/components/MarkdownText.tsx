@@ -19,7 +19,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react';
-import type {StyleXStyles} from '@stylexjs/stylex';
+import * as stylex from '@stylexjs/stylex';
 import {Code} from '@astryxdesign/core/CodeBlock';
 import {Markdown} from '@astryxdesign/core/Markdown';
 import type {MarkdownComponents} from '@astryxdesign/core/Markdown';
@@ -46,14 +46,7 @@ function MarkdownLink({href, children}: {href: string; children: ReactNode}) {
       hasUnderline
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noreferrer' : undefined}
-      xstyle={
-        // Cast because the partials guard their hover states behind
-        // @media (hover: hover), a nesting StyleXStyles cannot express.
-        [
-          proseLinkStyles.underline,
-          proseLinkStyles.color,
-        ] as unknown as StyleXStyles
-      }>
+      {...stylex.props(proseLinkStyles.underline, proseLinkStyles.color)}>
       <LinkLabelContext value={true}>{children}</LinkLabelContext>
     </Link>
   );

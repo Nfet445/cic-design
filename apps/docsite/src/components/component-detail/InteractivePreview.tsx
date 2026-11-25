@@ -320,7 +320,10 @@ export function InteractivePreviewStage({
   if (missingRequiredProps.length > 0) {
     return (
       <ComponentPreviewTheme>
-        <Card variant="muted" padding={0} xstyle={embedded && styles.flat}>
+        <Card
+          variant="muted"
+          padding={0}
+          {...stylex.props(embedded && styles.flat)}>
           <Center style={{minHeight: 200, width: '100%'}}>
             <VStack
               gap={1}
@@ -346,7 +349,10 @@ export function InteractivePreviewStage({
   if (!Component) {
     return (
       <ComponentPreviewTheme>
-        <Card variant="muted" padding={0} xstyle={embedded && styles.flat}>
+        <Card
+          variant="muted"
+          padding={0}
+          {...stylex.props(embedded && styles.flat)}>
           <Center style={{minHeight: 200, width: '100%'}}>
             <VStack
               gap={1}
@@ -375,7 +381,7 @@ export function InteractivePreviewStage({
       <Card
         variant="muted"
         padding={0}
-        xstyle={[styles.card, embedded && styles.flat]}>
+        {...stylex.props(styles.card, embedded && styles.flat)}>
         <div
           style={{
             position: 'absolute',

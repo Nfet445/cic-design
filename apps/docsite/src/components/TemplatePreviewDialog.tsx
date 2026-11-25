@@ -181,9 +181,9 @@ function TemplatePreviewHeader({
   const metadata = (
     <VStack
       gap={0.5}
-      xstyle={
-        isFullscreen ? styles.mobileHeaderMeta : styles.desktopHeaderMeta
-      }>
+      {...stylex.props(
+        isFullscreen ? styles.mobileHeaderMeta : styles.desktopHeaderMeta,
+      )}>
       <Heading level={2}>{item.name}</Heading>
       {item.description && (
         <Text type="body" color="secondary" maxLines={2}>
@@ -201,12 +201,16 @@ function TemplatePreviewHeader({
       size="lg"
       icon={<Icon icon="close" color="inherit" />}
       onClick={onClose}
-      xstyle={isFullscreen ? styles.closeButton : styles.noShrink}
+      {...stylex.props(isFullscreen ? styles.closeButton : styles.noShrink)}
     />
   );
 
   return (
-    <HStack gap={4} vAlign="start" justify="between" xstyle={styles.headerRow}>
+    <HStack
+      gap={4}
+      vAlign="start"
+      justify="between"
+      {...stylex.props(styles.headerRow)}>
       {metadata}
       {closeButton}
     </HStack>
@@ -229,15 +233,18 @@ function TemplatePreviewFooter({
   const playgroundHref = buildTemplatePlaygroundHref(item.slug);
 
   const installCommands = (
-    <VStack gap={1} xstyle={styles.commandStack}>
-      <HStack gap={2} vAlign="center" xstyle={styles.commandGroup}>
-        <Text type="supporting" color="secondary" xstyle={styles.commandLabel}>
+    <VStack gap={1} {...stylex.props(styles.commandStack)}>
+      <HStack gap={2} vAlign="center" {...stylex.props(styles.commandGroup)}>
+        <Text
+          type="supporting"
+          color="secondary"
+          {...stylex.props(styles.commandLabel)}>
           Astryx CLI
         </Text>
         <Code
-          xstyle={
-            styles.commandCode
-          }>{`npx @astryxdesign/cli template ${item.slug}`}</Code>
+          {...stylex.props(
+            styles.commandCode,
+          )}>{`npx @astryxdesign/cli template ${item.slug}`}</Code>
         <Button
           variant="ghost"
           isIconOnly
@@ -250,7 +257,7 @@ function TemplatePreviewFooter({
             />
           }
           onClick={onCopyCommand}
-          xstyle={styles.noShrink}
+          {...stylex.props(styles.noShrink)}
         />
       </HStack>
     </VStack>
@@ -270,17 +277,21 @@ function TemplatePreviewFooter({
           category: item.category,
         });
       }}
-      xstyle={styles.noShrink}
+      {...stylex.props(styles.noShrink)}
     />
   );
 
   return isFullscreen ? (
-    <VStack gap={2} xstyle={styles.footerRow}>
+    <VStack gap={2} {...stylex.props(styles.footerRow)}>
       {installCommands}
       {playgroundButton}
     </VStack>
   ) : (
-    <HStack gap={4} vAlign="center" justify="between" xstyle={styles.footerRow}>
+    <HStack
+      gap={4}
+      vAlign="center"
+      justify="between"
+      {...stylex.props(styles.footerRow)}>
       {installCommands}
       {playgroundButton}
     </HStack>
@@ -409,12 +420,14 @@ export function TemplatePreviewDialog({
       variant={variant}
       width={isFullscreen ? undefined : 1472}
       maxHeight={isFullscreen ? undefined : 'calc(100dvh - 32px)'}
-      xstyle={isFullscreen ? undefined : styles.dialogDesktop}
+      {...stylex.props(isFullscreen ? undefined : styles.dialogDesktop)}
       aria-label={current.name}>
       <Layout
         height="fill"
         header={
-          <LayoutHeader paddingBlockEnd={2} xstyle={styles.dialogHeader}>
+          <LayoutHeader
+            paddingBlockEnd={2}
+            {...stylex.props(styles.dialogHeader)}>
             <TemplatePreviewHeader
               item={current}
               isFullscreen={isFullscreen}
@@ -464,7 +477,7 @@ export function TemplatePreviewDialog({
                 label="Previous template"
                 icon={<Icon icon="chevronLeft" color="inherit" />}
                 onClick={() => go(-1)}
-                xstyle={styles.navArrowButton}
+                {...stylex.props(styles.navArrowButton)}
               />
             </Tooltip>
           </div>
@@ -479,7 +492,7 @@ export function TemplatePreviewDialog({
                 label="Next template"
                 icon={<Icon icon="chevronRight" color="inherit" />}
                 onClick={() => go(1)}
-                xstyle={styles.navArrowButton}
+                {...stylex.props(styles.navArrowButton)}
               />
             </Tooltip>
           </div>

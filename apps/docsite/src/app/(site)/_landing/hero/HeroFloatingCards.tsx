@@ -366,12 +366,12 @@ export function HeroFloatingCards({
       variant="green"
       label={content.pills.leading}
       icon={<Sparkles size={12} />}
-      xstyle={styles.pillSelf}
+      {...stylex.props(styles.pillSelf)}
     />
   );
 
   const radioEl = (
-    <Card padding={2} xstyle={styles.radioPillCard}>
+    <Card padding={2} {...stylex.props(styles.radioPillCard)}>
       <RadioList
         label={content.pills.trailing}
         isLabelHidden
@@ -389,7 +389,7 @@ export function HeroFloatingCards({
       onChange={() => {}}
       onSubmit={() => {}}
       placeholder={content.chatPrompt}
-      xstyle={styles.composerSurface}
+      {...stylex.props(styles.composerSurface)}
       footerActions={
         <Button
           variant="secondary"
@@ -408,18 +408,20 @@ export function HeroFloatingCards({
   const productCardEl = (
     <Card
       padding={4}
-      xstyle={
+      {...stylex.props(
         stack
           ? [styles.stackCard]
-          : [styles.floater, styles.productCard, styles.originTopLeft, pose]
-      }>
-      <VStack gap={4} xstyle={stack ? styles.collageProductBody : undefined}>
+          : [styles.floater, styles.productCard, styles.originTopLeft, pose],
+      )}>
+      <VStack
+        gap={4}
+        {...stylex.props(stack ? styles.collageProductBody : undefined)}>
         <VStack gap={1}>
           <Heading level={2}>{content.product.title}</Heading>
           <Text
             type="body"
             color="secondary"
-            xstyle={styles.productDescription}>
+            {...stylex.props(styles.productDescription)}>
             {content.product.description}
           </Text>
         </VStack>
@@ -455,11 +457,11 @@ export function HeroFloatingCards({
   const rewardCardEl = (
     <Card
       padding={0}
-      xstyle={
+      {...stylex.props(
         stack
           ? [styles.stackCard, styles.collageRewardCard]
-          : [styles.floater, styles.featureCard, styles.originTopLeft, pose]
-      }>
+          : [styles.floater, styles.featureCard, styles.originTopLeft, pose],
+      )}>
       {stack ? (
         // Collage: image grows to fill the card's stretched height.
         <div {...stylex.props(styles.collageRewardImage)}>
@@ -495,7 +497,7 @@ export function HeroFloatingCards({
             max={content.reward.total}
             variant="accent"
           />
-          <HStack gap={2} vAlign="center" xstyle={styles.profileRow}>
+          <HStack gap={2} vAlign="center" {...stylex.props(styles.profileRow)}>
             <Avatar
               src={REWARD_MEMBER_AVATAR}
               name={REWARD_MEMBER_NAME}
@@ -513,11 +515,11 @@ export function HeroFloatingCards({
   const buyCardEl = (
     <Card
       padding={3}
-      xstyle={
+      {...stylex.props(
         stack
           ? [styles.stackCard]
-          : [styles.floater, styles.buyCard, styles.originTopLeft, pose]
-      }>
+          : [styles.floater, styles.buyCard, styles.originTopLeft, pose],
+      )}>
       <VStack gap={3}>
         <HStack gap={3} vAlign="center">
           <div {...stylex.props(styles.buyThumbFrame)}>
@@ -527,12 +529,12 @@ export function HeroFloatingCards({
               {...stylex.props(styles.image)}
             />
           </div>
-          <VStack gap={1} xstyle={styles.fullWidth}>
+          <VStack gap={1} {...stylex.props(styles.fullWidth)}>
             <Heading level={3}>{content.mini.title}</Heading>
             <Text
               type="supporting"
               color="secondary"
-              xstyle={styles.buyDescription}>
+              {...stylex.props(styles.buyDescription)}>
               {content.mini.description}
             </Text>
           </VStack>
@@ -541,7 +543,7 @@ export function HeroFloatingCards({
           variant="secondary"
           size="md"
           label="Add to cart"
-          xstyle={styles.fullWidth}
+          {...stylex.props(styles.fullWidth)}
         />
       </VStack>
     </Card>

@@ -137,7 +137,8 @@ function SpacingEditor({tokenName, value, onChange}: EditorProps) {
           value={value}
           onChange={val => onChange(tokenName, val)}
           size="sm"
-          controlXstyle={s.inputSm}
+          controlClassName={stylex.props(s.inputSm).className}
+          controlStyle={stylex.props(s.inputSm).style}
         />
       }
     />
@@ -158,7 +159,8 @@ function RadiusEditor({tokenName, value, onChange}: EditorProps) {
           value={value}
           onChange={val => onChange(tokenName, val)}
           size="sm"
-          controlXstyle={s.inputSm}
+          controlClassName={stylex.props(s.inputSm).className}
+          controlStyle={stylex.props(s.inputSm).style}
         />
       }
     />
@@ -193,7 +195,8 @@ function TypographyEditor({tokenName, value, onChange}: EditorProps) {
           value={value}
           onChange={val => onChange(tokenName, val)}
           size="sm"
-          controlXstyle={s.inputLg}
+          controlClassName={stylex.props(s.inputLg).className}
+          controlStyle={stylex.props(s.inputLg).style}
         />
       }
     />
@@ -211,7 +214,8 @@ function GenericEditor({tokenName, value, onChange}: EditorProps) {
           value={value}
           onChange={val => onChange(tokenName, val)}
           size="sm"
-          controlXstyle={s.inputLg}
+          controlClassName={stylex.props(s.inputLg).className}
+          controlStyle={stylex.props(s.inputLg).style}
         />
       }
     />
@@ -267,7 +271,7 @@ export function RawTokensPanel({
                   type="label"
                   color="primary"
                   weight="semibold"
-                  xstyle={s.categoryHeading}>
+                  {...stylex.props(s.categoryHeading)}>
                   {category}
                 </Text>
                 {tokenNames
@@ -320,7 +324,7 @@ export function RawTokensPanel({
                   type="label"
                   color="primary"
                   weight="semibold"
-                  xstyle={s.categoryHeading}>
+                  {...stylex.props(s.categoryHeading)}>
                   {category}
                 </Text>
                 {tokenNames.map(tokenName => (

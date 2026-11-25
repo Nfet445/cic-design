@@ -15,7 +15,7 @@ const styles = stylex.create({
 
 export function ProseBlock({text}: {text: string}) {
   return (
-    <Text as="p" display="block" xstyle={styles.prose}>
+    <Text as="p" display="block" {...stylex.props(styles.prose)}>
       {renderInlineMarkdown(text)}
     </Text>
   );

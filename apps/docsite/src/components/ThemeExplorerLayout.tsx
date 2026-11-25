@@ -172,7 +172,7 @@ export function ThemeExplorerSidebar({children}: {children: ReactNode}) {
 /** Shared surface treatment inside the desktop sidebar. */
 export function ThemeExplorerSidebarSurface({children}: {children: ReactNode}) {
   return (
-    <Card variant="default" padding={0} xstyle={styles.sidebarCard}>
+    <Card variant="default" padding={0} {...stylex.props(styles.sidebarCard)}>
       {children}
     </Card>
   );

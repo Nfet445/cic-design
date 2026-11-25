@@ -21,21 +21,17 @@ vi.mock('@astryxdesign/core/AspectRatio', async () => {
     AspectRatio: ({
       ratio,
       fit,
-      xstyle,
+      style,
       children,
     }: {
       ratio: number;
       fit?: string;
-      xstyle: (Record<string, unknown> | false | null | undefined)[];
+      style?: CSSProperties;
       children: ReactNode;
     }) =>
       createElement(
         'div',
-        {
-          'data-ratio': ratio,
-          'data-fit': fit ?? 'self',
-          style: Object.assign({}, ...xstyle.filter(Boolean)) as CSSProperties,
-        },
+        {'data-ratio': ratio, 'data-fit': fit ?? 'self', style},
         children,
       ),
   };

@@ -10,7 +10,6 @@ import {Markdown} from '@astryxdesign/core/Markdown';
 import {Divider} from '@astryxdesign/core/Divider';
 import {parseOutlineFromMarkdown} from '@astryxdesign/core/Outline';
 import {stripHtmlComments} from './stripHtmlComments';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {DocPageLayout} from './DocPageLayout';
 import {PackageActions, type InstallStep} from './PackageActions';
 
@@ -20,12 +19,12 @@ const MAX_OUTLINE_LEVEL = 3;
 const headingStyles = stylex.create({
   // Match the Markdown block rhythm so headings aren't cramped.
   major: {
-    marginBlockStart: spacingVars['--spacing-6'],
-    marginBlockEnd: spacingVars['--spacing-3'],
+    marginBlockStart: 'var(--spacing-6)',
+    marginBlockEnd: 'var(--spacing-3)',
   },
   minor: {
-    marginBlockStart: spacingVars['--spacing-4'],
-    marginBlockEnd: spacingVars['--spacing-2'],
+    marginBlockStart: 'var(--spacing-4)',
+    marginBlockEnd: 'var(--spacing-2)',
   },
 });
 
@@ -47,7 +46,7 @@ function MarkdownHeading({
       // Top-level sections match the docs' section headings (display-3);
       // deeper headings keep the standard, smaller heading scale.
       type={level <= 2 ? 'display-3' : undefined}
-      xstyle={isMajor ? headingStyles.major : headingStyles.minor}>
+      {...stylex.props(isMajor ? headingStyles.major : headingStyles.minor)}>
       {children}
     </Heading>
   );

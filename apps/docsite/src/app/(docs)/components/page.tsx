@@ -209,14 +209,17 @@ export default function ComponentsGalleryPage() {
     <Section
       maxWidth={layout.contentMaxWidth}
       padding={6}
-      xstyle={styles.section}>
+      {...stylex.props(styles.section)}>
       <VStack gap={10}>
         <VStack gap={4} hAlign="center">
           <VStack gap={2} style={{alignItems: 'center'}}>
-            <Text type="display-1" xstyle={styles.heroTitle}>
+            <Text type="display-1" {...stylex.props(styles.heroTitle)}>
               Browse the library
             </Text>
-            <Text type="body" color="secondary" xstyle={styles.heroTitle}>
+            <Text
+              type="body"
+              color="secondary"
+              {...stylex.props(styles.heroTitle)}>
               Every component, with copy-ready examples for every variant,
               state, and pattern.
             </Text>

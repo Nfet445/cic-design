@@ -32,7 +32,7 @@ export function CodeBlockRenderer({
         language={lang}
         hasCopyButton
         isWrapped
-        xstyle={styles.root}
+        {...stylex.props(styles.root)}
       />
     </VStack>
   );

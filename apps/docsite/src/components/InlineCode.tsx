@@ -15,7 +15,7 @@
  * snippet — render as an ordinary code chip.
  */
 
-import type {StyleXStyles} from '@stylexjs/stylex';
+import * as stylex from '@stylexjs/stylex';
 import {Code} from '@astryxdesign/core/CodeBlock';
 import {Link} from '@astryxdesign/core/Link';
 import {linkifyCode} from './codeLinkifiers';
@@ -37,15 +37,11 @@ export function InlineCode({children}: {children: string}) {
       href={href}
       type="inherit"
       hasUnderline
-      xstyle={
-        // Cast because the partials guard their hover states behind
-        // @media (hover: hover), a nesting StyleXStyles cannot express.
-        [
-          proseLinkStyles.underline,
-          proseLinkStyles.color,
-          proseLinkStyles.chipOffset,
-        ] as unknown as StyleXStyles
-      }>
+      {...stylex.props(
+        proseLinkStyles.underline,
+        proseLinkStyles.color,
+        proseLinkStyles.chipOffset,
+      )}>
       <Code>{children}</Code>
     </Link>
   );
