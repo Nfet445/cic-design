@@ -125,7 +125,7 @@ describe('core postinstall — one authoritative source, no drift', () => {
 // under a monorepo's node_modules, run the way npm runs them for a package.
 describe('core postinstall — inside a monorepo package', () => {
   const CORE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const install = () => {
+  const install = (viaSymlink = false) => {
     const installed = path.join(tmp, 'node_modules/@astryxdesign/core/scripts');
     fs.mkdirSync(installed, {recursive: true});
     for (const file of ['postinstall.mjs', 'agent-doc-state.mjs']) {
@@ -134,18 +134,17 @@ describe('core postinstall — inside a monorepo package', () => {
         path.join(installed, file),
       );
     }
-    return spawnSync(
-      process.execPath,
-      [path.join(installed, 'postinstall.mjs')],
-      {
-        env: {
-          ...process.env,
-          INIT_CWD: path.join(tmp, 'packages/app'),
-          npm_command: 'install',
-        },
-        encoding: 'utf8',
+    const script = path.join(installed, 'postinstall.mjs');
+    const entry = viaSymlink ? path.join(tmp, 'postinstall-link.mjs') : script;
+    if (viaSymlink) fs.symlinkSync(script, entry);
+    return spawnSync(process.execPath, [entry], {
+      env: {
+        ...process.env,
+        INIT_CWD: path.join(tmp, 'packages/app'),
+        npm_command: 'install',
       },
-    );
+      encoding: 'utf8',
+    });
   };
   beforeEach(() => {
     fs.mkdirSync(path.join(tmp, '.git'));
@@ -161,6 +160,14 @@ describe('core postinstall — inside a monorepo package', () => {
 
   it('still nudges when no folder up to the repository root ran init', () => {
     const r = install();
+    expect(r.status).toBe(0);
+    expect(r.stdout).toMatch(
+      /finish setup and install the Astryx agent prompt/,
+    );
+  });
+
+  it('runs the nudge when the script is executed through a symlink', () => {
+    const r = install(true);
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(
       /finish setup and install the Astryx agent prompt/,
