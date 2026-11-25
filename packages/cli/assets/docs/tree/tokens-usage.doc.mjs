@@ -8,27 +8,27 @@
 export const docs = {
   "type": "generic",
   "name": "tokens-usage",
-  "title": "Usage in StyleX",
+  "title": "Using Token References",
   "placement": {
     "parent": "namespace:tokens",
     "slot": "guides",
     "order": 160
   },
   "category": "foundations",
-  "description": "How to import and use token variables in StyleX styles.",
+  "description": "How to use token references in CSS and SVG.",
   "sections": [
     {
-      "title": "Usage in StyleX",
+      "title": "CSS and SVG",
       "content": [
         {
           "type": "code",
           "lang": "tsx",
-          "label": "Using token imports",
-          "code": "import * as stylex from '@stylexjs/stylex';\nimport {colorVars, spacingVars, sizeVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';\nimport {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';\n\nconst styles = stylex.create({\n  card: {\n    padding: spacingVars['--spacing-4'],\n    backgroundColor: colorVars['--color-background-surface'],\n    borderRadius: radiusVars['--radius-container'],\n  },\n  series: {\n    color: dataVars['--color-data-categorical-blue'],\n  },\n  button: {\n    height: sizeVars['--size-element-md'],\n  },\n});"
+          "label": "Passing a data token to SVG",
+          "code": "import {dataVars} from '@astryxdesign/core/theme/dataTokens';\n\nconst fill = dataVars['--color-data-categorical-blue'];\nconst marker = <circle cx={8} cy={8} r={6} fill={fill} />;"
         },
         {
           "type": "prose",
-          "text": "Use `dataVars` for StyleX, DOM styles, and SVG presentation attributes. Canvas and other APIs that require concrete mode-resolved values use `resolveThemeToken()` or `useTheme().token()` instead. Raw CSS may use the stable custom-property names only when compiled dataVars output is guaranteed or the declaration carries an explicit fallback. See {@link namespace:styling} for xstyle, className, and compound component patterns, and {@link generic:author-a-theme} for overriding tokens with defineTheme."
+          "text": "Use `dataVars` for DOM styles and SVG presentation attributes, or use the same custom-property names directly in CSS. Load `@astryxdesign/core/astryx.css` for default values. Canvas and other APIs that require resolved colors use `resolveThemeToken()` or `useTheme().token()` instead. See {@link namespace:styling} for styling components and {@link generic:author-a-theme} for overriding tokens."
         }
       ]
     }

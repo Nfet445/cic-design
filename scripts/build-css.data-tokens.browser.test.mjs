@@ -30,7 +30,7 @@ beforeAll(async () => {
     'utf8',
   );
   ({dataVars} =
-    await import('../packages/core/dist/theme/dataTokens.stylex.js'));
+    await import('../packages/core/dist/theme/dataTokens.js'));
   dir = await fs.mkdtemp(path.join(os.tmpdir(), 'astryx-prebuilt-data-'));
   await fs.writeFile(
     path.join(dir, 'override.mjs'),

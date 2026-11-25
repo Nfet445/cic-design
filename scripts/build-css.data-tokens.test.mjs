@@ -7,6 +7,7 @@
  * @position Distribution regression guard for spec:AST-066 FR3/FR12
  */
 
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -26,6 +27,29 @@ describe('prebuilt Core data variables (spec:AST-066)', () => {
       'utf8',
     );
   }, 180_000);
+
+  it('resolves the public entry in Node with every legacy reference unchanged', () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import {dataVars} from '@astryxdesign/core/theme/dataTokens';
+      import {dataVars as legacy} from '@astryxdesign/core/theme/dataTokens.stylex';
+      assert.equal(dataVars, legacy);
+      process.stdout.write(JSON.stringify(dataVars));
+    `,
+      ],
+      {cwd: path.join(ROOT, 'packages/core'), encoding: 'utf8'},
+    );
+    expect(JSON.parse(output)).toEqual(
+      Object.fromEntries(
+        Object.keys(dataTokenDefaults).map(name => [name, `var(${name})`]),
+      ),
+    );
+  });
 
   it('defines all 56 defaults exactly once with canonical values', () => {
     expect(Object.keys(dataTokenDefaults)).toHaveLength(56);

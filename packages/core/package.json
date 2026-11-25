@@ -79,6 +79,11 @@
       "types": "./dist/theme/tokens.stylex.d.ts",
       "default": "./dist/theme/tokens.stylex.js"
     },
+    "./theme/dataTokens": {
+      "source": "./src/theme/dataTokens.ts",
+      "types": "./dist/theme/dataTokens.d.ts",
+      "default": "./dist/theme/dataTokens.js"
+    },
     "./theme/dataTokens.stylex": {
       "source": "./src/theme/dataTokens.stylex.ts",
       "types": "./dist/theme/dataTokens.stylex.d.ts",

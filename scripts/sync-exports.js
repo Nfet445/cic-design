@@ -90,6 +90,11 @@ const STATIC_EXPORTS = {
     types: './dist/theme/tokens.stylex.d.ts',
     default: './dist/theme/tokens.stylex.js',
   },
+  './theme/dataTokens': {
+    source: './src/theme/dataTokens.ts',
+    types: './dist/theme/dataTokens.d.ts',
+    default: './dist/theme/dataTokens.js',
+  },
   './theme/dataTokens.stylex': {
     source: './src/theme/dataTokens.stylex.ts',
     types: './dist/theme/dataTokens.stylex.d.ts',
@@ -105,20 +110,10 @@ const STATIC_EXPORTS = {
   // import a swizzled copy uses (see api/swizzle/_moduleGraph.mjs). No wildcard —
   // a future cross-directory .stylex import needs a deliberate entry here.
   // Precedent: ./theme/tokens.stylex and ./theme/dataTokens.stylex above.
-  './DateInput/tokens.stylex': {
-    source: './src/DateInput/tokens.stylex.ts',
-    types: './dist/DateInput/tokens.stylex.d.ts',
-    default: './dist/DateInput/tokens.stylex.js',
-  },
   './Icon/IconSize.stylex': {
     source: './src/Icon/IconSize.stylex.ts',
     types: './dist/Icon/IconSize.stylex.d.ts',
     default: './dist/Icon/IconSize.stylex.js',
-  },
-  './Indicator/indicator.markers.stylex': {
-    source: './src/Indicator/indicator.markers.stylex.ts',
-    types: './dist/Indicator/indicator.markers.stylex.d.ts',
-    default: './dist/Indicator/indicator.markers.stylex.js',
   },
   './Layer/layerAnimations.stylex': {
     source: './src/Layer/layerAnimations.stylex.ts',
@@ -149,11 +144,6 @@ const STATIC_EXPORTS = {
     source: './src/Layout/padding.stylex.ts',
     types: './dist/Layout/padding.stylex.d.ts',
     default: './dist/Layout/padding.stylex.js',
-  },
-  './NavItem/navItemStyles.stylex': {
-    source: './src/NavItem/navItemStyles.stylex.ts',
-    types: './dist/NavItem/navItemStyles.stylex.d.ts',
-    default: './dist/NavItem/navItemStyles.stylex.js',
   },
   './Selector/selectorPresentation.stylex': {
     source: './src/Selector/selectorPresentation.stylex.ts',
@@ -245,7 +235,6 @@ const FILE_MODULE_SUBPATH_EXPORTS = [
   // Internal entries for Astryx's own packages: undocumented, outside the
   // public API, and allowed by lint only in Core and Lab
   // (architecture:react-component-runtime INV13).
-  'internal/indicatorPress.stylex',
   'internal/reorder',
   'internal/touch',
   'internal/selectable-card',

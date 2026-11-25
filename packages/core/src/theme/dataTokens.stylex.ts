@@ -7,12 +7,12 @@
  *   StyleX keep working while the families migrate.
  * @position Compatibility shim; the values live in `./dataTokenVars`.
  *
- * @deprecated Import `./dataTokenVars` instead. This module only re-exports
+ * @deprecated Import `@astryxdesign/core/theme/dataTokens` instead. This module only re-exports
  * it, and it disappears when the last family migrates.
  */
 
-/** @deprecated Import `./dataTokenVars` instead. */
+/** @deprecated Import `@astryxdesign/core/theme/dataTokens` instead. */
 export {dataVars} from './dataTokenVars';
 
-/** @deprecated Import `./dataTokenVars` instead. */
+/** @deprecated Import `@astryxdesign/core/theme/dataTokens` instead. */
 export type {DataTokenName} from './dataTokenVars';

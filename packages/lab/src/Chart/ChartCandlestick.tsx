@@ -2,7 +2,7 @@
 
 /**
  * @file ChartCandlestick.tsx
- * @input Chart context plus public StyleX data variables and optional colors
+ * @input Chart context, public data-token references and optional colors
  * @output Renders candlestick/box-whisker marks for OHLC or statistical data
  * @position Child of Chart; reads scales from context
  *
@@ -11,7 +11,7 @@
  * - `'bar'` — OHLC bar — vertical line with open/close ticks
  */
 
-import {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';
+import {dataVars} from '@astryxdesign/core/theme/dataTokens';
 import {useChart} from './ChartContext';
 import {isBandScale} from './utils';
 
