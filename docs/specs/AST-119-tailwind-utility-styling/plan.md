@@ -176,9 +176,12 @@ on this list — it converts by repeating its own qualifier.
 - `packages/core/src/BottomSheet/bottomSheetPanelMotion.stylex.ts` — its
   `transition-property`, `-duration` and `-delay` are read back through
   `getComputedStyle` to decide when a sheet has settled.
-- `packages/core/src/ProgressBar/progressBarFill.stylex.ts` — four conditions at
-  once, where Tailwind fixes the variant order and `forced-colors` cannot be
-  raised above `pointer: coarse`.
+- `packages/core/src/ProgressBar/progressBarFill.stylex.ts` was listed here for
+  four conditions at once, where Tailwind fixes the variant order and
+  `forced-colors` cannot be raised above `pointer: coarse`. It is not a DEC-9
+  member: its rivals are its own arms, not a consumer utility. It converts to
+  the scoped utility `astryx-progress-fill` in `astryx.input.css`, whose
+  nested `@media` blocks keep the order, and is deleted with the rest.
 - `packages/core/src/Icon/IconSize.stylex.ts` — a deprecated compatibility
   export only; it disappears with the major that removes the subpath.
 
@@ -212,10 +215,11 @@ on this list — it converts by repeating its own qualifier.
   keeps its value unlayered; `63` writes the `breaking` changeset and the
   consumer notes.
 - What stays on StyleX, each with a measured reason recorded in its ticket: the
-  `ProgressBar` fill (four conditions at once, and Tailwind fixes the variant
-  order), the two safe-area compositions, the three motion modules, the
-  thumbnail override pair, the `Table` markers, and every seam that takes a
-  StyleX-only argument until ticket `62` replaces it.
+  two safe-area compositions, the three motion modules, the thumbnail override
+  pair, the `Table` markers, and every seam that takes a StyleX-only argument
+  until ticket `62` replaces it. The `ProgressBar` fill left this list: its
+  four conditions and their order are now one scoped utility,
+  `astryx-progress-fill`.
 - The work is scheduled: 49 tickets over waves 0 and 3–9, each with its files,
   its `Blocked by:` line and its verification, in
   [`.scratch/tailwind-migration/`](../../../.scratch/tailwind-migration/map.md).

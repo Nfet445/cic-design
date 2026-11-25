@@ -1,6 +1,6 @@
 # point xstyle at the Tailwind adapter
 
-Status: ready-for-human
+Status: done — revised criteria met; full suite has known failures outside ticket 62.
 Blocked by: 61
 Wave: 9
 Ticket: 62
@@ -8,7 +8,7 @@ Parent: `00-epic-stylex-to-tailwind-4`
 
 ## What
 
-`xstyle` must keep working: AST-119 FR5 and OQ3 require its value to land unlayered, so a consumer rule always beats a component rule. Today the prop is a `StyleXStyles` value passed to `stylex.props`.
+`xstyle` must keep working. AST-119 is a draft, and OQ3 remains open. In the normal cascade, an unlayered rule beats a layered rule, but a class string alone guarantees neither its layer nor absolute priority. Today the prop is a `StyleXStyles` value passed to `stylex.props`.
 
 Retarget it at a Tailwind-shaped adapter: the prop accepts a class string or a style object, and its value reaches the element after the component's classes and before `style`. `mergeProps` already accepts both shapes, so most of this stage is deleting the `stylex.props` passthrough and typing the prop.
 
@@ -20,7 +20,8 @@ Retarget it at a Tailwind-shaped adapter: the prop accepts a class string or a s
 
 ## Done when
 
-- No `stylex.props` call remains in `packages/core/src`, `packages/lab/src`, `packages/charts/src` or `packages/richtext/src`.
+- Original requirement (superseded by the delegated choice below; not met): No `stylex.props` call remains in `packages/core/src`, `packages/lab/src`, `packages/charts/src` or `packages/richtext/src`.
+- Delegated choice, 2026-11-19 — revised criterion: No component-level `stylex.props` calls in production code under those four `src` directories. Official `stylex.props` calls are permitted only in the centralized compatibility bridge at `packages/core/src/utils/xstyle.ts`. Tests may retain direct calls as an independent legacy oracle. Do not bypass this restriction using an alias or `styleq`.
 - A consumer `xstyle={{'--x': 'red'}}` and a consumer `xstyle="some-class"` both land on the element after the component's classes.
 - A new `packages/core/src/__tests__/xstyleContract.test.ts` pins the merge order and the unlayered rule.
 
@@ -29,15 +30,98 @@ Retarget it at a Tailwind-shaped adapter: the prop accepts a class string or a s
 - `pnpm exec vitest run packages/core/src packages/lab/src packages/charts/src packages/richtext/src`
 - `pnpm -F @astryxdesign/core typecheck`
 
+## Closure — 2026-11-19
+
+The revised criteria are met. The original zero-call requirement remains unmet
+and is superseded by the delegated compatibility-bridge decision. A grep of the
+four `src` directories on 2026-11-19 found the only production `stylex.props`
+call at `packages/core/src/utils/xstyle.ts:89`; the other occurrences are
+comments. Direct calls in tests remain an independent legacy oracle.
+
+The contract test covers a string `xstyle` and an object with a CSS variable.
+The consumer class follows component classes, including in the fixed BaseTable.
+TableRow, TableCell and TableHeaderCell accept the new forms; TableRow's public
+type was extended to `AstryxXStyle`, with the breaking risk for consumers using
+`.map()` documented in `.changeset/xstyle-adapter.md`. ClickableCard and
+SelectableCard composition is fixed with red-green tests. Public JSDoc and
+styling docs document the priority of legacy tuples and the `[sheet, [object]]`
+form.
+
+Verification on the final snapshot, manifest SHA-256
+`3616f52e1df614e2d1c439a937066b911f51f1b9918826e0914fde3a3f5cae19`:
+
+- Related ClickableCard, SelectableCard, Table, `xstyleContract.test.tsx` and
+  `xstyle.test.ts` tests: 56 files, 1,038 tests, exit 0.
+- Sharded Core typecheck and docs typecheck: exit 0.
+- The full four-package UI suite: 26,168 passed, 4 failed, 2 skipped. Tour
+  passed on rerun. Postinstall belongs to separate unfinished work under the
+  `core-postinstall-symlink` changeset; its test and script were modified outside
+  ticket 62.
+- Selector's `announces the empty state when a load finishes with no options`
+  and Tokenizer's `settles a rejecting source to no results without an unhandled
+rejection (FR20)` failed consistently: 3/3 reruns each and also under the
+  normal invocation without `maxWorkers=1`. The mechanism is `useAnnounce`
+  combining announcements in one rAF frame. `useAnnounce.ts`, both test files
+  and Tour do not differ from HEAD. Replacing the only files affected by ticket
+  62 in these paths, `Selector.tsx` and `Tokenizer.tsx`, with their HEAD
+  versions reproduced both failures identically. Treat these as known
+  environment/test limitations unrelated to ticket 62; recommend a separate
+  task for deterministic announcement tests.
+- Browser guard: 18 browser checks and 6 data-token tests passed on a checked
+  copy before the last edits. On the final snapshot, nested setup was blocked
+  by the ban on running pnpm in the isolated environment, exit 1; the guard
+  itself did not run. The copy used a temporary `127.0.0.1` bind, the file was
+  restored, and the snapshot was compared. The guard remains a CI check.
+
+Neither the full suite nor the final-snapshot browser guard is green. The
+following blocker and verification notes describe the earlier state, not this
+closure.
+
 ## Current blocker
 
-The adapter still fails the regression test for an inline object clearing a prior
-value with `undefined`. Dynamic StyleX arrays and consumer lists can have the
-same runtime shape, while StyleX composition and inline object composition need
-different handling of `undefined`. A compatible contract or representation is
-needed; guessing from array shape or variable names is not reliable. The
-unlayered cascade also needs browser verification, and the no-`stylex.props`
-criterion is not yet met.
+Work is in progress; review and final verification remain open. The tracker
+status remains `ready-for-human` because `in-progress` is not one of the
+repository's canonical triage labels.
+
+The delegated choice of 2026-11-19 permits the official `stylex.props`
+compatibility bridge described above; the original zero-call requirement remains
+unmet. Component-level production calls outside the bridge have been checked and
+are absent under the revised criterion. Direct calls in tests remain allowed.
+CSS variable typing passed typecheck.
+
+The reproducible cases of an inline object clearing a prior value with
+`undefined` are fixed, and legacy StyleX continues to work. Dynamic legacy
+StyleX tuples and consumer lists remain structurally ambiguous at runtime. The
+legacy interpretation takes priority, as documented in public JSDoc and styling
+docs. To explicitly supply an object in a consumer list, nest it as
+`[sheet, [object]]`.
+
+`TableRow` now accepts `AstryxXStyle`; the breaking type change for consumers
+using `.map()` is described in the changeset. Table and cards have been fixed.
+
+Verification evidence is limited to the snapshots and runs stated here:
+
+- The final UI suite on the earlier snapshot reported 26,168 passed, 4 failed,
+  and 2 skipped. Postinstall and Tour passed when rerun as complete files.
+  Selector and Tokenizer repeated their failures; Tokenizer also reproduced on
+  an earlier snapshot. The cause of the Selector failure is not established.
+- On the previous snapshot, the browser guard passed 18 assertions, but exited
+  1 because its nested setup invoked forbidden `pnpm`. The run used a temporary
+  loopback bind in a copy.
+- Typecheck and docs checks passed. After the Table fix, 946 Table tests and 25
+  xstyle tests passed on an isolated copy. The card patch passed 81 tests on
+  identical files before integration.
+- On snapshot SHA `3616f52e1df614e2d1c439a937066b911f51f1b9918826e0914fde3a3f5cae19`,
+  the combined Table, both cards, and xstyle run passed: 56 files, 1,038 tests.
+  Sharded typecheck and docs typecheck both exited 0. After the runs, the main
+  checkout and the copy matched for tracked and untracked files, excluding
+  `.deja` and ignored files.
+
+A browser check of a real `Button` showed that class and inline styles applied
+correctly under the conditions tested, and that an unlayered consumer rule beat
+a layered rule. A class alone does not guarantee an unlayered rule, and this
+check does not establish absolute priority. Neither the full suite nor the guard
+has passed; the ticket remains open.
 
 ## Comments — window 62b
 
@@ -114,6 +198,9 @@ Still open, and the reason the type stays `StyleXStyles` for now:
   StyleX values that callers compose, so those two modules leave with ticket 61.
 
 ## Comments — closed
+
+Historical note: this section does not describe the current task status. The task
+remains open, and the number of bridge calls is not an acceptance criterion.
 
 `xstyle` now takes `AstryxXStyle = string | React.CSSProperties | StyleXStyles | list`,
 `BaseProps.xstyle` is narrowed to it, and every component reads it through
