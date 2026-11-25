@@ -54,7 +54,7 @@ export const docs = {
             ],
             [
               'xstyle',
-              'A component-specific override kept from existing code',
+              'A component-specific class, inline style, or StyleX override',
               '`<Card xstyle={styles.tight} />`',
             ],
           ],
@@ -98,7 +98,7 @@ export const docs = {
       content: [
         {
           type: 'prose',
-          text: 'Every component accepts standard `className` and `style` props. `className` is appended after the component\u2019s own classes, and it carries no cascade layer, so a class you pass wins over the class the component set for the same property. `style` is merged last and beats every class, so keep it for a value one element really owns.',
+          text: 'Every component accepts standard `className` and `style` props. `className` is appended after the component\u2019s own classes, but class attribute order does not determine the CSS cascade. Layer order, specificity, and stylesheet order decide which class declaration wins. `style` is merged last and overrides normal class declarations; `!important` rules can take precedence.',
         },
         {
           type: 'code',
@@ -106,8 +106,7 @@ export const docs = {
           label: 'One class, one override',
           code: `import {Card} from '@astryxdesign/core';
 
-// The card's own class sets rounded-[var(--radius-container)];
-// this one, appended after it, wins.
+// An unlayered rule for this class can override the card's layered radius.
 <Card className="rounded-[var(--radius-element)]">...</Card>`,
         },
         {
@@ -125,7 +124,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'For your own element, do the same: the value goes in a custom property, the declaration in a class. An inline declaration instead would beat every class you pass, including one you meant to win inside a media query.',
+          text: 'For your own element, do the same: the value goes in a custom property, the declaration in a class. A normal inline declaration instead would override normal class declarations, including one inside a media query; `!important` rules can take precedence.',
         },
         {
           type: 'code',
@@ -147,16 +146,29 @@ const panelWidth = '20rem';
       ],
     },
     {
+      title: 'Migrating from StyleX Subpaths',
+      content: [
+        {
+          type: 'prose',
+          text: 'If you import an Astryx `*.stylex` subpath, migrate to an equivalent class exported from `@astryxdesign/core` where available, or write your own CSS class. If you used `truncationTooltipStyles.content` from `@astryxdesign/core/Text/text.stylex` for tooltip content in an earlier version, replace it with `truncationTooltipContentClassName` from `@astryxdesign/core`. Token subpaths publish CSS custom-property references rather than classes. Use `@astryxdesign/core/theme/tokens` for general tokens and `@astryxdesign/core/theme/dataTokens` for `dataVars`, or read the same `var(--…)` names from CSS. Pass a class to `className` or `xstyle`, or pass a `React.CSSProperties` object to `xstyle`.',
+        },
+        {
+          type: 'prose',
+          text: 'In the planned breaking release, the remaining Astryx `*.stylex` subpaths will be removed and `xstyle` will narrow to classes and style objects. The StyleX Babel plugin will no longer be needed for Astryx. Until that removal is complete, the existing StyleX compatibility still applies. Your own StyleX code continues to work and still needs its normal compiler setup.',
+        },
+      ],
+    },
+    {
       title: 'The xstyle Escape Hatch',
       content: [
         {
           type: 'prose',
-          text: 'Every component also accepts `xstyle`, which takes a StyleX style from `stylex.create()`, not an inline object and not a class name string. It is kept for one release for code that already passes one, and using it needs a StyleX compiler in your app, so new code should override with `className` instead.',
+          text: "`xstyle` accepts a class name string, a `React.CSSProperties` inline style object (with or without CSS custom properties), a `StyleXStyles` value from `stylex.create()`, or a list. Lists can include `false`, `null`, or `undefined`. A list, including a nested list, shaped like `[compiled StyleX, inline object]` or `[compiled StyleX, compiled StyleX, inline object]` is indistinguishable from a dynamic StyleX tuple and uses legacy StyleX semantics. To treat that object as a consumer inline override, put it in its own list: `[styles.tight, [{'--card-padding': undefined}]]`. An `undefined` property in a consumer inline object clears an earlier inline value; StyleX skips it in a dynamic tuple. `style` takes priority over inline values from `xstyle`. Use a StyleX compiler when writing StyleX styles.",
         },
         {
           type: 'code',
           lang: 'tsx',
-          label: 'An override that must win',
+          label: 'A StyleX override',
           code: `import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core';
 
@@ -168,7 +180,7 @@ const overrides = stylex.create({
         },
         {
           type: 'prose',
-          text: 'A StyleX rule carries no cascade layer, so it wins over every class on the element, including a class the component set and one you pass in `className`. That makes it the strongest override, and the one that is hardest for a later reader to see.',
+          text: 'Classes from `xstyle` and `className` follow the CSS cascade, including layer order, specificity, and stylesheet order. An inline style overrides normal class declarations, but `!important` rules can take precedence.',
         },
       ],
     },

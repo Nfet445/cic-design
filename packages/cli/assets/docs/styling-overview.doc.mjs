@@ -155,11 +155,11 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Reach for props first: a step, an axis, or a variant the component already offers computes the class for you, and it is the only form that follows a theme change. A token in your own CSS is next. `xstyle` is the last resort, because it carries a StyleX style, is kept for one release, and is not a path to build new code on.',
+          text: 'Reach for props first: a step, an axis, or a variant the component already offers computes the class for you. A token in your own CSS is next; token-based values also follow theme changes. `xstyle` accepts a class string, a style object, or a list of these values. Existing StyleX values are still supported.',
         },
         {
           type: 'prose',
-          text: 'A value the props do not cover stays a class, never an inline declaration: {@link generic:styling-basics} shows the custom property form and why it wins the cascade.',
+          text: 'For a computed value the props do not cover, prefer a class that reads a custom property: {@link generic:styling-basics} shows the custom property form and why it wins the cascade.',
         },
       ],
     },

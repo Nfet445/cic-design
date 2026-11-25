@@ -143,11 +143,24 @@ export const docs = {
       ],
     },
     {
+      title: 'Migrating from StyleX Subpaths',
+      content: [
+        {
+          type: 'prose',
+          text: 'If you import an Astryx `*.stylex` subpath, migrate to an equivalent class exported from `@astryxdesign/core` where available, or write your own CSS class. If you used `truncationTooltipStyles.content` from `@astryxdesign/core/Text/text.stylex` for tooltip content in an earlier version, replace it with `truncationTooltipContentClassName` from `@astryxdesign/core`. Token subpaths publish CSS custom-property references rather than classes. Use `@astryxdesign/core/theme/tokens` for general tokens and `@astryxdesign/core/theme/dataTokens` for `dataVars`, or read the same `var(--…)` names from CSS. Pass a class to `className` or `xstyle`, or pass a `React.CSSProperties` object to `xstyle`.',
+        },
+        {
+          type: 'prose',
+          text: 'In the planned breaking release, the remaining Astryx `*.stylex` subpaths will be removed and `xstyle` will narrow to classes and style objects. The StyleX Babel plugin will no longer be needed for Astryx. Until that removal is complete, the existing StyleX compatibility still applies. Your own StyleX code continues to work and still needs its normal compiler setup.',
+        },
+      ],
+    },
+    {
       title: 'Overriding a Component',
       content: [
         {
           type: 'prose',
-          text: '`className` is appended after the classes the component writes, and your class is unlayered, so it wins over any declaration a component class sets — no `!important`. For one property on one element this is the whole override:',
+          text: '`className` is appended after the classes the component writes, but the order of names in the attribute does not decide the CSS cascade. An unlayered normal rule overrides a normal rule in `astryx-base`; layered rules, specificity, stylesheet order, and `!important` can affect the result. For example:',
         },
         {
           type: 'code',
@@ -157,7 +170,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: '`xstyle` still takes a StyleX style. It is kept for one release for existing code, and new code overrides with `className`; {@link generic:styling-basics} covers the escape hatch.',
+          text: '`xstyle` accepts a class name string, a `React.CSSProperties` object, a `StyleXStyles` value, or a list. A list, including a nested list, shaped like `[compiled StyleX, inline object]` or `[compiled StyleX, compiled StyleX, inline object]` is indistinguishable from a dynamic StyleX tuple and uses legacy StyleX semantics. `style` takes priority over inline values from `xstyle`; {@link generic:styling-basics} covers the CSS cascade.',
         },
         {
           type: 'prose',
