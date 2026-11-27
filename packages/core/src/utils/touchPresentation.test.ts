@@ -278,7 +278,7 @@ describe('touch presentation', () => {
     const lowered = [...references].map(reference => reference.toLowerCase());
     const root = path.resolve(__dirname, '..');
     const drifted: string[] = [];
-    let pointerLiterals = 0;
+    const scanned: string[] = [];
     const walk = (dir: string): void => {
       for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
         const full = path.join(dir, entry.name);
@@ -290,13 +290,11 @@ describe('touch presentation', () => {
           /\.(ts|tsx)$/.test(entry.name) &&
           !/\.(test|spec|stories)\./.test(entry.name)
         ) {
+          scanned.push(path.relative(root, full));
           const source = fs.readFileSync(full, 'utf8');
           for (const match of source.matchAll(/'(@[^'\n]*)'/g)) {
             const key = match[1];
             if (references.has(key)) {
-              if (pointerKeys.has(key)) {
-                pointerLiterals++;
-              }
               continue;
             }
             const names =
@@ -315,10 +313,16 @@ describe('touch presentation', () => {
     };
     walk(root);
     expect(drifted).toEqual([]);
-    // A floor, not a list: it catches a walk that stopped finding files. The
-    // number fell as the touch gates moved from quoted StyleX keys into
-    // `pointer-coarse:` class text, and only DEC-9 escapes still spell one.
-    expect(pointerLiterals).toBeGreaterThanOrEqual(30);
+    // The walk must reach the modules that spell the keys; without this, a
+    // walk that stopped finding files would pass by finding nothing. The
+    // number of literals is not fixed: the touch gates moved from quoted
+    // StyleX keys into `pointer-coarse:` class text.
+    expect(scanned).toEqual(
+      expect.arrayContaining([
+        'utils/touchPresentation.ts',
+        'motion/reducedMotion.ts',
+      ]),
+    );
   });
 
   it('keeps every iOS gate in core spelled and nested as the resolver', () => {
