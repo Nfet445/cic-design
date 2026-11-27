@@ -13,10 +13,6 @@
  * DOM (useSwipeAction.ts), so the classes stay literal and the values move.
  */
 
-/* eslint-disable no-useless-escape -- A class escapes the underscore that
-   starts a private variable's name, so the stylesheet build reads it as
-   literal; JavaScript reads the same string as a plain underscore. */
-
 import {tw} from '../utils/tw';
 import type {ItemSwipeActionVariant} from '../Item/Item';
 
@@ -24,8 +20,12 @@ import type {ItemSwipeActionVariant} from '../Item/Item';
  * The values are written out in full, never interpolated: the build finds a
  * class only as a complete literal. Translations add, so the entries' travel is
  * split into one `translate3d` per term: a `calc()` subtraction would need a
- * space, and an underscore in an arbitrary value is a space, which would eat
- * the leading underscore of a variable name.
+ * space, and an underscore in an arbitrary value is a space.
+ *
+ * Every such class is a `String.raw` literal. The variable names start with an
+ * underscore, which the build must read as literal (`\_`) in the class name;
+ * a plain string literal drops the backslash and the built selector stops
+ * matching the class the element carries.
  *
  * The terms, in order: the side's pin, minus the travel the track moves (so an
  * entry stays pinned at the row's outer edge until the row has uncovered it),
@@ -38,7 +38,7 @@ import type {ItemSwipeActionVariant} from '../Item/Item';
  */
 export const swipePanelClassName = tw(
   'absolute inset-0 overflow-clip rounded-[inherit] pointer-events-none',
-  '[transform:translate3d(calc(-1*var(--\_item-swipe-travel,0px)),0,0)]',
+  String.raw`[transform:translate3d(calc(-1*var(--\_item-swipe-travel,0px)),0,0)]`,
 );
 
 /**
@@ -49,7 +49,7 @@ export const swipePanelClassName = tw(
 export const swipeTrackClassName = tw(
   'absolute inset-y-0 w-[200%] overflow-clip rounded-[inherit]',
   'flex isolate bg-[var(--color-background-surface)]',
-  '[transform:translate3d(var(--\_item-swipe-travel,0px),0,0)]',
+  String.raw`[transform:translate3d(var(--\_item-swipe-travel,0px),0,0)]`,
   "before:content-[''] before:absolute before:inset-0 before:z-[-1] before:opacity-0 before:pointer-events-none",
 );
 
@@ -71,7 +71,7 @@ export const swipeEntryClassName = tw(
   'cursor-pointer disabled:cursor-default aria-disabled:cursor-default',
   '[font-family:var(--font-family-body)] [font-size:var(--text-supporting-size)]',
   '[font-weight:var(--font-weight-medium)] [line-height:var(--text-supporting-leading)]',
-  '[transform:translate3d(var(--\_item-swipe-pin,0px),0,0)_translate3d(calc(-1*var(--\_item-swipe-sign,1)*min(var(--\_item-swipe-sign,1)*var(--\_item-swipe-travel,0px),var(--\_item-swipe-open,0px))),0,0)]',
+  String.raw`[transform:translate3d(var(--\_item-swipe-pin,0px),0,0)_translate3d(calc(-1*var(--\_item-swipe-sign,1)*min(var(--\_item-swipe-sign,1)*var(--\_item-swipe-travel,0px),var(--\_item-swipe-open,0px))),0,0)]`,
 );
 
 /**
@@ -89,7 +89,7 @@ export const swipeEntryDisabledClassName = '[filter:opacity(0.5)]';
  */
 export const swipeOuterEntryClassName = tw(
   'relative',
-  '[transform:translate3d(var(--\_item-swipe-pin,0px),0,0)_translate3d(calc(-1*var(--\_item-swipe-sign,1)*min(var(--\_item-swipe-sign,1)*var(--\_item-swipe-travel,0px),var(--\_item-swipe-open,0px))),0,0)_translate3d(calc(var(--\_item-swipe-slide,0px)*var(--\_item-swipe-confirm,0)),0,0)]',
+  String.raw`[transform:translate3d(var(--\_item-swipe-pin,0px),0,0)_translate3d(calc(-1*var(--\_item-swipe-sign,1)*min(var(--\_item-swipe-sign,1)*var(--\_item-swipe-travel,0px),var(--\_item-swipe-open,0px))),0,0)_translate3d(calc(var(--\_item-swipe-slide,0px)*var(--\_item-swipe-confirm,0)),0,0)]`,
 );
 
 export const swipeOuterEntryLeadingClassName = tw(

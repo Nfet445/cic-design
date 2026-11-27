@@ -13,14 +13,17 @@
  * starts on the row to the browser, so the page stays zoomable (WCAG 1.4.4).
  */
 
-/* eslint-disable no-useless-escape -- A class escapes the underscore that
-   starts a private variable's name, so the stylesheet build reads it as
-   literal; JavaScript reads the same string as a plain underscore. */
-
 import {tw} from '../utils/tw';
 
-/** The travel the swipe writes on the row root (useSwipeAction.ts). */
+/**
+ * The travel the swipe writes on the row root (useSwipeAction.ts).
+ *
+ * `String.raw` keeps the `\_` in the class the element carries: the underscore
+ * starts a private variable's name and must survive Tailwind's arbitrary-value
+ * rule that reads an unescaped underscore as a space. A plain string literal
+ * would drop the backslash, and the built selector would no longer match.
+ */
 export const swipeHostClassName = tw(
   '[touch-action:pan-y_pinch-zoom]',
-  '[transform:translate3d(var(--\_item-swipe-travel,0px),0,0)]',
+  String.raw`[transform:translate3d(var(--\_item-swipe-travel,0px),0,0)]`,
 );

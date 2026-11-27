@@ -1671,9 +1671,13 @@ describe('swipe', () => {
     // Each part moves by a class that reads only the gesture's variables; the
     // class names carry the values, so the assertions read them from there. The
     // class map escapes the variable name's leading underscore for the build
-    // (`\_`), so the class the element carries spells it plainly.
+    // (`\_`), and the class the element carries keeps that escape, so the
+    // assertions read the values with it removed.
+    const plain = (className: string) => className.replace(/\\_/g, '_');
     const translations = (element: Element | null) =>
-      classesOf(element as Element).filter(c => c.includes('translate3d'));
+      classesOf(element as Element)
+        .filter(c => c.includes('translate3d'))
+        .map(plain);
     const varsRead = (className: string) =>
       new Set(Array.from(className.matchAll(/var\(([^,)]+)/g), m => m[1]));
     const [other, outermost] = entriesOf(row, 'leading');

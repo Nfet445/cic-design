@@ -81,18 +81,25 @@ export interface Stylesheet {
   readonly hasRule: (className: string) => boolean;
 }
 
+/**
+ * Undo Tailwind's selector escaping: `\[` reads `[`, and `\\_` reads `\_` —
+ * a backslash the class itself carries, which is how an arbitrary value keeps
+ * a literal underscore next to the spaces the unescaped ones become.
+ */
+const unescapeSelector = (text: string) => text.replace(/\\(.)/g, '$1');
+
 /** Read a built sheet once and answer the questions a test asks of it. */
 export function stylesheetOf(css: string): Stylesheet {
   const rules = new Map<string, string>();
   for (const match of css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
-    const selector = match[1].trim().replace(/\\/g, '');
+    const selector = unescapeSelector(match[1].trim());
     // A comma inside `minmax(0,1fr)` is part of the class name, not a
     // selector separator, so the selector stays whole.
     rules.set(selector, match[2].replace(/\s+/g, ''));
   }
 
   const compact = css.replace(/\s+/g, '');
-  const flat = css.replace(/\\/g, '').replace(/\s+/g, '');
+  const flat = unescapeSelector(css).replace(/\s+/g, '');
 
   const ruleFor = (className: string) =>
     rules.get(`.${className}`) ?? rules.get(className);
