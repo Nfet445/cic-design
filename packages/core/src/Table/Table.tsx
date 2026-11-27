@@ -20,7 +20,7 @@
 import {use, useMemo, type ReactElement, type Ref} from 'react';
 import {TableRuntimeContext, registerTableScrollWrapper} from './tableRuntime';
 import {mergeRefs} from '../utils/mergeRefs';
-import {legacyXstyleProps} from '../utils/xstyle';
+import {legacyXstyleProps, type AstryxXStyle} from '../utils/xstyle';
 import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {BaseTable} from './BaseTable';
 import {TableContext} from './TableContext';
@@ -35,7 +35,6 @@ import {
 } from './tableClasses';
 import {themeProps} from '../utils/themeProps';
 import type {BaseTableProps, TableVerticalAlign, TablePlugin} from './types';
-import type {StyleXStyles} from '../theme/types';
 import {
   registerEnglishFallback,
   useComponentTranslator,
@@ -149,7 +148,7 @@ function TableScrollWrapper({
   htmlProps?: React.HTMLAttributes<HTMLDivElement> & {
     ref?: React.Ref<HTMLDivElement>;
   };
-  xstyle?: StyleXStyles[];
+  xstyle?: AstryxXStyle[];
   beforeTable?: React.ReactNode;
   afterTable?: React.ReactNode;
 }) {

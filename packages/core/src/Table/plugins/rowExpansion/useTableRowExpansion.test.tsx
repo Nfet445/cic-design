@@ -3,11 +3,9 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import {useState} from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {Table} from '../../Table';
 import type {TableColumn, TablePlugin} from '../../types';
 import {useTableRowExpansion} from './useTableRowExpansion';
-import {rowExpansionOverride} from './rowExpansionOverride.stylex';
 import {
   ROW_EXPANSION_CLICKABLE_ROW_CLASS,
   ROW_EXPANSION_GLYPH_STATE_CLASS,
@@ -424,17 +422,18 @@ describe('useTableRowExpansion (detail panel)', () => {
   });
 
   it('suppresses preceding plugin insets on the expansion column', () => {
-    const custom = stylex.create({
-      insets: {paddingInlineStart: 9, paddingInlineEnd: 9},
-    });
+    // A preceding plugin contributes through xstyle, and its class follows
+    // the cascade like any consumer class. The expansion cells carry the
+    // `[&&&]` arms, whose specificity drops the insets inside the layer.
+    const precedingClassName = 'ps-[9px] pe-[9px]';
     const precedingPlugin: TablePlugin<Row> = {
       transformHeaderCell: props => ({
         ...props,
-        xstyle: [...props.xstyle, custom.insets],
+        xstyle: [...props.xstyle, precedingClassName],
       }),
       transformBodyCell: props => ({
         ...props,
-        xstyle: [...props.xstyle, custom.insets],
+        xstyle: [...props.xstyle, precedingClassName],
       }),
     };
     render(
@@ -447,16 +446,12 @@ describe('useTableRowExpansion (detail panel)', () => {
     const firstBodyCell = screen
       .getAllByRole('button', {name: /collapse row/i})[0]
       .closest('td')!;
-    const resolvedHeader = stylex.props(
-      custom.insets,
-      rowExpansionOverride.chevronHeaderCell,
-    ).className!;
-    const resolvedBody = stylex.props(
-      custom.insets,
-      rowExpansionOverride.chevronCell,
-    ).className!;
-    expect(firstHeader).toHaveClass(resolvedHeader);
-    expect(firstBodyCell).toHaveClass(resolvedBody);
+    expect(firstHeader).toHaveClass(
+      precedingClassName,
+      '[&&&]:ps-0',
+      '[&&&]:pe-0',
+    );
+    expect(firstBodyCell).toHaveClass(precedingClassName, '[&&&]:ps-0');
   });
 
   describe('row divider placement', () => {
@@ -473,7 +468,6 @@ describe('useTableRowExpansion (detail panel)', () => {
       render(<Harness initialExpanded={new Set(['a'])} />);
       for (const cell of cellsOf('Ada')) {
         expect(cell).toHaveClass(
-          stylex.props(rowExpansionOverride.expandedCell).className!,
           '[&&]:border-b-0',
           '[&&]:[--_table-row-divider-width:0px]',
         );
@@ -485,12 +479,14 @@ describe('useTableRowExpansion (detail panel)', () => {
       );
     });
 
-    it('suppresses a preceding plugin’s StyleX divider on expanded rows', () => {
-      const custom = stylex.create({divider: {borderBottomWidth: 3}});
+    it('suppresses a preceding plugin’s divider class on expanded rows', () => {
+      // Both classes reach the cell; the `[&&]` arms win inside the layer by
+      // specificity (0,2,0 against 0,1,0), as the class map intends.
+      const dividerClassName = 'border-b-[3px]';
       const precedingPlugin: TablePlugin<Row> = {
         transformBodyCell: props => ({
           ...props,
-          xstyle: [...props.xstyle, custom.divider],
+          xstyle: [...props.xstyle, dividerClassName],
         }),
       };
       render(
@@ -499,21 +495,21 @@ describe('useTableRowExpansion (detail panel)', () => {
           precedingPlugin={precedingPlugin}
         />,
       );
-      const dividerClass = stylex.props(custom.divider).className!;
       for (const cell of cellsOf('Ada')) {
-        expect(cell).not.toHaveClass(dividerClass);
+        expect(cell).toHaveClass(
+          '[&&]:border-b-0',
+          '[&&]:[--_table-row-divider-width:0px]',
+        );
       }
       for (const cell of cellsOf('Bo')) {
-        expect(cell).toHaveClass(dividerClass);
+        expect(cell).toHaveClass(dividerClassName);
+        expect(cell).not.toHaveClass('[&&]:border-b-0');
       }
     });
 
     it('leaves collapsed rows keeping their own divider', () => {
       render(<Harness initialExpanded={new Set(['a'])} />);
       for (const cell of cellsOf('Bo')) {
-        expect(cell).not.toHaveClass(
-          stylex.props(rowExpansionOverride.expandedCell).className!,
-        );
         expect(cell).not.toHaveClass('[&&]:border-b-0');
         expect(cell).not.toHaveClass('[&&]:[--_table-row-divider-width:0px]');
       }

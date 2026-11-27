@@ -53,7 +53,6 @@ import {
   rowExpansionChevronCellClassName,
   rowExpansionChevronHeaderClassName,
 } from './rowExpansionClasses';
-import {rowExpansionOverride} from './rowExpansionOverride.stylex';
 import {
   hasInteractiveAncestor,
   hasTextSelection,
@@ -796,7 +795,6 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
         return column.key === EXPANSION_COLUMN_KEY
           ? {
               ...props,
-              xstyle: [...props.xstyle, rowExpansionOverride.chevronHeaderCell],
               htmlProps: {
                 ...props.htmlProps,
                 className: tw(
@@ -825,13 +823,6 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
         const isExpanded = expandedKeys.has(key);
         return {
           ...props,
-          xstyle: [
-            ...props.xstyle,
-            ...(column.key === EXPANSION_COLUMN_KEY
-              ? [rowExpansionOverride.chevronCell]
-              : []),
-            ...(isExpanded ? [rowExpansionOverride.expandedCell] : []),
-          ],
           htmlProps: {
             ...props.htmlProps,
             className: tw(

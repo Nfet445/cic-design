@@ -43,6 +43,19 @@ sign −1, travel 0, open 146; WAAPI добавил translate 146, computed
 `ItemSwipeActions.interaction.browser.spec.ts` (chromium) — 27 passed,
 8 skipped.
 
+## `defineConsts` нельзя заменить plain-объектом, пока живы stylex.create (2026-11-27)
+
+Проверено на `motion/reducedMotion.stylex.ts`: замена `stylex.defineConsts`
+плоским объектом со строками валит `pressFeedback.test.ts` (2 теста) на
+`hasReleaseFade`: Babel-плагин StyleX инлайнит значение константы в правило
+только для `defineConsts`, а обычное поле объекта читает как runtime-значение
+и уводит свойство в inline-стиль. Правило `animation-duration` исчезает из
+инжектированного CSS. Поэтому константы (`reducedMotionFadeConsts`,
+`reducedMotionKeys`) конвертируются последними — вместе с их потребителями
+`press.stylex.ts`/`interactionOverlay.stylex.ts` и удалением StyleX.
+`Layer/layerViewportInset` конвертирован безопасно: он не питает
+`stylex.create`, а только строки, которые компоненты вставляют в свои стили.
+
 ## Сборка Storybook и StyleX-плагин (2026-11-27)
 
 Перевод историй на `@astryxdesign/core/theme` (`925841429`) валит
@@ -53,6 +66,35 @@ the path to the imported file». Истории возвращены на
 с удалением StyleX-половины сборки. Проверки браузера до этого шли против
 сборки Storybook от 2026-11-25 — свежая сборка обязательна перед выводами
 о браузерных падениях.
+
+## Канал плагинов Table принимает классы (2026-11-27)
+
+`rowExpansionOverride.stylex.ts` удалён: оба эффекта (снятие отступов у
+стрелки, снятие разделителя у раскрытой строки) уже выражены классами
+`rowExpansionClasses` с арм-ампирсами `[&&&]`/`[&&]`. Тесты плагина
+переведены с `stylex.props(...)`-ожиданий на сами классы.
+
+Чтобы плагин мог положить класс в `xstyle`, канал render-props
+(`TableRenderProps`, `HeaderRowRenderProps`, `HeaderCellRenderProps`,
+`BodyRowRenderProps`, `BodyCellRenderProps`, `ScrollWrapperRenderProps`,
+`scrollWrapper`) расширен с `StyleXStyles[]` (алиас `any` из
+`theme/types`) до `AstryxXStyle[]`; потребительские пропсы
+`TableCell`/`TableHeaderCell`/`TableRow` тоже стали `AstryxXStyle`.
+`legacyXstyleProps` теперь принимает `AstryxXStyle`, поднимает строки из
+вложенных списков в `className`, а всё остальное без изменений отдаёт в
+`stylex.props` — порядок значений сохраняется, потому что `styleq`
+одинаково разворачивает вложенные массивы и отдельные аргументы.
+Проверено на runtime `stylex.props` (`lib/es/stylex.mjs`): объект без
+`$$css` даёт inline-стиль, а строка внутри массива — мусорные ключи
+`{0: ...}`, поэтому классы поднимаются до вызова. Возвращаемый тип
+`legacyXstyleProps` оставлен `ReturnType<typeof stylex.props>` —
+`focusOutlineProps.test.ts` пинит именно его, а аннотация `XStyleProps`
+сужала `style` до `React.CSSProperties` и валила контракт.
+
+Прогоны: core typecheck (source + 3 тестовых шарда + docs) зелёный,
+`CI=true pnpm exec vitest run packages/core/src/Table
+packages/core/src/utils/xstyle.test.ts packages/core/src/utils/focusOutlineProps.test.ts`
+— 52 файла, 974 теста passed.
 
 ## Потребители шимов на 2026-11-27
 

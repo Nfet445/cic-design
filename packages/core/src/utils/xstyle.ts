@@ -74,19 +74,61 @@ export type XStyleProps = {
   style?: React.CSSProperties;
 };
 
-// Legacy-only slots pass their arguments through without consumer-list semantics.
+/** One argument of a legacy StyleX slot, as `stylex.props` takes it. */
+type LegacyStyleXArgument = StyleXArray<
+  | CompiledStyles
+  | Readonly<[CompiledStyles, InlineStyles]>
+  | boolean
+  | null
+  | undefined
+>;
+
+/**
+ * Legacy-only slots pass their arguments through without consumer-list
+ * semantics, so a nested StyleX list keeps StyleX's rules (an `undefined`
+ * inline entry does not clear an earlier value). A class string is lifted out
+ * at any nesting depth and joins `className`; a plugin channel that used to
+ * carry only StyleX values can now contribute a class without changing how the
+ * values around it resolve. Everything else reaches `stylex.props` as it is:
+ * a plain object is an inline style there (it carries no `$$css` mark), and a
+ * dynamic tuple keeps its own inline entry.
+ */
 export function legacyXstyleProps(
-  ...styles: ReadonlyArray<
-    StyleXArray<
-      | CompiledStyles
-      | Readonly<[CompiledStyles, InlineStyles]>
-      | boolean
-      | null
-      | undefined
-    >
-  >
-) {
-  return stylex.props(...styles);
+  ...styles: ReadonlyArray<AstryxXStyle>
+): ReturnType<typeof stylex.props> {
+  const styleXValues: LegacyStyleXArgument[] = [];
+  const classes: string[] = [];
+  const collect = (value: AstryxXStyle | false | null | undefined): void => {
+    if (typeof value === 'string') {
+      classes.push(value);
+      return;
+    }
+    // `stylex.props` flattens lists, so lifting classes from a nested list
+    // leaves the order of the values around them unchanged.
+    if (Array.isArray(value)) {
+      if (isDynamicTuple(value)) {
+        styleXValues.push(value as LegacyStyleXArgument);
+        return;
+      }
+      for (const entry of value as ReadonlyArray<
+        AstryxXStyle | false | null | undefined
+      >) {
+        collect(entry);
+      }
+      return;
+    }
+    styleXValues.push(value as LegacyStyleXArgument);
+  };
+  for (const style of styles) {
+    collect(style);
+  }
+  const resolved = stylex.props(...styleXValues);
+  return classes.length === 0
+    ? resolved
+    : {
+        ...resolved,
+        className: [resolved.className, ...classes].filter(Boolean).join(' '),
+      };
 }
 
 /**
@@ -190,6 +232,10 @@ function mergeXStyleList(
       const owner = inlineOwners.get(key);
       if (owner) {
         owner.style = {...owner.style, [key]: entry};
+      } else {
+        // No inline entry claimed the key (an undefined one does not), so it
+        // belongs to the resolved StyleX output itself.
+        firstStyleX.style = {...firstStyleX.style, [key]: entry};
       }
     }
   }

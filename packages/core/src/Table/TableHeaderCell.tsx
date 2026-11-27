@@ -16,7 +16,6 @@
 
 import type {ReactNode} from 'react';
 import type {BaseProps} from '../BaseProps';
-import type {StyleXStyles} from '../theme/types';
 import type {TableContextActions} from './types';
 import {useTableContext} from './useTableCellStyles';
 import {
@@ -28,7 +27,11 @@ import {
   wrapInTableContextMenu,
 } from './tableContextMenu';
 import {mergeProps} from '../utils';
-import {legacyXstyleProps, xstyleProps} from '../utils/xstyle';
+import {
+  legacyXstyleProps,
+  xstyleProps,
+  type AstryxXStyle,
+} from '../utils/xstyle';
 import {themeProps} from '../utils/themeProps';
 
 /** Props for TableHeaderCell — `<th>` wrapper with context-aware styling */
@@ -39,10 +42,10 @@ export interface TableHeaderCellProps extends BaseProps<HTMLTableCellElement> {
   scope?: 'col' | 'row' | 'colgroup' | 'rowgroup';
   children?: ReactNode;
   /**
-   * StyleX styles for layout customization (margins, positioning, sizing).
-   * Must be a `stylex.create()` value — not an inline style object.
+   * Styles for layout customization (margins, positioning, sizing): a class,
+   * an inline style object, a StyleX value or a list of them.
    */
-  xstyle?: StyleXStyles | StyleXStyles[];
+  xstyle?: AstryxXStyle;
   /**
    * Right-click actions rendered as a context menu around the cell content.
    * The cell owns the wrapper so it controls how the menu interacts with its
@@ -72,7 +75,7 @@ export interface TableHeaderCellProps extends BaseProps<HTMLTableCellElement> {
  */
 type InternalTableHeaderCellProps = Omit<TableHeaderCellProps, 'scope'> & {
   scope?: string;
-  pluginXstyle?: StyleXStyles[];
+  pluginXstyle?: AstryxXStyle[];
 };
 
 export function TableHeaderCell(props: TableHeaderCellProps) {

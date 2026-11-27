@@ -17,7 +17,6 @@
 
 import {use, type ReactNode} from 'react';
 import type {BaseProps} from '../BaseProps';
-import type {StyleXStyles} from '../theme/types';
 import {glidingDividerRowClassName} from './glidingDivider';
 import {tableRowClassName} from './tableRowClasses';
 import {TableContext} from './TableContext';
@@ -73,7 +72,7 @@ export interface TableRowProps extends BaseProps<HTMLTableRowElement> {
  * ```
  */
 type InternalTableRowProps = TableRowProps & {
-  pluginXstyle?: StyleXStyles[];
+  pluginXstyle?: AstryxXStyle[];
 };
 
 export function TableRow(props: TableRowProps) {
