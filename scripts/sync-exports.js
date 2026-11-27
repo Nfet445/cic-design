@@ -145,11 +145,6 @@ const STATIC_EXPORTS = {
     types: './dist/Layout/padding.stylex.d.ts',
     default: './dist/Layout/padding.stylex.js',
   },
-  './Selector/selectorPresentation.stylex': {
-    source: './src/Selector/selectorPresentation.stylex.ts',
-    types: './dist/Selector/selectorPresentation.stylex.d.ts',
-    default: './dist/Selector/selectorPresentation.stylex.js',
-  },
   './Stack/stack.stylex': {
     source: './src/Stack/stack.stylex.ts',
     types: './dist/Stack/stack.stylex.d.ts',
