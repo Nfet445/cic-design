@@ -76,12 +76,29 @@ Parent: `00-epic-stylex-to-tailwind-4`
   `Selector.test.tsx` — live-region не снимает «Loading» после загрузки —
   красный и без изменений этого коммита (проверено откатом
   `selectorClasses.ts`); это отдельный дефект, не входит в 36.
-- Дальше: Tokenizer ×2 (`Tokenizer.tsx`, `TokenizerBottomSheet.tsx`) и
-  StyleX-ветки `xstyle.ts`; константы `reducedMotion` — последними, вместе
-  с их `stylex.create`-потребителями. После этого plain `.stylex`-модули и
-  15 субпутей, build-половина (`packages/build`, `scripts/build-css.mjs`),
-  `@stylexjs`-deps и lockfile, changeset, повторный перевод историй/sandbox,
-  `pnpm install` и `pnpm build`; затем перепроверка тикетов 62 и 63.
+- `c0ecd93bc`: Tokenizer переведён на классы. `tokenizerClasses.ts` получил
+  три набора входных состояний (`[&&]` поверх `flex-1`/`min-w-[60px]`/`p-0`
+  из `typeaheadInputClassName`), поле поиска листа, GrayText-рамку индикатора
+  (`forced-colors:[&&]`) и `[&&]:grow [&&]:basis-0` для футера: `basis-auto`
+  Button печатается в листе позже `basis-0`, поэтому нужен класс-усилитель,
+  а не порядок. `Tokenizer.tsx` и `TokenizerBottomSheet.tsx` больше не
+  импортируют `@stylexjs/stylex`. Каскад запинен в source-build
+  (`&&`-армы, `@media(forced-colors:active){&&{border-color:GrayText;}}`);
+  потолок правил 2405 (измерено 2404), gzip-гейт 49 436 B (+372 B к
+  HEAD-замеру 49 064). Проверки: typecheck, source-build 73/73, Tokenizer
+  286/287, Chromium TokenizerEmptyCaret LTR/RTL 2/2, TokenizerSheetField 7/7.
+  Единственное падение — флейк ниже.
+- `TokenizerBottomSheet.test.tsx` «settles a rejecting source to no results»
+  флейкует и на HEAD: 4 падения из 5 прогонов. Живой регион не снимает
+  «3 results» до прихода текста пустого состояния — тот же класс дефекта, что
+  `Selector.test.tsx` (отдельный тикет, не входит в 36). Поэтому коммит
+  `c0ecd93bc` прошёл с `SKIP_HEAVY_CHECKS=1` после ручных прогонов.
+- Дальше: StyleX-ветки `xstyle.ts` и сужение `AstryxXStyle`; константы
+  `reducedMotion` — последними, вместе с их `stylex.create`-потребителями.
+  После этого plain `.stylex`-модули и 15 субпутей, build-половина
+  (`packages/build`, `scripts/build-css.mjs`), `@stylexjs`-deps и lockfile,
+  changeset, повторный перевод историй/sandbox, `pnpm install` и `pnpm build`;
+  затем перепроверка тикетов 62 и 63.
 - Sandbox `motion-lab/proposed/TabList/{Tab,List,Menu}.tsx` (5 вызовов
   `focusOutlineProps`) переводит отдельная сессия cic-design-02; её коммит
   не входит в этот счёт.

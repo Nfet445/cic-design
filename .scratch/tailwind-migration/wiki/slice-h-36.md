@@ -150,6 +150,40 @@ HEAD-версий всех `*Classes.ts` (сканируются только о
 «Loading» из live-region после загрузки; воспроизводится без изменений этого
 коммита (откат `selectorClasses.ts`), один из двух тестов ещё и флакует.
 
+## Tokenizer переведён на классы (2026-11-27, `c0ecd93bc`)
+
+`Tokenizer.tsx` держал три входных состояния в inline `stylex.create`
+(`inputAtMax`, `inputCompact`, `inGroupInput`), `TokenizerBottomSheet.tsx` —
+три ключа листа. Класс-путь уже был открыт: `BaseTypeahead.inputXStyle` и
+`PanelSearchInput.fieldXstyle` принимают `AstryxXStyle`, а `xstyleProps`
+поднимает строки-классы, так что менять `BaseTypeahead` не пришлось. Состояния
+ввода встали в `tokenizerClasses.ts` с `[&&]` — против `flex-1`,
+`min-w-[60px]` и `p-0` из `typeaheadInputClassName` иначе решает порядок
+листа, а не состояние.
+
+Главный урок — про футер листа. `grow basis-0` как обычные утилиты
+проигрывают: корень Button несёт `basis-auto`, и лист печатает `basis-auto`
+после `basis-0` (48 891 против 47 017 в собранном CSS). Пришлось усилить
+`[&&]:basis-0` (и `[&&]:grow` для симметрии). Правило: прежде чем полагаться
+на утилиту поверх чужого класса, смотреть в собранном листе порядок обоих
+правил, а не предполагать, что «последний класс в className» победит.
+
+Рамка индикатора в forced colors — `forced-colors:[&&]:border-[color:GrayText]`
+(0,2,0 против одиночной утилиты рамки). Source-build пиннит каскад прямо:
+`blockOf` каждого `&&`-арма и точная форма
+`@media(forced-colors:active){&&{border-color:GrayText;}}`; `stylesheetOf`
+считает вложенные `&&`-армы одним ключом, поэтому бюджет правил вырос лишь
+на три записи (2401 → 2404, потолок 2405). Gzip-гейт: 49 064 B на HEAD →
+49 436 B; поднят `gzipBudget` с причиной — атомы жили в компонентном
+`stylex.create`, который никогда не входил в legacy-лист пакета (только
+`theme/dataTokens.stylex.ts`), так что компенсации на той стороне нет.
+
+`TokenizerBottomSheet.test.tsx` «settles a rejecting source…» оказался
+флейком на HEAD: 4 падения из 5 прогонов, живой регион не снимает
+«3 results» до текста пустого состояния (тот же класс, что `Selector.test.tsx`).
+Первые прогоны сравнения «HEAD проходит» были единичной удачей; вывод —
+повторять прогон, прежде чем винить свой дифф.
+
 ## Уборка worktree задачи 36 (2026-11-27)
 
 Три worktree слайса H (`/private/tmp/h-wt-{fr10,sandbox,storybook}`, база
