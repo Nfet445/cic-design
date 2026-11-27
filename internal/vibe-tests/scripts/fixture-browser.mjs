@@ -251,7 +251,10 @@ async function main() {
       throw new Error('fixture preview did not expose a TCP port');
     }
     const url = `http://127.0.0.1:${address.port}`;
-    browser = await chromium.launch({headless: true});
+    browser = await chromium.launch({
+      headless: true,
+      args: ['--use-mock-keychain'],
+    });
     if (command === 'contrast') {
       await verifyContrast(browser, url);
       console.log('guest fixture contrast verified in light and dark modes');

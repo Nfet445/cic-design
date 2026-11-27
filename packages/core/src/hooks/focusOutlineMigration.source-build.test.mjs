@@ -369,7 +369,9 @@ describe.runIf(hasChromium)(
     let browser;
 
     beforeAll(async () => {
-      browser = await chromium.launch({args: ['--no-sandbox']});
+      browser = await chromium.launch({
+        args: ['--no-sandbox', '--use-mock-keychain'],
+      });
     }, 60_000);
 
     afterAll(async () => {
@@ -579,7 +581,9 @@ describe.runIf(hasChromium)(
     let browser;
 
     beforeAll(async () => {
-      browser = await chromium.launch({args: ['--no-sandbox']});
+      browser = await chromium.launch({
+        args: ['--no-sandbox', '--use-mock-keychain'],
+      });
     }, 60_000);
 
     afterAll(async () => {

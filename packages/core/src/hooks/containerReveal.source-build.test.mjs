@@ -58,7 +58,7 @@ function Fixture() {
 describe.runIf(hasChromium)('container reveal in Chromium', () => {
   let browser, css, legacyCss;
   beforeAll(async () => {
-    browser = await chromium.launch();
+    browser = await chromium.launch({args: ['--use-mock-keychain']});
     css = await buildAstryxTailwindCss();
     const file = path.resolve(
       path.dirname(fileURLToPath(import.meta.url)),

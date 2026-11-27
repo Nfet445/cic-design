@@ -805,7 +805,7 @@ test('WebKit: the release keeps fading while the main thread is blocked (video)'
   const path = await video?.path();
   expect(path).toBeTruthy();
   const bytes = (await readFile(path as string)).toString('base64');
-  const decoder = await chromium.launch();
+  const decoder = await chromium.launch({args: ['--use-mock-keychain']});
   try {
     const playerContext = await decoder.newContext();
     await keepRequestsLocal(playerContext);

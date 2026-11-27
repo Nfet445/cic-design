@@ -42,7 +42,11 @@ describe.runIf(process.env.ASTRYX_STYLEX_BROWSER === '1')(
   () => {
     let browser;
     beforeAll(async () => {
-      browser = await chromium.launch({args: ['--no-sandbox']});
+      // --use-mock-keychain keeps Chromium from asking macOS to unlock the
+      // login keychain for its profile key (a system dialog on every run).
+      browser = await chromium.launch({
+        args: ['--no-sandbox', '--use-mock-keychain'],
+      });
     }, 60_000);
     afterAll(async () => {
       await browser?.close();

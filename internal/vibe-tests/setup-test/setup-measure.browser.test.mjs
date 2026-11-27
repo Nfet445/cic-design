@@ -53,7 +53,7 @@ describeCanonical(
 
     beforeAll(async () => {
       const {chromium} = await import('playwright');
-      browser = await chromium.launch();
+      browser = await chromium.launch({args: ['--use-mock-keychain']});
       page = await browser.newPage({viewport: {width: 1280, height: 720}});
     }, 120_000);
 
@@ -116,7 +116,7 @@ describeCanonical('canonical measurement — probes are read at rest', () => {
 
   beforeAll(async () => {
     const {chromium} = await import('playwright');
-    browser = await chromium.launch();
+    browser = await chromium.launch({args: ['--use-mock-keychain']});
     page = await browser.newPage({viewport: {width: 1280, height: 720}});
   }, 120_000);
 

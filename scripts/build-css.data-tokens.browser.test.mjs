@@ -47,7 +47,9 @@ beforeAll(async () => {
   themeCSS = await fs.readFile(path.join(dir, 'override.css'), 'utf8');
   expect(themeCSS.match(/--color-data-[\w-]+:/g)).toHaveLength(1);
   expect(themeCSS).not.toMatch(/:root\s*\{[^}]*--color-data-/s);
-  browser = await chromium.launch({args: ['--no-sandbox']});
+  browser = await chromium.launch({
+    args: ['--no-sandbox', '--use-mock-keychain'],
+  });
 }, 200_000);
 
 afterAll(async () => {

@@ -790,7 +790,7 @@ export async function prove(
       server.address()
     );
     // A missing browser fails the step: the release check asked for it.
-    const chrome = await chromium.launch();
+    const chrome = await chromium.launch({args: ['--use-mock-keychain']});
     try {
       for (const t of renderable()) {
         const page = await chrome.newPage();

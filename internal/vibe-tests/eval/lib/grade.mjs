@@ -48,7 +48,11 @@ export async function launchBrowser() {
   const server = process.env.HTTPS_PROXY || process.env.https_proxy;
   // The launch option, not a Chromium flag, so that route.fetch also uses the proxy.
   const proxy = server ? {server, bypass: '127.0.0.1,localhost'} : undefined;
-  return chromium.launch({executablePath, args: ['--no-sandbox'], proxy});
+  return chromium.launch({
+    executablePath,
+    args: ['--no-sandbox', '--use-mock-keychain'],
+    proxy,
+  });
 }
 
 export function isAllowedRequest(url, origin) {

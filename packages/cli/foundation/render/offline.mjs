@@ -54,6 +54,9 @@ export const QUIET_BROWSER_ARGS = Object.freeze([
   '--no-first-run',
   '--no-default-browser-check',
   '--password-store=basic',
+  // Never ask macOS to store the profile key in the login keychain: without
+  // this the browser raises a system "Keychain Not Found" dialog on every run.
+  '--use-mock-keychain',
   '--no-pings',
   '--disable-features=OptimizationHints,Translate,MediaRouter,DialMediaRouteProvider,AutofillServerCommunication,CertificateTransparencyComponentUpdater,NetworkTimeServiceQuerying,InterestFeedContentSuggestions',
   '--no-proxy-server',

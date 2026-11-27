@@ -168,7 +168,7 @@ describe.runIf(existsSync(chromium.executablePath()))(
 
     beforeAll(async () => {
       coreSheet = await buildAstryxTailwindCss();
-      browser = await chromium.launch();
+      browser = await chromium.launch({args: ['--use-mock-keychain']});
     }, 60_000);
 
     afterAll(async () => {
