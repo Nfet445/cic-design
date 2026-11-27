@@ -1,6 +1,6 @@
 # consumer assertions still reading StyleX
 
-Status: ready-for-agent
+Status: done — все восемь файлов зелёные на Node 24.22.1 (46 файлов, 1568 тестов), `pnpm -F @astryxdesign/core typecheck` 0; последний кейс — `--table-test` из compile-only фикстуры `Table/TableProps.compatibility.ts`, исключён из сканера `derivedVarRegistry.test.ts`; коммит `392df06f4`
 Blocked by: (none)
 Wave: 9
 Ticket: 51
