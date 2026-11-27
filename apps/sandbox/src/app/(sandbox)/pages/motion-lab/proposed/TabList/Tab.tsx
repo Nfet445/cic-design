@@ -43,7 +43,11 @@ import {mergeProps} from '@astryxdesign/core/utils';
 import {useDevWarning} from '@astryxdesign/core/hooks';
 import {EDGE_COMP_ATTR} from '@astryxdesign/core/Layout';
 import {themeProps} from '@astryxdesign/core/utils';
-import {focusOutlineProps} from '@astryxdesign/core/utils';
+import {
+  focusOutlineFocusVisibleClassName,
+  tw,
+  xstyleProps,
+} from '@astryxdesign/core/utils';
 
 export interface TabProps extends BaseProps<HTMLButtonElement> {
   /**
@@ -286,6 +290,7 @@ export function Tab({
   const isTabRole = isTabsPattern && !isLink;
   const displayIcon = isSelected && selectedIcon ? selectedIcon : icon;
   const hasVisibleLabel = !isLabelHidden && label !== '';
+  const callerXstyle = xstyleProps(xstyle);
 
   const handleSelect = useCallback(() => {
     tabListCtx.onChange(value);
@@ -358,16 +363,15 @@ export function Tab({
       themeProps('tab', {
         selected: isSelected ? 'selected' : null,
       }),
-      focusOutlineProps.focusVisible(
+      stylex.props(
         styles.base,
         sizeStyles[size],
         isSelected && styles.selected,
         isFill && layoutStyles.fill,
         tabScope,
-        xstyle,
       ),
-      className,
-      style,
+      tw(focusOutlineFocusVisibleClassName, callerXstyle.className, className),
+      {...callerXstyle.style, ...style},
     ),
   };
 

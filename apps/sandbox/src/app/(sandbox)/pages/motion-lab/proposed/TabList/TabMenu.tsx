@@ -30,7 +30,11 @@ import {
   fontWeightVars,
   typeScaleVars,
 } from '@astryxdesign/core/theme';
-import {focusOutlineProps} from '@astryxdesign/core/utils';
+import {
+  focusOutlineFocusVisibleClassName,
+  tw,
+  xstyleProps,
+} from '@astryxdesign/core/utils';
 import {usePopover} from '@astryxdesign/core/Popover';
 // SWIZZLE BUG: `MENU_ITEM_SELECTOR` is internal to DropdownMenu and is not
 // re-exported from the package, so the swizzler's rewrite to
@@ -271,6 +275,7 @@ export function TabMenu({
   const tabListCtx = useTabListContext();
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const callerXstyle = xstyleProps(xstyle);
 
   const popover = usePopover({
     hasLightDismiss: true,
@@ -360,15 +365,18 @@ export function TabMenu({
         onClick={handleToggle}
         {...mergeProps(
           themeProps('tab-menu'),
-          focusOutlineProps.focusVisible(
+          stylex.props(
             styles.trigger,
             sizeStyles[size],
             hasSelectedOption && styles.triggerSelected,
             tabScope,
-            xstyle,
           ),
-          className,
-          style,
+          tw(
+            focusOutlineFocusVisibleClassName,
+            callerXstyle.className,
+            className,
+          ),
+          {...callerXstyle.style, ...style},
         )}>
         <span
           aria-hidden="true"
@@ -433,10 +441,11 @@ export function TabMenu({
                 }}
                 {...mergeProps(
                   themeProps('tab-menu-item'),
-                  focusOutlineProps.focusVisible(
+                  stylex.props(
                     styles.menuItem,
                     isSelected && styles.menuItemSelected,
                   ),
+                  focusOutlineFocusVisibleClassName,
                 )}>
                 <span {...stylex.props(styles.menuItemContent)}>
                   {option.icon &&
