@@ -103,11 +103,11 @@ import {
   lightboxNavButtonClassName,
   lightboxNavNextClassName,
   lightboxNavPrevClassName,
+  lightboxOnDarkChromeClassName,
   lightboxTrackClassName,
   lightboxTrackZoomTargetClassName,
   lightboxVideoClassName,
 } from './lightboxClasses';
-import {lightboxOverrideStyles} from './lightboxOverrides.stylex';
 import {useZoomCore} from './useZoomCore';
 import {usePager} from '../hooks/usePager';
 import {TapGestureRecognizer} from '../gestures/TapGestureRecognizer';
@@ -1553,7 +1553,7 @@ export function Lightbox({
             icon={icon}
             size="sm"
             color="inherit"
-            xstyle={hasZoom && lightboxOverrideStyles.onDarkChrome}
+            xstyle={hasZoom && lightboxOnDarkChromeClassName}
             className={isMirrored ? RTL_MIRROR_CLASS : undefined}
           />
         }
@@ -1949,9 +1949,7 @@ export function Lightbox({
                         hasZoom && lightboxCounterBackingClassName,
                       )}
                       xstyle={
-                        hasZoom
-                          ? [lightboxOverrideStyles.onDarkChrome]
-                          : undefined
+                        hasZoom ? [lightboxOnDarkChromeClassName] : undefined
                       }>
                       {index + 1} / {mediaArray.length}
                     </Text>

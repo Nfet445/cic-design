@@ -338,3 +338,14 @@ export const lightboxCounterBackingClassName = tw(
   'rounded-full px-2',
   'bg-[color-mix(in_srgb,var(--color-on-light)_75%,transparent)]',
 );
+
+/**
+ * With zoom, a photo can lie under the controls, so the icon and the counter
+ * keep the on-dark colour whatever a theme does to Button or Text. Both
+ * children set `color` themselves (`text-inherit` / `text-[color:inherit]`);
+ * this arm repeats the child's own theme class, so it wins inside
+ * `astryx-base` by specificity rather than by sheet order.
+ */
+export const lightboxOnDarkChromeClassName = tw(
+  '[&:is(.astryx-icon,.astryx-text)]:text-[color:var(--color-on-dark)]',
+);
