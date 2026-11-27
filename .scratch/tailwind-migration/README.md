@@ -46,6 +46,12 @@ Run it only while no other writer is active in the tree: `git add -A` records
 whatever is there at that moment. A worktree from the built-in agent isolation
 bases on the default branch, not on this snapshot.
 
+Before running tests in a new worktree, run `pnpm install --frozen-lockfile`
+inside it and pass `CI=true` when invoking `pnpm` or `vitest` from a
+non-interactive shell — otherwise `vitest.global-setup.node.mjs` triggers
+`ensureCoreBuiltForRun()`, which calls `pnpm -F @astryxdesign/core build` and
+aborts on pnpm's dependency confirmation without a TTY.
+
 ## Definition of done
 
 A ticket is done when all five exist:

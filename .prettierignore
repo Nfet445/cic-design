@@ -5,3 +5,6 @@ plugins/astryx/skills/astryx/SKILL.md
 # would break the drift test in theme/tokens.defaults.test.ts.
 packages/core/src/theme/tokens.css
 packages/core/src/theme/dataTokens.css
+
+# Husky lint-staged and .github/workflows/lint.yml only format *.ts, *.tsx, and *.md.
+**/*.mjs

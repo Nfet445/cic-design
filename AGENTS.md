@@ -53,8 +53,9 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See
   the component or change. Preserve each matched record, claim, trigger, and
   match reason in the review receipt.
 - Before editing a path, run `pnpm specs:for <path>`. After editing, before
-  you commit or push, run `pnpm specs:for --diff origin/main` and follow every
-  concern-routed claim.
+  you commit or push, run `pnpm specs:for <task-paths...> --diff origin/main`
+  (or `pnpm specs:for --diff origin/main` on a clean single-task tree) and
+  follow every concern-routed claim.
 - Any path: `pnpm specs:for <path>` lists the current records linked to it,
   the specs that decided them, and the global claims its component's triggers
   route. It reads the working tree, so on a pull-request branch it shows that
