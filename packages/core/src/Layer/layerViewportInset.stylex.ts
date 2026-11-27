@@ -17,8 +17,6 @@
  * inline gutter reads the larger of the two physical safe-area insets, so a
  * layer that flips across the inline axis still clears a notch on either side.
  *
- * `defineConsts`, not plain exported strings: StyleX inlines a cross-file
- * value only through `defineVars`/`defineConsts` from a `.stylex.ts` file.
  * Nothing here is a theme variable: the gutter is geometry, not treatment.
  *
  * App declaration (once, usually on `:root`):
@@ -36,9 +34,12 @@
  *   disappears when StyleX leaves the package.
  */
 
-import * as stylex from '@stylexjs/stylex';
+// A plain object: the values are static strings, and the consumers interpolate
+// them into their own styles. `defineConsts` used to wrap the same object so
+// StyleX could inline a cross-file constant; with the wrapper gone the strings
+// arrive at the consumer as they are written.
 
-// `defineConsts` admits only static values, so the spacing token is named by
+// The spacing token is named by
 // its custom property rather than through `spacingVarNames`; it is the same
 // `--spacing-4` every other gutter in core reads.
 const SPACING = 'var(--spacing-4)';
@@ -68,11 +69,11 @@ const GUTTER_BLOCK = `calc(max(${SPACING}, env(safe-area-inset-top, 0px), env(sa
  * `env()`-less fallback for engines without safe-area support; pair them as
  * `stylex.firstThatWorks(`calc(${cap})`, `calc(${capFallback})`)`. Pass
  * each inside a `calc()` (or another function), never as a bare reference: a
- * constant reference compiles to a `var()`, and `firstThatWorks` folds two
- * `var()` arguments into one `var(cap, capFallback)` whose constant is never
+ * bare constant reference compiles to a `var()`, and `firstThatWorks` folds
+ * two `var()` arguments into one `var(cap, capFallback)` whose value is never
  * inlined, so every engine would take the fallback.
  */
-export const layerViewportInset = stylex.defineConsts({
+export const layerViewportInset = {
   /** Gutter from the block-start viewport edge. */
   gutterBlockStart: GUTTER_BLOCK_START,
   /** Gutter from the block-end viewport edge. */
@@ -95,4 +96,4 @@ export const layerViewportInset = stylex.defineConsts({
    */
   maxBlockSize: `min(calc(100dvb - ${GUTTER_BLOCK_START} - ${GUTTER_BLOCK_END}), var(${KEYBOARD_CAP_PROPERTY}, 100dvb))`,
   maxBlockSizeFallback: `min(calc(100vh - ${SPACING} - ${SPACING} - ${INSET_BLOCK_START} - ${INSET_BLOCK_END}), var(${KEYBOARD_CAP_PROPERTY}, 100vh))`,
-});
+} as const;

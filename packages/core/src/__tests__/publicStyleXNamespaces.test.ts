@@ -16,7 +16,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type * as stylex from '@stylexjs/stylex';
 import {describe, expect, expectTypeOf, it} from 'vitest';
-import * as iconSize from '@astryxdesign/core/Icon/IconSize.stylex';
 import * as layerAnimations from '@astryxdesign/core/Layer/layerAnimations.stylex';
 import * as layerTextReset from '@astryxdesign/core/Layer/layerTextReset.stylex';
 import * as layerViewportInset from '@astryxdesign/core/Layer/layerViewportInset.stylex';
@@ -33,7 +32,6 @@ import * as interactionOverlay from '@astryxdesign/core/utils/interactionOverlay
 
 /** The style namespaces that a component's `xstyle` accepts. */
 type XstyleNamespaces = {
-  iconSizeStyles: typeof iconSize.iconSizeStyles;
   focusOutlineStyles: typeof focusOutline.focusOutlineStyles;
   interactionOverlayStyles: typeof interactionOverlay.interactionOverlayStyles;
 };
@@ -100,7 +98,6 @@ type NoKeys<Namespaces> = {[Name in keyof Namespaces]: never};
  * a marker or style builders.
  */
 const styleNamespacesBySubpath = {
-  './Icon/IconSize.stylex': ['iconSizeStyles'],
   './Layer/layerAnimations.stylex': [],
   './Layer/layerTextReset.stylex': [],
   './Layer/layerViewportInset.stylex': [],
@@ -119,7 +116,6 @@ const styleNamespacesBySubpath = {
 const modulesBySubpath: Readonly<
   Record<keyof typeof styleNamespacesBySubpath, object>
 > = {
-  './Icon/IconSize.stylex': iconSize,
   './Layer/layerAnimations.stylex': layerAnimations,
   './Layer/layerTextReset.stylex': layerTextReset,
   './Layer/layerViewportInset.stylex': layerViewportInset,

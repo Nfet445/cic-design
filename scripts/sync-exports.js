@@ -110,11 +110,6 @@ const STATIC_EXPORTS = {
   // import a swizzled copy uses (see api/swizzle/_moduleGraph.mjs). No wildcard —
   // a future cross-directory .stylex import needs a deliberate entry here.
   // Precedent: ./theme/tokens.stylex and ./theme/dataTokens.stylex above.
-  './Icon/IconSize.stylex': {
-    source: './src/Icon/IconSize.stylex.ts',
-    types: './dist/Icon/IconSize.stylex.d.ts',
-    default: './dist/Icon/IconSize.stylex.js',
-  },
   './Layer/layerAnimations.stylex': {
     source: './src/Layer/layerAnimations.stylex.ts',
     types: './dist/Layer/layerAnimations.stylex.d.ts',
