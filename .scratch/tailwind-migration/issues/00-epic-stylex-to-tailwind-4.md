@@ -133,6 +133,7 @@ buttons) that landed before the tickets were written.
 - [x] `67-marker-ancestors`
 - [ ] `36-remove-stylex` — `@stylexjs` leaves the repository
 - [x] `74-docsite-tokens-and-generators` — docsite pages and the playground generator leave the token shim (docsite half of 36)
+- [ ] `76-docs-stylex-sweep` — consumer pages outside the four styling guides stop showing StyleX (after 36)
 - [x] `75-docsite-astryx-xstyle-boundary` — docsite stops handing StyleX sheets to Astryx `xstyle`/`controlXstyle` (docsite half of 36)
 
 The approved docsite split also reserves numbers for the work that follows:

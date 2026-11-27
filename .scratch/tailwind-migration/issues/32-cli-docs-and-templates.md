@@ -51,6 +51,14 @@ them as the way to build.
 
 - `grep -ri stylex packages/cli/assets/docs` returns only the `xstyle` escape
   hatch and the deprecation sentence.
+
+  **Scope note (2026-11-27).** This criterion applies to the four guides this
+  ticket owns. On `f97c6413d` the same grep hits 84 lines in 39 files: 13 in
+  these guides, 15 in AUTO-GENERATED `tokens-*` pages, and 56 in 21 pages that
+  belong to tickets 34, 45 and the generator. Those pages moved to
+  `76-docs-stylex-sweep`, blocked by ticket 36, so this ticket closes on its
+  own files and does not hand-edit generated docs.
+
 - `astryx docs styling-overview --dense`, `astryx docs css-and-tailwind`, and
   `astryx docs styling-basics` read correctly and contain no dead import.
 - The agent-docs probe prefers `tailwind` when both a Tailwind entry and a

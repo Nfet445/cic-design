@@ -16,6 +16,17 @@ Parent: `00-epic-stylex-to-tailwind-4`
 - Дальше: слайс H — физическое удаление StyleX (оставшиеся `.stylex.ts` и их
   экспорты, escape-набор DEC-9, AST-066 `dataVars`/defaults, контракт сборки и
   историческая проверка 0.7.0), затем перепроверка тикетов 62 и 63.
+- Потребители шима: 49 файлов в `apps/storybook/stories` импортируют
+  `@astryxdesign/core/theme/tokens.stylex` (`spacingVars` 45, `colorVars` 35,
+  `radiusVars` 29, дальше `typographyVars`, `typeScaleVars`, `shadowVars` и
+  прочие группы). Шим уже StyleX-свободный — он реэкспортирует `./tokenVars`,
+  — поэтому рантайм он не держит; но снять публичный subpath нельзя, пока эти
+  in-repo потребители на нём. Перевод на
+  `@astryxdesign/core/theme/tokens` (`tokenVars['--spacing-3']`) или литералы
+  `var(--…)` входит в H. Настоящий держатель `@stylexjs` в теме — type-only
+  `VarGroup` в `theme/tokenVars.ts:19`; его надо заменить локальным типом.
+  Прежняя запись в Plan о том, что шим держит рантайм, устарела: значений в
+  нём нет.
 - Блокеры: FR10-страховка `scripts/touch-support-bundle.test.mjs` красная на
   `Item` и `ListItem` — `utils/pressFeedback.ts` → `motion/reducedMotion.ts` →
   `motion/animator.ts`; владелец — press-слой, чинить до вливания ветки.

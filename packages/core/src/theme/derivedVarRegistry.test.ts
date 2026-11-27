@@ -211,13 +211,14 @@ function discoverComponents(): ComponentInfo[] {
   for (const dir of dirs) {
     const dirPath = join(SRC_DIR, dir);
     const dirEntries = readdirSync(dirPath);
-    // Find source files with component vars (.tsx and .ts, excluding tests/docs)
+    // Compile-only fixtures check types and provide no component variables.
     const sourceFiles = dirEntries
       .filter(
         f =>
           (f.endsWith('.tsx') || f.endsWith('.ts')) &&
           !f.includes('.test.') &&
           !f.endsWith('.doc.mjs') &&
+          !f.endsWith('.compatibility.ts') &&
           !f.endsWith('.d.ts'),
       )
       .map(f => join(dirPath, f));
