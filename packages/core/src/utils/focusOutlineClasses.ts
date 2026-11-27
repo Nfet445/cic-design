@@ -3,21 +3,20 @@
 /**
  * @file focusOutlineClasses.ts
  * @input The theme's `--focus-outline-*` variables
- * @output The class arms of every shared focus ring, beside
- *   `focusOutlineStyles`
- * @position Published from `@astryxdesign/core/utils` for a composer that
- *   draws the ring without StyleX; the Tailwind build scans it for class names
+ * @output Class strings for the shared focus ring
+ * @position Published from `@astryxdesign/core/utils`; scanned by Tailwind
  *
  * SYNC: When modified, update:
  * - /packages/core/src/Layout/tailwindStylesheet.source-build.test.mjs
  *
- * The four outline longhands are deliberate, as they are in the StyleX arm: an
- * `outline` shorthand resets the caller's own `outline-color` and
- * `outline-offset`, and the ring then decides all four.
+ * The four outline longhands are deliberate: an `outline` shorthand resets the
+ * caller's own `outline-color` and `outline-offset`, and the ring then decides
+ * all four.
  *
- * The ring is declared on `:focus-visible` only. A caller that wants
- * `:focus-within` (a wrapper around the control) writes that variant itself,
- * because a wrapper's `:focus-visible` never matches.
+ * A ring is declared on `:focus-visible` only. A caller that wants
+ * `:focus-within` (a wrapper around the control) uses
+ * `focusOutlineWithinClassName`, because a wrapper's `:focus-visible` never
+ * matches.
  */
 
 import {tw} from './tw';

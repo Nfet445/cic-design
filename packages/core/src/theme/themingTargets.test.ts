@@ -354,8 +354,8 @@ describe('extractThemeTargets', () => {
  * - a key inside a nested block, such as a `'::before'` pseudo-element block;
  * - a namespace written as a function, such as `sm: v => ({fontSize: v})`;
  * - a map imported from another file;
- * - a lookup outside a `stylex.props()` call, such as inside
- *   `focusOutlineProps.focusVisible()`;
+ * - a lookup outside a `stylex.props()` call, such as inside a helper that
+ *   wraps one;
  * - a lookup keyed by an expression, such as `sizeStyles[size ?? 'sm']`, and
  *   not by a destructured prop name;
  * - a lookup in a nested function that destructures its own props, when the

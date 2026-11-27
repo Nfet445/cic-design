@@ -81,7 +81,7 @@ export const docs = {
       {
         guidance: true,
         description:
-          'Give a viewport-owned tab stop a visible focus indicator; compose `focusOutlineStyles.focusVisible` (or an equivalent) into the viewport `xstyle`, as ScrollableArea does.',
+          'Give a viewport-owned tab stop a visible focus indicator; compose `focusOutlineFocusVisibleClassName` (or an equivalent) into the viewport `className`, as ScrollableArea does.',
       },
       {
         guidance: false,

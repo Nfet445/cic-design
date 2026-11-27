@@ -18,10 +18,11 @@ import {tw} from '../utils/tw';
 import type {ItemAlign} from '../Item/Item';
 
 /**
- * The handle's box. The ring comes from `focusOutlineProps`, so the offset
- * here overrides the offset it sets: the handle reaches the row's inline end,
- * and the list clips what passes it. The class wins because `focusOutlineStyles`
- * and this class both land in `astryx-base`, where the sheet order decides.
+ * The handle's box. The ring comes from
+ * `focusOutlineFocusVisibleClassName`, so the offset here overrides the offset
+ * it sets: the handle reaches the row's inline end, and the list clips what
+ * passes it. The class wins because both classes land in `astryx-base`, where
+ * the sheet order decides.
  */
 const HANDLE_FRAME = tw(
   'relative flex shrink-0 items-center justify-center size-7',

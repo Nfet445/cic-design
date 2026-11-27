@@ -7,8 +7,7 @@
  *   expander, the expand-all toggle) draw the shared focus ring
  * @position Colocated test; the ring's geometry is checked in a real browser
  *
- * jsdom does not match `:focus-visible`, so these pin the composition: each
- * tab stop carries the classes `focusOutlineStyles.focusVisible` compiles to.
+ * jsdom does not match `:focus-visible`, so these tests assert the class set.
  */
 
 import {describe, it, expect} from 'vitest';

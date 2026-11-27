@@ -27,29 +27,11 @@ import * as stackItem from '@astryxdesign/core/Stack/stackItem.stylex';
 import * as text from '@astryxdesign/core/Text/text.stylex';
 import * as dataTokens from '@astryxdesign/core/theme/dataTokens.stylex';
 import * as tokens from '@astryxdesign/core/theme/tokens.stylex';
-import * as focusOutline from '@astryxdesign/core/utils/focusOutline.stylex';
 import * as interactionOverlay from '@astryxdesign/core/utils/interactionOverlay.stylex';
 
-/** The style namespaces that a component's `xstyle` accepts. */
-type XstyleNamespaces = {
-  focusOutlineStyles: typeof focusOutline.focusOutlineStyles;
+type StyleNamespaces = {
   interactionOverlayStyles: typeof interactionOverlay.interactionOverlayStyles;
 };
-
-/**
- * The style namespaces that go through `stylex.props`, not `xstyle`. A style
- * that sets only custom properties shares no property with the `xstyle` type,
- * and `displayStyles` sets `overflowWrap` to a `var()`, which StyleX's
- * `overflowWrap` type does not list.
- */
-type PropsOnlyNamespaces = {
-  focusOutlineStylesPublishedVars: Pick<
-    typeof focusOutline.focusOutlineStyles,
-    'publishFocusVisibleVars'
-  >;
-};
-
-type AllNamespaces = XstyleNamespaces & PropsOnlyNamespaces;
 
 /** A dynamic style is checked by the style its function returns. */
 type StyleOf<Value> = Value extends (...args: never[]) => infer Result
@@ -109,7 +91,6 @@ const styleNamespacesBySubpath = {
   './Text/text.stylex': [],
   './theme/dataTokens.stylex': [],
   './theme/tokens.stylex': [],
-  './utils/focusOutline.stylex': ['focusOutlineStyles'],
   './utils/interactionOverlay.stylex': ['interactionOverlayStyles'],
 } as const;
 
@@ -127,7 +108,6 @@ const modulesBySubpath: Readonly<
   './Text/text.stylex': text,
   './theme/dataTokens.stylex': dataTokens,
   './theme/tokens.stylex': tokens,
-  './utils/focusOutline.stylex': focusOutline,
   './utils/interactionOverlay.stylex': interactionOverlay,
 };
 
@@ -138,8 +118,7 @@ function isCompiledStyle(value: unknown): boolean {
 /**
  * Whether a module export is a namespace that `stylex.create` made. Each value
  * is a compiled style, or a dynamic style: a function that returns a compiled
- * style and its inline styles. A builder object such as `focusOutlineProps`
- * holds functions that return props, so it does not match.
+ * style and its inline styles.
  */
 function isStyleNamespace(value: unknown): boolean {
   if (value == null || typeof value !== 'object') {
@@ -185,10 +164,7 @@ describe('public StyleX namespaces', () => {
       });
     }
 
-    type CheckedNames = Exclude<
-      keyof AllNamespaces,
-      'focusOutlineStylesPublishedVars'
-    >;
+    type CheckedNames = keyof StyleNamespaces;
     type ListedNames =
       (typeof styleNamespacesBySubpath)[keyof typeof styleNamespacesBySubpath][number];
     expectTypeOf<CheckedNames>().toEqualTypeOf<ListedNames>();
@@ -196,29 +172,28 @@ describe('public StyleX namespaces', () => {
 
   it('give every property a CSS value type', () => {
     expectTypeOf<{
-      [Name in keyof AllNamespaces]: KeysWithUnknownValues<AllNamespaces[Name]>;
-    }>().toEqualTypeOf<NoKeys<AllNamespaces>>();
+      [Name in keyof StyleNamespaces]: KeysWithUnknownValues<
+        StyleNamespaces[Name]
+      >;
+    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
   });
 
   it('fit the xstyle prop of a component', () => {
     expectTypeOf<{
-      [Name in keyof XstyleNamespaces]: KeysNotFitting<
-        Omit<
-          XstyleNamespaces[Name],
-          Name extends 'focusOutlineStyles' ? 'publishFocusVisibleVars' : never
-        >,
+      [Name in keyof StyleNamespaces]: KeysNotFitting<
+        StyleNamespaces[Name],
         stylex.StyleXStyles
       >;
-    }>().toEqualTypeOf<NoKeys<XstyleNamespaces>>();
+    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
   });
 
   it('fit stylex.props', () => {
     expectTypeOf<{
-      [Name in keyof AllNamespaces]: KeysNotFitting<
-        AllNamespaces[Name],
+      [Name in keyof StyleNamespaces]: KeysNotFitting<
+        StyleNamespaces[Name],
         StylexPropsArgument
       >;
-    }>().toEqualTypeOf<NoKeys<AllNamespaces>>();
+    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
   });
 
   it('build styles that fit their use', () => {

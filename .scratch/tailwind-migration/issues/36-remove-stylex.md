@@ -44,8 +44,24 @@ Parent: `00-epic-stylex-to-tailwind-4`
 - Дальше: `focusOutline.stylex` — после `8a3365a03` у него не осталось
   production-потребителей (только собственный тест, `insetFocusRing`-хелпер
   и реестр публичных субпутей), значит удаляется вместе с субпутём и
-  тестами. Затем `press.stylex` (матрица coarse×press — самый сложный),
-  `interactionOverlay.stylex`, Tokenizer ×2, `xstyle.ts` StyleX-ветки;
+  тестами. Инвентарь real-StyleX на 2026-11-27: `utils/focusOutline` (224),
+  `privateAttributes/press` (354), `utils/interactionOverlay` (345),
+  `motion/reducedMotion` (41); остальные 39 `.stylex.ts` — plain-шимы
+  субпутей и маркеры.
+- `privateAttributes/press.stylex.ts` тоже мёртв, вопреки собственному
+  заголовку: `rowPressLayerStyles` не импортируется нигде, кроме строк в
+  `interactionOverlay.exports.test.ts`, а живая реализация — класс
+  `rowPressLayerClassName` (`pressClasses.ts`) с правилами в
+  `astryx.input.css`, которые и проверяет
+  `tailwindStylesheet.source-build.test.mjs` (матрица
+  coarse×press×fading в блоке класса). Удаление файла требует убрать
+  `'privateAttributes/press.stylex.ts'` из `MODEL_FILES` в
+  `utils/pressableCoverage.test.ts` и поправить шапки двух
+  ListRowPress-спек и `__tests__/pressState.ts`. Порядок дальше:
+  `interactionOverlay.stylex` — его `pressedAlpha` держал StyleX только
+  из-за композиции с `rowPressLayerStyles.cell`, классовая пара уже есть
+  в `interactionOverlayClasses.ts`; затем Tokenizer ×2, `xstyle.ts`
+  StyleX-ветки;
   константы `reducedMotion` — последними, вместе с их `stylex.create`-
   потребителями. После этого plain `.stylex`-модули и 15 субпутей,
   build-половина (`packages/build`, `scripts/build-css.mjs`), `@stylexjs`-deps

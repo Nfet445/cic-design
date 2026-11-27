@@ -5,14 +5,10 @@
  * @input The `--focus-outline-*` token references
  * @output The standard focus ring as plain CSS values, for a control that
  *   applies it imperatively
- * @position Plain module beside `focusOutline.stylex.ts`; the `.stylex`
- *   module keeps the StyleX styles, this one the values a hook writes
+ * @position Shared values for hooks that write inline focus styles
  *
- * Longhands, not the `outline` shorthand, for the same reason the styles are:
- * a shorthand resets every longhand it covers, so a caller could not re-color
- * the ring without restating its width and style. Keys are camelCase to match
- * `HTMLElement.style`, so `FOCUS_OUTLINE_PARTS` spreads straight onto an
- * element.
+ * Use longhands so a caller can change the color without resetting the width
+ * and style.
  */
 
 import {focusVars} from '../theme/tokenVars';

@@ -23,8 +23,9 @@ import {describe, expect, it} from 'vitest';
 
 /**
  * StyleX prints a debug name beside each atomic class in development, e.g.
- * `focusOutline__focusOutlineStyles.focusVisible`. It names the source of a
- * style, not a class the element asked for, so it never counts as styling.
+ * `interactionOverlay__interactionOverlayStyles.background`. It names the
+ * source of a style, not a class the element asked for, so it never counts as
+ * styling.
  */
 const STYLEX_DEBUG_MARKER = '__';
 

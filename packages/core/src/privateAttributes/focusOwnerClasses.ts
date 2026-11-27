@@ -18,7 +18,7 @@ import {tw} from '../utils/tw';
  * The ring is for the wrapper's own marked control: a direct child, or a
  * child of a cell marked with `focusOwnerGroupProps`. Every other control
  * rings itself, and a nested component's owner never rings this wrapper.
- * Written as longhands, like `focusOutlineStyles`, so a base style cannot
+ * Written as longhands, like the shared ring classes, so a base style cannot
  * erase them through `outline`. The rest state keeps the browser's own ring
  * off, because the wrapper is not the control that has focus.
  */

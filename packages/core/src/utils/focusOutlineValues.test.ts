@@ -5,10 +5,6 @@ import {
   FOCUS_OUTLINE_PARTS,
   FOCUS_OUTLINE_PARTS_NONE,
 } from './focusOutlineValues';
-import {
-  FOCUS_OUTLINE_PARTS as FROM_STYLEX,
-  FOCUS_OUTLINE_PARTS_NONE as FROM_STYLEX_NONE,
-} from './focusOutline.stylex';
 
 describe('focus outline plain values', () => {
   it('names the token references the styles read', () => {
@@ -27,10 +23,5 @@ describe('focus outline plain values', () => {
     for (const value of Object.values(FOCUS_OUTLINE_PARTS_NONE)) {
       expect(value).toBe('');
     }
-  });
-
-  it('keeps the values the StyleX subpath published', () => {
-    expect(FROM_STYLEX).toBe(FOCUS_OUTLINE_PARTS);
-    expect(FROM_STYLEX_NONE).toBe(FOCUS_OUTLINE_PARTS_NONE);
   });
 });

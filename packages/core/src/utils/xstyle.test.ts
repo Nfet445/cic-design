@@ -12,7 +12,7 @@ import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import * as stylex from '@stylexjs/stylex';
 import type {StyleXStyles} from '@stylexjs/stylex';
-import {describe, expect, it} from 'vitest';
+import {describe, expect, expectTypeOf, it} from 'vitest';
 import {composeXstyle, legacyXstyleProps, xstyleProps} from './xstyle';
 
 const probe = stylex.create({
@@ -60,6 +60,12 @@ function compileDynamicWidth(dev: boolean): typeof probe.dynamic {
 }
 
 describe('legacyXstyleProps', () => {
+  it('returns the same type as stylex.props', () => {
+    expectTypeOf(legacyXstyleProps()).toEqualTypeOf<
+      ReturnType<typeof stylex.props>
+    >();
+  });
+
   it.each([false, true])(
     'preserves StyleX runtime semantics with dev=%s',
     dev => {

@@ -19,9 +19,10 @@ export const chatSendButtonClassName =
 
 /**
  * A ring drawn inside an element whose edges are the viewport's or a clipping
- * box's. `focusOutlineStyles` supplies the width, style and colour from the
- * tokens; this overrides only the offset, and it wins because its rule and the
- * shared one both land in `astryx-base`, where sheet order decides.
+ * box's. `focusOutlineFocusVisibleClassName` supplies the width, style and
+ * colour from the tokens; this overrides only the offset, and it wins because
+ * its rule and the shared one both land in `astryx-base`, where sheet order
+ * decides.
  */
 export const chatFocusRingInsetClassName =
   'focus-visible:[outline-offset:calc(-1*var(--focus-outline-width))]';

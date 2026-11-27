@@ -155,11 +155,6 @@ const STATIC_EXPORTS = {
     types: './dist/Text/text.stylex.d.ts',
     default: './dist/Text/text.stylex.js',
   },
-  './utils/focusOutline.stylex': {
-    source: './src/utils/focusOutline.stylex.ts',
-    types: './dist/utils/focusOutline.stylex.d.ts',
-    default: './dist/utils/focusOutline.stylex.js',
-  },
   './utils/interactionOverlay.stylex': {
     source: './src/utils/interactionOverlay.stylex.ts',
     types: './dist/utils/interactionOverlay.stylex.d.ts',

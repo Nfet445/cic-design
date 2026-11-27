@@ -111,11 +111,6 @@ export {
   rtlCenterInlineBlockOffsetClassName,
 } from './rtlClasses';
 
-// The shared focus ring, exported for @astryxdesign/lab — a style that must be
-// identical across packages, not copied.
-export {focusOutlineStyles, focusOutlineProps} from './focusOutline.stylex';
-
-// The same ring as a class arm, for a composer that draws it without StyleX.
 export {
   focusOutlineFocusVisibleClassName,
   focusOutlinePublishVarsClassName,
