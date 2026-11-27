@@ -5,11 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
 import {Heading} from '@astryxdesign/core/Heading';
 import {VStack} from '@astryxdesign/core/Layout';
-import {
-  colorVars,
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   canvas: {

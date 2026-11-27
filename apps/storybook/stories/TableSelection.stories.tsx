@@ -20,7 +20,7 @@ import {
   shadowVars,
   sizeVars,
   spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 // =============================================================================
 // Sample Data

@@ -6,7 +6,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {expect, userEvent, waitFor, within} from 'storybook/test';
 import {Button, Card, Stack, Text} from '@astryxdesign/core';
 import {Theme, defineTheme, useTheme} from '@astryxdesign/core/theme';
-import {radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {radiusVars} from '@astryxdesign/core/theme';
 import {VegaChart, type AnySpec} from '@astryxdesign/vega';
 import type {Config} from 'vega-lite';
 import {Heading} from '@astryxdesign/core/Text';

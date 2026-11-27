@@ -4,10 +4,7 @@ import {fn} from 'storybook/test';
 import * as stylex from '@stylexjs/stylex';
 import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup';
 import {Avatar} from '@astryxdesign/core/Avatar';
-import {
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars, typographyVars} from '@astryxdesign/core/theme';
 
 const storyStyles = stylex.create({
   column: {

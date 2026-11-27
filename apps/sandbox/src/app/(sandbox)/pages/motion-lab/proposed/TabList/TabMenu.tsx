@@ -29,7 +29,7 @@ import {
   easeVars,
   fontWeightVars,
   typeScaleVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import {focusOutlineProps} from '@astryxdesign/core/utils';
 import {usePopover} from '@astryxdesign/core/Popover';
 // SWIZZLE BUG: `MENU_ITEM_SELECTOR` is internal to DropdownMenu and is not

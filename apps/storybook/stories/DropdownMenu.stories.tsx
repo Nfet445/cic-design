@@ -19,7 +19,7 @@ import {
 import {Button} from '@astryxdesign/core/Button';
 import {RadioList, RadioListItem} from '@astryxdesign/core/RadioList';
 import {TextInput} from '@astryxdesign/core/TextInput';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 import {
   PencilIcon,
   TrashIcon,

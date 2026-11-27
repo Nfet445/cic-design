@@ -7,10 +7,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
-import {
-  spacingVars,
-  typeScaleVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars, typeScaleVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   pullQuote: {

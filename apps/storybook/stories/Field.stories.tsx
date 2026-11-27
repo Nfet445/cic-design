@@ -16,7 +16,7 @@ import {
   spacingVars,
   radiusVars,
   typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 // A minimal native input styled to match Astryx aesthetics —
 // demonstrating that Field wraps any custom or native input.

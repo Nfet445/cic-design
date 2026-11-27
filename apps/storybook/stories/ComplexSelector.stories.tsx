@@ -37,7 +37,7 @@ import {
   shadowVars,
   spacingVars,
   typeScaleVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import {LayerProvider} from '@astryxdesign/core/Layer';
 
 const GRID_CELL_SELECTOR = '[role="gridcell"]';

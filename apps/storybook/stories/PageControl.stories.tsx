@@ -9,7 +9,7 @@ import {
   radiusVars,
   spacingVars,
   typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   stack: {

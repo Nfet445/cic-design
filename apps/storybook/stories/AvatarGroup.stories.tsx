@@ -5,10 +5,7 @@ import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup';
 import {Avatar} from '@astryxdesign/core/Avatar';
 import {HoverCard} from '@astryxdesign/core/HoverCard';
 import {StatusDot} from '@astryxdesign/core/StatusDot';
-import {
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars, typographyVars} from '@astryxdesign/core/theme';
 
 const USERS = [
   {name: 'Alice Johnson', src: 'https://i.pravatar.cc/150?img=1', key: 'alice'},

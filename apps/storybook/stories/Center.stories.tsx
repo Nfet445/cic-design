@@ -8,11 +8,7 @@ import {Section} from '@astryxdesign/core/Section';
 import {Icon} from '@astryxdesign/core/Icon';
 import {Text} from '@astryxdesign/core/Text';
 import {CheckCircleIcon} from '@heroicons/react/24/outline';
-import {
-  colorVars,
-  spacingVars,
-  radiusVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, spacingVars, radiusVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   box: {

@@ -22,7 +22,7 @@ import {
   typographyVars,
   radiusVars,
   shadowVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {Theme} from '@astryxdesign/core';
 import {stoneTheme} from '@astryxdesign/theme-stone';

@@ -13,11 +13,7 @@ import {
   currency,
 } from '@astryxdesign/charts';
 import {defineTheme, MediaTheme, Theme, useLocale} from '@astryxdesign/core';
-import {
-  colorVars,
-  radiusVars,
-  spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, radiusVars, spacingVars} from '@astryxdesign/core/theme';
 import {monthlyData} from './_data';
 
 const styles = stylex.create({

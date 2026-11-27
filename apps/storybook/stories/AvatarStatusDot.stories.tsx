@@ -4,7 +4,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import * as stylex from '@stylexjs/stylex';
 import {Avatar, AvatarStatusDot} from '@astryxdesign/core/Avatar';
 import {CheckIcon, ClockIcon, XMarkIcon} from '@heroicons/react/24/solid';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   grid: {

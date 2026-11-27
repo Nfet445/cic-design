@@ -18,7 +18,7 @@ import {ToggleButton, ToggleButtonGroup} from '@astryxdesign/core/ToggleButton';
 import {Grid} from '@astryxdesign/core/Grid';
 import {VStack} from '@astryxdesign/core/Stack';
 import {Divider} from '@astryxdesign/core/Divider';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 import {categories} from '../sandboxPages';
 import {ProjectCard} from '../ProjectCard';
 import {SearchIcon} from '../icons';

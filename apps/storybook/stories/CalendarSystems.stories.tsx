@@ -27,7 +27,7 @@ import {
   type PowerSearchConfig,
   type PowerSearchFilter,
 } from '@astryxdesign/core/PowerSearch';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 
 const meta = {
   title: 'Core/Internationalization/Calendar systems',

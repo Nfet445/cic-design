@@ -24,7 +24,7 @@ import {
   spacingVars,
   typeScaleVars,
   typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 const items: SearchableItem[] = [
   {id: 'react', label: 'React', auxiliaryData: {group: 'Libraries'}},

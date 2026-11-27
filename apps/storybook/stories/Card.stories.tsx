@@ -18,11 +18,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Theme, defineTheme} from '@astryxdesign/core/theme';
-import {
-  colorVars,
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   pageWrapper: {

@@ -32,7 +32,7 @@ import {
   easeVars,
   fontWeightVars,
   typeScaleVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import type {BaseProps} from '@astryxdesign/core/BaseProps';
 import {useTabListContext} from './TabListContext';
 import type {TabListSize} from './TabListContext';

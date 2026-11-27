@@ -11,11 +11,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {VStack, Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Spinner} from '@astryxdesign/core/Spinner';
 import {Grid} from '@astryxdesign/core/Grid';
-import {
-  colorVars,
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
 import {SAMPLE_IMAGES} from './assets/samples/samples';
 
 const styles = stylex.create({

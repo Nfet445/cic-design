@@ -48,7 +48,7 @@ import {
   shadowVars,
   sizeVars,
   spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import type {BaseProps} from '@astryxdesign/core/BaseProps';
 import {TabListContext} from './TabListContext';
 import type {TabListSize} from './TabListContext';

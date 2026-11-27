@@ -18,7 +18,7 @@ import {
 } from '@astryxdesign/core/i18n';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Timestamp} from '@astryxdesign/core/Timestamp';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 
 const meta = {
   title: 'Core/Internationalization/Date consistency',
