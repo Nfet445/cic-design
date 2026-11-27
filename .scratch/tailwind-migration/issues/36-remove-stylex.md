@@ -1,7 +1,7 @@
 # remove stylex
 
 Status: ready-for-agent — started 2026-11-19; pnpm install/build permitted
-Blocked by: 63
+Blocked by: —
 Wave: 9
 Ticket: 36
 Parent: `00-epic-stylex-to-tailwind-4`
@@ -12,25 +12,24 @@ Parent: `00-epic-stylex-to-tailwind-4`
 
 - Сделано: слайсы A–G, C steps 1–5, D (`useContainerReveal`, заливка
   ProgressBar), Swipe/Item (`5d712bbb8`); docsite-половина закрыта тикетами
-  74 и 75.
+  74 и 75; потребители шима переведены (49 историй Storybook и 11 файлов
+  sandbox — на `@astryxdesign/core/theme`, коммит `925841429`); FR10-блокер
+  снят (`64b1560a5`); исторический typecheck 0.7.0 исключён из сборки docsite;
+  Chromium везде запускается с `--use-mock-keychain`.
 - Дальше: слайс H — физическое удаление StyleX (оставшиеся `.stylex.ts` и их
-  экспорты, escape-набор DEC-9, AST-066 `dataVars`/defaults, контракт сборки и
-  историческая проверка 0.7.0), затем перепроверка тикетов 62 и 63.
-- Потребители шима: 49 файлов в `apps/storybook/stories` импортируют
-  `@astryxdesign/core/theme/tokens.stylex` (`spacingVars` 45, `colorVars` 35,
-  `radiusVars` 29, дальше `typographyVars`, `typeScaleVars`, `shadowVars` и
-  прочие группы). Шим уже StyleX-свободный — он реэкспортирует `./tokenVars`,
-  — поэтому рантайм он не держит; но снять публичный subpath нельзя, пока эти
-  in-repo потребители на нём. Перевод на
-  `@astryxdesign/core/theme/tokens` (`tokenVars['--spacing-3']`) или литералы
-  `var(--…)` входит в H. Настоящий держатель `@stylexjs` в теме — type-only
-  `VarGroup` в `theme/tokenVars.ts:19`; его надо заменить локальным типом.
-  Прежняя запись в Plan о том, что шим держит рантайм, устарела: значений в
-  нём нет.
-- Блокеры: FR10-страховка `scripts/touch-support-bundle.test.mjs` красная на
-  `Item` и `ListItem` — `utils/pressFeedback.ts` → `motion/reducedMotion.ts` →
-  `motion/animator.ts`; владелец — press-слой, чинить до вливания ветки.
-  Браузерная проверка `ItemSwipeActions` ждёт пересборки Storybook.
+  экспорты, type-only `VarGroup` → локальный тип, AST-066 `dataVars`/defaults,
+  контракт сборки, lockfile), затем перепроверка тикетов 62 и 63.
+- Открыто: браузерный прогон `ItemSwipeActions` на свежем Storybook дал 5
+  падений в кадровых проверках settle (`entries` 146 вместо 0) при 22
+  прошедших; нужен чистый повтор и разбор — возможна регрессия слайса
+  Swipe/Item.
+- Escape-набор DEC-9 к H предварительно схлопывается: оставшиеся исключения
+  побеждают классы `astryx-base` или StyleX-атомы, которые сами удаляются;
+  новый unlayered CSS, скорее всего, не нужен (подтвердить прогонами каскада
+  в обоих порядках).
+- Оставшиеся потребители `.stylex`-путей: CLI-сниппеты документации
+  (`color/motion/elevation/spacing/template-styles.doc.mjs`), generated-файлы
+  docsite и sandbox (перегенерировать), кодемоды старых версий (не трогать).
 
 ## What
 
