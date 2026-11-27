@@ -96,6 +96,24 @@ the path to the imported file». Истории возвращены на
 packages/core/src/utils/xstyle.test.ts packages/core/src/utils/focusOutlineProps.test.ts`
 — 52 файла, 974 теста passed.
 
+## press.stylex оказался мёртвым (2026-11-27)
+
+Файл `privateAttributes/press.stylex.ts` (354 строки) называл себя
+единственной оставшейся StyleX-картой строки, «которую класс не может
+выразить». На деле `rowPressLayerStyles` не импортируется нигде: живая
+реализация — `rowPressLayerClassName` из `pressClasses.ts` плюс правила в
+`tailwind/astryx.input.css`, и `tailwindStylesheet.source-build.test.mjs`
+проверяет в блоке этого класса всю матрицу coarse×press×fading, включая
+`@keyframes astryxRowPressRelease`. Файл удалён; из `MODEL_FILES`
+(`utils/pressableCoverage.test.ts`) запись убрана, шапки двух
+ListRowPress-спек, `__tests__/pressState.ts` и `interactionOverlay.stylex.ts`
+переписаны на класс. `interactionOverlay.exports.test.ts` теперь держит
+INV12 для класса (`rowPressLayerClassName` и соседи), а не для
+`rowPressLayerStyles`.
+
+Урок: заголовок модуля — не доказательство его живости; перед конверсией
+проверять импорты экспорта (`git grep <exportName>`), а не описание файла.
+
 ## Уборка worktree задачи 36 (2026-11-27)
 
 Три worktree слайса H (`/private/tmp/h-wt-{fr10,sandbox,storybook}`, база

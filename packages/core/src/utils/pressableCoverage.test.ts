@@ -36,15 +36,13 @@ import {describe, expect, it} from 'vitest';
 const SRC = path.resolve(__dirname, '..');
 
 /**
- * The utility, the list row's press layer, the press attribute's owner
- * module (the selector a themed press uses) and the controller define the
- * model; they are not surfaces. So does the utility's class-era twin, which
- * states the same arms as utility class text.
+ * The utility and its class-era twin, the press attribute's owner module (the
+ * selector a themed press uses), the list row's class text and the controller
+ * define the model; they are not surfaces.
  */
 const MODEL_FILES = new Set([
   'utils/interactionOverlay.stylex.ts',
   'utils/interactionOverlayClasses.ts',
-  'privateAttributes/press.stylex.ts',
   'privateAttributes/press.ts',
   'privateAttributes/pressClasses.ts',
   'utils/pressFeedback.ts',

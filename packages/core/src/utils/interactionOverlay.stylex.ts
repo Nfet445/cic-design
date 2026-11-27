@@ -9,8 +9,8 @@
  * @input StyleX and the semantic interaction-overlay color tokens
  * @output Reusable background-color and background-image state styles, the
  *   touch press's registered strength variable (`pressVars`) and its clocks
- *   (`pressConsts`). The list row's compositor press layer and its clocks
- *   are internal (privateAttributes/press.stylex.ts, utils/rowPressLayer.stylex.ts)
+ *   (`pressConsts`). The list row's compositor press layer is internal, as
+ *   class text in `privateAttributes/pressClasses.ts`.
  * @position Internal styling utility for interactive core surfaces
  *
  * SYNC: When modified, update pressFeedback.ts, pressGesture.ts (the fade
@@ -24,9 +24,10 @@
  * (utils/interactionOverlayClasses.ts), and `pressedAlpha` stays here because it
  * sets `animation-name` and `animation-duration` under
  * `[data-astryx-press="fading"]` — the same properties under the same condition
- * as `rowPressLayerStyles.cell` in privateAttributes/press.stylex.ts, and the
- * row composes both in one `stylex.props` call. That rule stops being StyleX
- * before this one can.
+ * as the row press layer class (`rowPressLayerClassName` in
+ * privateAttributes/pressClasses.ts) — and StyleX's unlayered rule wins over
+ * that class. The class arm's order against this one has to be settled before
+ * this rule can move.
  * @deprecated Internal seam: it is not a public API and it disappears
  *   when StyleX leaves the package.
  *
@@ -153,7 +154,7 @@ const pressRelease = stylex.keyframes({
 
 /**
  * The release's curve: the theme's exit easing. The list row's layer
- * (privateAttributes/press.stylex.ts) and Switch's press layers use the same
+ * (privateAttributes/pressClasses.ts) and Switch's press layers use the same
  * token; interactionOverlay.cell.test.ts and Switch.test.tsx fail if they
  * differ.
  */

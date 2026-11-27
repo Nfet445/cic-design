@@ -41,32 +41,33 @@ Parent: `00-epic-stylex-to-tailwind-4`
   возвращаемый тип — `ReturnType<typeof stylex.props>`. typecheck зелёный,
   Table+xstyle+focusOutlineProps — 974 passed, a11y-спека expand-слота
   chromium+webkit 2 passed.
-- Дальше: `focusOutline.stylex` — после `8a3365a03` у него не осталось
-  production-потребителей (только собственный тест, `insetFocusRing`-хелпер
-  и реестр публичных субпутей), значит удаляется вместе с субпутём и
-  тестами. Инвентарь real-StyleX на 2026-11-27: `utils/focusOutline` (224),
-  `privateAttributes/press` (354), `utils/interactionOverlay` (345),
-  `motion/reducedMotion` (41); остальные 39 `.stylex.ts` — plain-шимы
-  субпутей и маркеры.
-- `privateAttributes/press.stylex.ts` тоже мёртв, вопреки собственному
-  заголовку: `rowPressLayerStyles` не импортируется нигде, кроме строк в
-  `interactionOverlay.exports.test.ts`, а живая реализация — класс
-  `rowPressLayerClassName` (`pressClasses.ts`) с правилами в
-  `astryx.input.css`, которые и проверяет
-  `tailwindStylesheet.source-build.test.mjs` (матрица
-  coarse×press×fading в блоке класса). Удаление файла требует убрать
-  `'privateAttributes/press.stylex.ts'` из `MODEL_FILES` в
-  `utils/pressableCoverage.test.ts` и поправить шапки двух
-  ListRowPress-спек и `__tests__/pressState.ts`. Порядок дальше:
-  `interactionOverlay.stylex` — его `pressedAlpha` держал StyleX только
-  из-за композиции с `rowPressLayerStyles.cell`, классовая пара уже есть
-  в `interactionOverlayClasses.ts`; затем Tokenizer ×2, `xstyle.ts`
-  StyleX-ветки;
-  константы `reducedMotion` — последними, вместе с их `stylex.create`-
-  потребителями. После этого plain `.stylex`-модули и 15 субпутей,
-  build-половина (`packages/build`, `scripts/build-css.mjs`), `@stylexjs`-deps
-  и lockfile, changeset, повторный перевод историй/sandbox, `pnpm install`
-  и `pnpm build`; затем перепроверка тикетов 62 и 63.
+- `3027609a2`: удалён `utils/focusOutline.stylex` с субпутём, тестом и
+  неиспользуемым `__tests__/insetFocusRing.ts`; классовые ары
+  `focusOutlineClasses` — единственное лицо кольца. Пин возвращаемого типа
+  `legacyXstyleProps` перенесён в `xstyle.test.ts`. Стори
+  PressableSurfaceRecipe, doc-тексты, комментарии и knowledge-запись
+  interaction-modality переведены на классы. Проверки: sync:exports:check,
+  check:knowledge, typecheck core, 516 vitest, typecheck Storybook — зелёные.
+- `privateAttributes/press.stylex.ts` удалён (этот коммит): вопреки
+  собственному заголовку, `rowPressLayerStyles` не импортировался нигде;
+  живая реализация — класс `rowPressLayerClassName` (`pressClasses.ts`) и
+  правила `astryx.input.css` (матрица coarse×press×fading), которые
+  проверяет `tailwindStylesheet.source-build.test.mjs`. Из `MODEL_FILES`
+  (`pressableCoverage.test.ts`) запись убрана; шапки двух ListRowPress-спек,
+  `pressState.ts` и `interactionOverlay.stylex.ts` переписаны на класс;
+  `interactionOverlay.exports.test.ts` держит INV12 для классов.
+- Дальше: `interactionOverlay.stylex` — `pressedAlpha` держал StyleX из-за
+  совпадения `animation-*` со слоем строки (`rowPressLayerClassName`);
+  сначала решить порядок классовых правил в `astryx-base`, затем перенести
+  `pressedAlpha` в `interactionOverlayClasses.ts`. Затем Tokenizer ×2 и
+  StyleX-ветки `xstyle.ts`; константы `reducedMotion` — последними, вместе
+  с их `stylex.create`-потребителями. После этого plain `.stylex`-модули и
+  15 субпутей, build-половина (`packages/build`, `scripts/build-css.mjs`),
+  `@stylexjs`-deps и lockfile, changeset, повторный перевод историй/sandbox,
+  `pnpm install` и `pnpm build`; затем перепроверка тикетов 62 и 63.
+- Sandbox `motion-lab/proposed/TabList/{Tab,List,Menu}.tsx` (5 вызовов
+  `focusOutlineProps`) переводит отдельная сессия cic-design-02; её коммит
+  не входит в этот счёт.
 - Проверки браузера до `73f262e` шли против сборки Storybook от 2026-11-25;
   теперь `pnpm storybook:build` зелёный на текущем дереве.
 - Escape-набор DEC-9 к H предварительно схлопывается: оставшиеся исключения

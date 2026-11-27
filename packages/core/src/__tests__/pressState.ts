@@ -20,8 +20,9 @@
  * The touch arms are asserted the same way: the paint reads the press's
  * strength (`--astryx-press-alpha`, see utils/interactionOverlay.stylex.ts)
  * and the element the controller writes to runs the release animation on the
- * machine's own clock; a list row's compositor layer (privateAttributes/press.stylex.ts)
- * runs its own release on the row's `::before`, which these checks leave out.
+ * machine's own clock; a list row's compositor layer
+ * (privateAttributes/pressClasses.ts `rowPressLayerClassName`) runs its own
+ * release on the row's `::before`, which these checks leave out.
  *
  * SYNC: When modified, update this header.
  */
