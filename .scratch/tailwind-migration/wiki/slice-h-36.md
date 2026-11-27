@@ -114,6 +114,42 @@ INV12 для класса (`rowPressLayerClassName` и соседи), а не д
 Урок: заголовок модуля — не доказательство его живости; перед конверсией
 проверять импорты экспорта (`git grep <exportName>`), а не описание файла.
 
+## `interactionOverlay.stylex` удалён (2026-11-27, `2df8ebecf`)
+
+Модуль держал пять вариант. Четыре (`backgroundColor`, `backgroundImage`,
+`pressedBackgroundColor`, `pressedAlpha`) давно имели класс-близнецов;
+`backgroundImageOnNeutral` не имел ни одного потребителя — только
+`interactionOverlayXstyle.test.tsx` и перечень вариантов в
+`pressFeedback.test.ts`; `pressVars`/`pressConsts` не импортировались нигде.
+Классы-близнецы создавать не стали: нейтральная арма удалена вместе с
+модулем, а не перенесена.
+
+Субпут `./utils/interactionOverlay.stylex` убран из `scripts/sync-exports.js`
+(генератор переписал `packages/core/package.json`). Проверки каскада,
+привязанные к StyleX-компиляции, удалены (`pressPaintPriority.test.ts` и
+stateRule-тесты в `scripts/build-css.test.mjs`): их контракты уже пиннит
+`Layout/tailwindStylesheet.source-build.test.mjs` на классовой стороне.
+`build-css.test.mjs` переведён на сжатый `dist/astryx-tailwind.css`
+(регистрация `@property`, `@keyframes astryxPressRelease`, единственная
+формула `--_press-paint`, плюс прежняя проверка слоя строки). В
+`pressPaintSource.test.ts` остался один адаптер —
+`interactionOverlayClasses.ts`.
+
+Бюджет правил `source-build` был красным на HEAD: `8a3365a03` (Lightbox)
+добавил одно правило, не сдвинув комментарий с 2400. Измерено подстановкой
+HEAD-версий всех `*Classes.ts` (сканируются только они): 2401 и на HEAD.
+Потолок переснят на 2402 с записью причины.
+
+`containerReveal.source-build.test.mjs` с `4cd790d8b` импортировал удалённый
+`containerReveal.stylex` и падал на сборе импорта — ни один прогон этого не
+видел, пока не понадобились колокейтед-тесты каталога `hooks`. Урок: при
+удалении StyleX-модуля искать не только импорты его экспортов, но и тесты,
+которые читают файл по пути или компилируют его Babel-плагином.
+
+Отдельный дефект, не исправлен: `Selector.test.tsx` (hasSearch) не снимает
+«Loading» из live-region после загрузки; воспроизводится без изменений этого
+коммита (откат `selectorClasses.ts`), один из двух тестов ещё и флакует.
+
 ## Уборка worktree задачи 36 (2026-11-27)
 
 Три worktree слайса H (`/private/tmp/h-wt-{fr10,sandbox,storybook}`, база

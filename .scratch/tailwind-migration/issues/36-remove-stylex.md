@@ -56,10 +56,27 @@ Parent: `00-epic-stylex-to-tailwind-4`
   (`pressableCoverage.test.ts`) запись убрана; шапки двух ListRowPress-спек,
   `pressState.ts` и `interactionOverlay.stylex.ts` переписаны на класс;
   `interactionOverlay.exports.test.ts` держит INV12 для классов.
-- Дальше: `interactionOverlay.stylex` — `pressedAlpha` держал StyleX из-за
-  совпадения `animation-*` со слоем строки (`rowPressLayerClassName`);
-  сначала решить порядок классовых правил в `astryx-base`, затем перенести
-  `pressedAlpha` в `interactionOverlayClasses.ts`. Затем Tokenizer ×2 и
+- `2df8ebecf`: удалён `utils/interactionOverlay.stylex` и его субпут.
+  `backgroundImageOnNeutral` не имел потребителей (только type-тест и перечень
+  вариантов), `pressVars`/`pressConsts` — ни одного; четыре живые армы уже
+  имели классы. Субпут убран из `scripts/sync-exports.js` и `package.json`.
+  StyleX-специфичные проверки каскада (`pressPaintPriority.test.ts`,
+  stateRule-тесты `build-css.test.mjs`) удалены — классовые контракты (active
+  выше hover, tracked выше обеих, coarse-сброс, `@property`, keyframes,
+  единая формула `--_press-paint`) уже пиннит
+  `tailwindStylesheet.source-build.test.mjs`; `build-css.test.mjs` переведён
+  на сжатый `astryx-tailwind.css`. Бюджет правил переснят 2401 → потолок
+  2402: красным он был уже на HEAD из-за `8a3365a03` (Lightbox добавил
+  правило, не сдвинув комментарий) — измерено подстановкой HEAD-версий
+  class-map файлов.
+- `2df8ebecf` заодно вскрыл два чужих дефекта. `containerReveal.source-build`
+  с `4cd790d8b` импортировал удалённый `containerReveal.stylex` и не
+  собирался: legacy-часть (импорт, Babel-компиляция и два матричных
+  сравнения) удалена, три Chromium-теста хука оставлены. И
+  `Selector.test.tsx` — live-region не снимает «Loading» после загрузки —
+  красный и без изменений этого коммита (проверено откатом
+  `selectorClasses.ts`); это отдельный дефект, не входит в 36.
+- Дальше: Tokenizer ×2 (`Tokenizer.tsx`, `TokenizerBottomSheet.tsx`) и
   StyleX-ветки `xstyle.ts`; константы `reducedMotion` — последними, вместе
   с их `stylex.create`-потребителями. После этого plain `.stylex`-модули и
   15 субпутей, build-половина (`packages/build`, `scripts/build-css.mjs`),
