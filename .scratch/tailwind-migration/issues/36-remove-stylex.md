@@ -27,9 +27,30 @@ Parent: `00-epic-stylex-to-tailwind-4`
   path to the imported file». Перевод историй на `@astryxdesign/core/theme`
   повторяется вместе с удалением StyleX-половины сборки. Sandbox остаётся
   на публичном пути (его сборка отдельно не проверялась).
-- Дальше: слайс H — физическое удаление StyleX (оставшиеся `.stylex.ts` и их
-  экспорты, type-only `VarGroup` → локальный тип, AST-066 `dataVars`/defaults,
-  контракт сборки, lockfile), затем перепроверка тикетов 62 и 63.
+- `4cd790d8b`: удалены 6 мёртвых StyleX-модулей (avatarGroupRing,
+  bottomSheetPanelMotion, containerReveal, progressBarFill,
+  selectorPresentation, lab transferListOverrides) и субпуть
+  `./Selector/selectorPresentation.stylex`. `fb3c54a77`: `layerViewportInset`
+  стал plain-объектом, удалён `IconSize`-шим с субпутём. `443cc9dc6`:
+  `touchPresentation`-гард проверяет охват обхода вместо порога литералов.
+  `8a3365a03`: Lightbox on-dark chrome переведён на класс, `lightboxOverrides`
+  удалён.
+- `d62f2993b`: удалён `rowExpansionOverride.stylex.ts`; канал плагинов Table
+  расширен до `AstryxXStyle`, `legacyXstyleProps` поднимает строки-классы
+  (на любую глубину) и сохраняет `stylex.props`-семантику прочих значений;
+  возвращаемый тип — `ReturnType<typeof stylex.props>`. typecheck зелёный,
+  Table+xstyle+focusOutlineProps — 974 passed, a11y-спека expand-слота
+  chromium+webkit 2 passed.
+- Дальше: `focusOutline.stylex` — после `8a3365a03` у него не осталось
+  production-потребителей (только собственный тест, `insetFocusRing`-хелпер
+  и реестр публичных субпутей), значит удаляется вместе с субпутём и
+  тестами. Затем `press.stylex` (матрица coarse×press — самый сложный),
+  `interactionOverlay.stylex`, Tokenizer ×2, `xstyle.ts` StyleX-ветки;
+  константы `reducedMotion` — последними, вместе с их `stylex.create`-
+  потребителями. После этого plain `.stylex`-модули и 15 субпутей,
+  build-половина (`packages/build`, `scripts/build-css.mjs`), `@stylexjs`-deps
+  и lockfile, changeset, повторный перевод историй/sandbox, `pnpm install`
+  и `pnpm build`; затем перепроверка тикетов 62 и 63.
 - Проверки браузера до `73f262e` шли против сборки Storybook от 2026-11-25;
   теперь `pnpm storybook:build` зелёный на текущем дереве.
 - Escape-набор DEC-9 к H предварительно схлопывается: оставшиеся исключения

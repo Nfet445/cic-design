@@ -96,6 +96,20 @@ the path to the imported file». Истории возвращены на
 packages/core/src/utils/xstyle.test.ts packages/core/src/utils/focusOutlineProps.test.ts`
 — 52 файла, 974 теста passed.
 
+## Уборка worktree задачи 36 (2026-11-27)
+
+Три worktree слайса H (`/private/tmp/h-wt-{fr10,sandbox,storybook}`, база
+`12df2665c`) сняты, ветви `ticket/36-h-*` удалены. Незакоммиченные патчи
+сохранены до удаления: `.scratch/tailwind-migration/patches/sandbox-theme-imports.patch`
+(перевод импортов sandbox на `@astryxdesign/core/theme`) и
+`storybook-theme-imports.patch` (49 историй); `.gitignore` прячет `*.patch`,
+поэтому они лежат только в рабочем дереве, не в коммите. Оба станут сырьём для
+повторного перевода историй/sandbox после удаления StyleX-половины сборки:
+сейчас эти импорты валят сборку Storybook, потому что Babel-плагин StyleX
+требует `.stylex`-файл. База — snapshot-коммит `12df2665c`, он не входит
+в `poc/tailwind-layout-primitives`; при необходимости содержимое
+восстанавливается из патчей.
+
 ## Потребители шимов на 2026-11-27
 
 - Storybook: 49 файлов в `apps/storybook/stories` импортируют
