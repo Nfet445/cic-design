@@ -216,9 +216,10 @@ const LAB_ONLY_NAMES = [
  * The bytes each source module puts in what an import of `entry` loads at
  * once: its entry output and the chunks it reaches by static import, built
  * with the size report's code splitting, so a chunk only an `import()` reaches
- * is left out.
+ * is left out. The metafile comes along so a failing test can name the import
+ * chain that brings the module in.
  */
-function eagerBytesOf(entry) {
+function eagerBuildOf(entry) {
   const {metafile} = esbuild.buildSync({
     ...BUILD_OPTIONS,
     entryPoints: [entry],
@@ -252,7 +253,12 @@ function eagerBytesOf(entry) {
       bytes[input] = (bytes[input] ?? 0) + bytesInOutput;
     }
   }
-  return bytes;
+  return {bytes, metafile};
+}
+
+/** The eager bytes of `entry` alone (see `eagerBuildOf`). */
+function eagerBytesOf(entry) {
+  return eagerBuildOf(entry).bytes;
 }
 
 /** The inputs matching `pattern` that put bytes in `bytes`. */
@@ -583,10 +589,17 @@ describe('the swipe modules in bundles (spec:AST-057 FR10)', () => {
     ['Item', `export {Item} from ${JSON.stringify(ITEM)};`],
     ['ListItem', `export {ListItem} from ${JSON.stringify(LIST_ITEM)};`],
   ])('put no byte in what %s alone loads at once', (name, source) => {
-    const bytes = eagerBytesOf(entryWith(`fr10-${name}.ts`, source));
+    const entry = entryWith(`fr10-${name}.ts`, source);
+    const {bytes, metafile} = eagerBuildOf(entry);
     // The row is in the build, so a swipe module would be found if it were.
     expect(bytes[`${path.relative(REPO, ITEM)}.tsx`]).toBeGreaterThan(0);
-    expect(bytesOf(bytes, SWIPE_MODULE)).toEqual([]);
+    const from = path.relative(REPO, entry);
+    expect(
+      bytesOf(bytes, SWIPE_MODULE).map(
+        ([input, size]) =>
+          `${input} ${size} B (via ${importChain(metafile, from, input)})`,
+      ),
+    ).toEqual([]);
   });
 
   it('are in what Item with createSwipe loads at once', () => {
