@@ -6,6 +6,21 @@ Wave: 9
 Ticket: 36
 Parent: `00-epic-stylex-to-tailwind-4`
 
+## Frontier
+
+Обновлено 2026-11-27. Журнал слайсов ниже; текущее положение — только здесь.
+
+- Сделано: слайсы A–G, C steps 1–5, D (`useContainerReveal`, заливка
+  ProgressBar), Swipe/Item (`5d712bbb8`); docsite-половина закрыта тикетами
+  74 и 75.
+- Дальше: слайс H — физическое удаление StyleX (оставшиеся `.stylex.ts` и их
+  экспорты, escape-набор DEC-9, AST-066 `dataVars`/defaults, контракт сборки и
+  историческая проверка 0.7.0), затем перепроверка тикетов 62 и 63.
+- Блокеры: FR10-страховка `scripts/touch-support-bundle.test.mjs` красная на
+  `Item` и `ListItem` — `utils/pressFeedback.ts` → `motion/reducedMotion.ts` →
+  `motion/animator.ts`; владелец — press-слой, чинить до вливания ветки.
+  Браузерная проверка `ItemSwipeActions` ждёт пересборки Storybook.
+
 ## What
 
 Remove `@stylexjs/*` from core, lab, charts and richtext, retire the StyleX half of `packages/build` and `scripts/build-css.mjs`, and decide `astryx.css` under OQ1.

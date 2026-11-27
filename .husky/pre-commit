@@ -1,3 +1,12 @@
 pnpm exec lint-staged
 pnpm check:repo
 node scripts/pre-commit-checks.mjs
+
+# A migration slice is about ten files. More than twenty paths left outside
+# the commit usually means another slice's work is riding along, and the next
+# baseline, review snapshot or commit can no longer be isolated. This is a
+# notice, not a block.
+remaining=$(( $(git diff --name-only | wc -l) + $(git ls-files --others --exclude-standard | wc -l) ))
+if [ "$remaining" -gt 20 ]; then
+  echo "pre-commit: $remaining paths stay uncommitted — commit or stash them before starting the next change."
+fi

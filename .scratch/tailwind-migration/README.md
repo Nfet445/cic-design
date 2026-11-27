@@ -22,6 +22,10 @@ ready for review, and a pull request that breaks one is not merged.
 
 - One ticket, one subagent (`worker`), one branch, one pull request, one
   changeset. Never two writers in one working tree.
+- A slice closes with a commit before the next slice starts. A tree that
+  carries several slices' uncommitted files makes the next baseline, review
+  snapshot and commit non-isolatable; commit the slice as soon as its checks
+  pass, even while the ticket itself stays open.
 - Parallel work is allowed only when the tickets touch disjoint files, and even
   then each writer gets its own worktree.
 - Wave order is the map's order. A ticket starts only when everything in its
