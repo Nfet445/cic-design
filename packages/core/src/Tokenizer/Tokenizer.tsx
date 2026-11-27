@@ -42,7 +42,6 @@ import React, {
   type Ref,
   type RefObject,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {BaseTypeaheadFocusContext} from '../Typeahead/BaseTypeaheadFocusContext';
 import {
   BusyIndicatorLaneProvider,
@@ -106,6 +105,9 @@ import {
   tokenizerGroupedTrackFadeEndClassName,
   tokenizerGroupedTrackFadeStartClassName,
   tokenizerIdleSpinnerClassName,
+  tokenizerInputAtMaxClassName,
+  tokenizerInputCompactClassName,
+  tokenizerInputInGroupClassName,
   tokenizerLayerClassName,
   tokenizerFieldSizeClassName,
   tokenizerFixedHeightClassName,
@@ -442,79 +444,11 @@ type TokenizerAcceptedProps<T extends SearchableItem> = Omit<
 // because the input's reserve is derived from the same value.
 const END_LANE_INSET = 'var(--spacing-2)';
 /**
- * Where a grouped strip's edge fade turns opaque, and how far focus scrolling
- * keeps a focused control from a faded edge. The fade is transparent across
- * the strip's focus-ring bleed, so a faded edge never paints into the row
- * padding.
+ * The input's own states — at the selection limit or truncated, compact after
+ * tokens, and the grouped row's in-flow input — are class arms in
+ * `tokenizerClasses.ts`. They reach the input through `BaseTypeahead`'s
+ * `inputXStyle`, which resolves an `AstryxXStyle`.
  */
-const INPUT_TEXT_INSET = `calc(var(--spacing-2) - var(--spacing-1) + 1px)`;
-// The content width an empty, focused input has beyond its inset, so its
-// caret has room to draw.
-const INPUT_CARET_ROOM = '2px';
-
-// The input's own states stay here. They reach the input through
-// `BaseTypeahead`'s `inputXStyle`, which takes StyleX values only, so no class
-// can carry them until that seam takes an `AstryxXStyle`.
-const styles = stylex.create({
-  inputAtMax: {
-    width: 0,
-    minWidth: 0,
-    flex: '0 0 0',
-    padding: 0,
-    opacity: 0,
-    position: 'absolute',
-  },
-  inputCompact: {
-    position: 'relative',
-    boxSizing: 'border-box',
-    zIndex: 0,
-    // The input follows the last token in flow, so a focused empty input's
-    // caret sits where typed text will start. Empty, it takes only that inset
-    // from the row, and only while focused and editable: blurred or read-only
-    // (a disabled field with a disabledMessage stays focusable), it claims no
-    // room at all, not even the column gap, so it never grows the field a
-    // blank row. Typing restores the full editing width, which may wrap.
-    minWidth: {
-      default: '40px',
-      ':placeholder-shown:is(:not(:focus), :read-only)': 0,
-      // In a field with no spare room on the row, a zero-width content box
-      // hides the caret.
-      ':placeholder-shown:focus:not(:read-only)': `calc(${INPUT_TEXT_INSET} + ${INPUT_CARET_ROOM})`,
-    },
-    flex: {
-      default: '1 1 40px',
-      ':placeholder-shown': '1 1 0px',
-    },
-    width: 0,
-    marginInlineStart: {
-      default: 0,
-      ':placeholder-shown:is(:not(:focus), :read-only)': `calc(-1 * var(--spacing-1))`,
-    },
-    // Gives the caret room back to the row, so the field keeps its width and
-    // the input does not wrap.
-    marginInlineEnd: {
-      default: 0,
-      ':placeholder-shown:focus:not(:read-only)': `calc(-1 * ${INPUT_CARET_ROOM})`,
-    },
-    // Restore normal text inset when input follows tokens, since the
-    // wrapper padding is reduced for border concentricity.
-    paddingInlineStart: {
-      default: INPUT_TEXT_INSET,
-      ':placeholder-shown:is(:not(:focus), :read-only)': 0,
-    },
-    // wrapperWithTokens already keeps the in-flow input short of the lane.
-    paddingInlineEnd: 0,
-  },
-  inGroupInput: {
-    // Always in flow after the last token. The empty-query hit surface of
-    // inputCompact keeps a wrapping field from growing a blank row; a grouped
-    // row cannot wrap, and its in-flow lane needs no reserve.
-    minWidth: '40px',
-    flex: '1 1 40px',
-    width: 0,
-    paddingInlineStart: `calc(var(--spacing-2) - var(--spacing-1) + 1px)`,
-  },
-});
 
 // =============================================================================
 // Component
@@ -1670,9 +1604,9 @@ export function Tokenizer<T extends SearchableItem>({
   // is the element sitting in the group's flex row, so the content inside the
   // popover keeps its standalone radius.
   const isInGroupRow = inputGroup != null && !isLayerMode;
-  const compactInputStyle = isInGroupRow
-    ? styles.inGroupInput
-    : styles.inputCompact;
+  const compactInputClassName = isInGroupRow
+    ? tokenizerInputInGroupClassName
+    : tokenizerInputCompactClassName;
 
   const wrapperContent = (
     <div
@@ -1830,9 +1764,9 @@ export function Tokenizer<T extends SearchableItem>({
                   size={size}
                   inputXStyle={
                     isAtMax || isTruncated
-                      ? styles.inputAtMax
+                      ? tokenizerInputAtMaxClassName
                       : value.length > 0
-                        ? compactInputStyle
+                        ? compactInputClassName
                         : undefined
                   }
                   // With tokens, wrapperWithTokens reserves the lane for every row.

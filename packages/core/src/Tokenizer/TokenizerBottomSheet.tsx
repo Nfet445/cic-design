@@ -36,7 +36,6 @@ import {
   type RefObject,
 } from 'react';
 import {flushSync} from 'react-dom';
-import * as stylex from '@stylexjs/stylex';
 import {BottomSheet} from '../BottomSheet/BottomSheet';
 import {Button} from '../Button/Button';
 import {EmptyState} from '../EmptyState/EmptyState';
@@ -65,7 +64,9 @@ import {
   tokenizerSheetCreateRowClassName,
   tokenizerSheetEmptyClassName,
   tokenizerSheetEmptyHostClassName,
+  tokenizerSheetFooterActionClassName,
   tokenizerSheetFooterClassName,
+  tokenizerSheetIndicatorDisabledClassName,
   tokenizerSheetListClassName,
   tokenizerSheetPendingClassName,
   tokenizerSheetRowClassName,
@@ -73,6 +74,7 @@ import {
   tokenizerSheetRowItemClassName,
   tokenizerSheetRowLabelClassName,
   tokenizerSheetRowsClassName,
+  tokenizerSheetSearchFieldClassName,
   tokenizerSheetSearchRowClassName,
 } from './tokenizerClasses';
 import {
@@ -94,34 +96,6 @@ export const LIST_RENDER_BATCH_SIZE = 50;
 const EMPTY_RESULTS: never[] = [];
 /** Distance from the list's end at which the next batch renders. */
 const LIST_LOAD_MORE_THRESHOLD_PX = 200;
-
-const styles = stylex.create({
-  // These three keep StyleX: each shares its element with a box that owns the
-  // property in a way a class here cannot settle. PanelSearchInput's field and
-  // CheckboxIndicator's border are unlayered and would win; Button's own
-  // `grow`/`basis-auto` sits in the same layer, where the sheet's order — not
-  // this row's intent — would decide.
-  // A dropdown panel is already a bordered box, so its search field has no
-  // border. The sheet is not, so its field takes the shared input box at the
-  // `lg` height.
-  searchField: {
-    minHeight: 'var(--size-element-lg)',
-    paddingBlock: 'var(--spacing-1)',
-  },
-  // An aria-disabled row gets no system disabled paint in forced colors;
-  // GrayText is the platform's disabled affordance there. The default repeats
-  // the indicator's disabled border, since StyleX merges per property.
-  indicatorDisabled: {
-    borderColor: {
-      default: 'var(--color-border)',
-      '@media (forced-colors: active)': 'GrayText',
-    },
-  },
-  footerAction: {
-    flexGrow: 1,
-    flexBasis: 0,
-  },
-});
 
 export interface TokenizerBottomSheetProps<T extends SearchableItem> {
   /** Whether the sheet is open. */
@@ -771,7 +745,7 @@ function TokenizerSheetContent<T extends SearchableItem>({
           value={query}
           onValueChange={handleQueryChange}
           hasInputBox
-          fieldXstyle={styles.searchField}
+          fieldXstyle={tokenizerSheetSearchFieldClassName}
         />
       </div>
       {/* The sheet's own content area is already a group named by the
@@ -957,7 +931,9 @@ function TokenizerSheetContent<T extends SearchableItem>({
                       size="md"
                       isDisabled={rowDisabled}
                       xstyle={
-                        rowDisabled ? styles.indicatorDisabled : undefined
+                        rowDisabled
+                          ? tokenizerSheetIndicatorDisabledClassName
+                          : undefined
                       }
                     />
                   </button>
@@ -983,7 +959,7 @@ function TokenizerSheetContent<T extends SearchableItem>({
           }
           ref={clearAllRef}
           onClick={() => setIsClearConfirmationOpen(true)}
-          xstyle={styles.footerAction}
+          xstyle={tokenizerSheetFooterActionClassName}
         />
         <Button
           label={t('@astryx.tokenizer.save')}
@@ -998,7 +974,7 @@ function TokenizerSheetContent<T extends SearchableItem>({
               : undefined
           }
           onClick={handleSave}
-          xstyle={styles.footerAction}
+          xstyle={tokenizerSheetFooterActionClassName}
         />
       </div>
       {isClearConfirmationOpen && (

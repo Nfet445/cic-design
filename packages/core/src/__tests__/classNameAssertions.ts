@@ -186,9 +186,9 @@ export const STYLEX_GZIP_BUDGETS: Record<
   core: {
     stylexGzipBaseline: 42_331,
     commit: 'f35022021',
-    gzipBudget: 49_146,
+    gzipBudget: 49_436,
     reason:
-      'the scoped container reveal utility adds 393 B gzip to the Tailwind sheet while removing 689 B from the legacy sheet; the ProgressBar fill moves in as one scoped utility, which together with the fill atomics leaving the legacy sheet is a net −244 B gzip across both',
+      'the scoped container reveal utility adds 393 B gzip to the Tailwind sheet while removing 689 B from the legacy sheet; the ProgressBar fill moves in as one scoped utility, which together with the fill atomics leaving the legacy sheet is a net −244 B gzip across both; the tokenizer input states then move from the component-local stylex.create into class text, whose doubled arms cost 372 B gzip in the Tailwind sheet while nothing leaves the legacy package sheet, which only ever carried the theme and data-token modules',
   },
   lab: {stylexGzipBaseline: 12_514, commit: 'f35022021'},
   charts: {

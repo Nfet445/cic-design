@@ -4,20 +4,88 @@
  * @file tokenizerClasses.ts
  * @input A tokenizer's size, presentation, disabled state and grouped scroll
  *   state
- * @output Utility class names for the field's size floor, the token row and
- *   its insets, the start icon, the end lane,
- *   the grouped track and its edge fades, the expanded layer and the bottom
- *   sheet's field, trigger and placeholder
+ * @output Utility class names for the field's size floor, the input's own
+ *   compact and at-max states, the token row and its insets, the start icon,
+ *   the end lane, the grouped track and its edge fades, the expanded layer and
+ *   the bottom sheet's field, trigger, placeholder, disabled indicator and
+ *   footer actions
  * @position Style primitives; scanned by the Tailwind build
  *
- * The input's own compact and at-max states stay on StyleX (`Tokenizer.tsx`):
- * they reach the input through `BaseTypeahead`'s `inputXStyle` prop, which
- * takes StyleX values only. They face the same tie against
- * `typeaheadInputClassName`'s own `flex` and `min-w` utilities inside the
- * layer, where the sheet's order — not the state — would decide.
+ * The input states reach the input through `BaseTypeahead`'s `inputXStyle`,
+ * which resolves any `AstryxXStyle`, classes included. They compete with
+ * `typeaheadInputClassName`'s own `flex-1`, `min-w-[60px]` and `p-0` in the
+ * same layer, where equal-specificity arms would be settled by the sheet's
+ * order rather than by the state — so each arm carries `[&&]`, one class
+ * above the base utility whatever order the sheet emits.
  */
 
 import {tw} from '../utils/tw';
+
+/**
+ * The input at the selection limit or on a truncated row: it holds no room at
+ * all and lets the tokens take the row. The doubled class raises every arm
+ * over `typeaheadInputClassName`'s `flex-1`, `min-w-[60px]` and `p-0`, which
+ * sit in the same layer.
+ */
+export const tokenizerInputAtMaxClassName = tw(
+  '[&&]:[width:0]',
+  '[&&]:[min-width:0]',
+  '[&&]:[flex:0_0_0]',
+  '[&&]:[padding:0]',
+  '[&&]:[opacity:0]',
+  '[&&]:[position:absolute]',
+);
+
+/**
+ * The input's compact state, after tokens: it follows the last token in flow,
+ * so a focused empty input's caret sits where typed text will start.
+ *
+ * Empty, it takes only its text inset from the row, and only while focused and
+ * editable: blurred or read-only (a disabled field with a disabledMessage
+ * stays focusable), it claims no room at all, not even the column gap, so it
+ * never grows the field a blank row. Typing restores the full editing width,
+ * which may wrap. In a field with no spare room on the row, a zero-width
+ * content box hides the caret, so the focused arm keeps the inset and a
+ * caret's room (`+ 1px` inset and `+ 3px` caret, both against the row bleed).
+ * The end margin gives that room back to the row, so the field keeps its width
+ * and the input does not wrap. Each arm carries `[&&]`: `typeaheadInputClassName`
+ * sets `flex-1`, `min-w-[60px]` and `p-0` in the same layer, and an
+ * equal-specificity arm would be settled by the sheet's order, not the state.
+ */
+export const tokenizerInputCompactClassName = tw(
+  '[&&]:relative',
+  '[&&]:box-border',
+  '[&&]:z-0',
+  '[&&]:[width:0]',
+  '[&&]:min-w-[40px]',
+  '[&&]:[&:placeholder-shown:is(:not(:focus),:read-only)]:min-w-0',
+  '[&&]:[&:placeholder-shown:focus:not(:read-only)]:min-w-[calc(var(--spacing-2)_-_var(--spacing-1)_+_3px)]',
+  '[&&]:grow',
+  '[&&]:shrink',
+  '[&&]:basis-[40px]',
+  '[&&]:[&:placeholder-shown]:basis-0',
+  '[&&]:ms-0',
+  '[&&]:[&:placeholder-shown:is(:not(:focus),:read-only)]:ms-[calc(-1_*_var(--spacing-1))]',
+  '[&&]:me-0',
+  '[&&]:[&:placeholder-shown:focus:not(:read-only)]:me-[-2px]',
+  '[&&]:ps-[calc(var(--spacing-2)_-_var(--spacing-1)_+_1px)]',
+  '[&&]:[&:placeholder-shown:is(:not(:focus),:read-only)]:ps-0',
+  '[&&]:pe-0',
+);
+
+/**
+ * The grouped row's input: always in flow after the last token, so it keeps
+ * the text inset and a width floor for typing. A grouped row cannot wrap, and
+ * its in-flow lane needs no reserve.
+ */
+export const tokenizerInputInGroupClassName = tw(
+  '[&&]:[min-width:40px]',
+  '[&&]:grow',
+  '[&&]:shrink',
+  '[&&]:basis-[40px]',
+  '[&&]:[width:0]',
+  '[&&]:ps-[calc(var(--spacing-2)_-_var(--spacing-1)_+_1px)]',
+);
 
 /** The field's size floor, the same one the shared input box takes. */
 export const tokenizerFieldSizeClassName: Record<'sm' | 'md' | 'lg', string> = {
@@ -250,6 +318,32 @@ export const tokenizerSheetBodyClassName = tw(
 // The sheet has no dedicated close button; it keeps the gesture, the scrim and
 // Escape, and the footer's Done.
 export const tokenizerSheetSearchRowClassName = 'pb-2';
+
+/**
+ * The sheet's search field takes the shared input box at the `lg` height. The
+ * box already owns its block inset, so the field adds the height alone: a
+ * second padding here would compete with the box's, and the sheet order would
+ * decide.
+ */
+export const tokenizerSheetSearchFieldClassName =
+  'min-h-[var(--size-element-lg)]';
+
+/**
+ * An `aria-disabled` row gets no system disabled paint in forced colors, so
+ * GrayText is the platform's disabled affordance there. The indicator's own
+ * border colour is a utility in the same layer, so the doubled class raises
+ * the forced-colors arm above it whatever order the sheet emits.
+ */
+export const tokenizerSheetIndicatorDisabledClassName =
+  'forced-colors:[&&]:border-[color:GrayText]';
+
+/**
+ * The footer's actions share the row equally, whatever their labels. Button's
+ * own `basis-auto` is a single-class utility in the same layer and prints
+ * after `basis-0`, so the doubled class carries the basis, not the sheet
+ * order.
+ */
+export const tokenizerSheetFooterActionClassName = '[&&]:grow [&&]:basis-0';
 
 /** The scrolling list, and the stable-order rows inside it. */
 export const tokenizerSheetListClassName =

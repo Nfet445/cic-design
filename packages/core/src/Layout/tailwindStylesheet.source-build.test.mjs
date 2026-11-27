@@ -823,6 +823,9 @@ import {
   tokenizerGroupedTrackFadeEndClassName,
   tokenizerGroupedTrackFadeStartClassName,
   tokenizerIdleSpinnerClassName,
+  tokenizerInputAtMaxClassName,
+  tokenizerInputCompactClassName,
+  tokenizerInputInGroupClassName,
   tokenizerLayerClassName,
   tokenizerOverflowTextClassName,
   tokenizerSheetBodyClassName,
@@ -832,7 +835,9 @@ import {
   tokenizerSheetEmptyHostClassName,
   tokenizerSheetFieldClassName,
   tokenizerSheetFieldDisabledClassName,
+  tokenizerSheetFooterActionClassName,
   tokenizerSheetFooterClassName,
+  tokenizerSheetIndicatorDisabledClassName,
   tokenizerSheetListClassName,
   tokenizerSheetPendingClassName,
   tokenizerSheetRowClassName,
@@ -840,6 +845,7 @@ import {
   tokenizerSheetRowItemClassName,
   tokenizerSheetRowLabelClassName,
   tokenizerSheetRowsClassName,
+  tokenizerSheetSearchFieldClassName,
   tokenizerSheetSearchRowClassName,
   tokenizerSheetTokenDisabledClassName,
   tokenizerSheetTriggerClassName,
@@ -4050,6 +4056,11 @@ function familyClassNames() {
   // trigger and placeholder in both disabled states.
   add(tokenizerTokenClassName);
   add(tokenizerSheetTokenDisabledClassName);
+  // The input's own states ride on `BaseTypeahead`'s input, so each arm must
+  // outrank `typeaheadInputClassName`'s `flex-1`, `min-w-[60px]` and `p-0`.
+  add(tokenizerInputAtMaxClassName);
+  add(tokenizerInputCompactClassName);
+  add(tokenizerInputInGroupClassName);
   for (const size of ['sm', 'md', 'lg']) {
     add(tokenizerFieldSizeClassName[size]);
   }
@@ -4077,6 +4088,7 @@ function familyClassNames() {
   add(tokenizerSheetFieldClassName(false));
   add(tokenizerSheetFieldClassName(true));
   add(tokenizerSheetFieldDisabledClassName);
+  add(tokenizerSheetIndicatorDisabledClassName);
   add(tokenizerSheetTriggerClassName);
   add(tokenizerSheetTriggerWithTokensClassName);
   add(tokenizerSheetTriggerPlaceholderClassName);
@@ -4084,6 +4096,7 @@ function familyClassNames() {
   // The sheet's content column, its scrolling list and rows, the create row,
   // the footer and the empty and pending hosts.
   add(tokenizerSheetBodyClassName);
+  add(tokenizerSheetSearchFieldClassName);
   add(tokenizerSheetSearchRowClassName);
   add(tokenizerSheetListClassName);
   add(tokenizerSheetRowsClassName);
@@ -4094,6 +4107,7 @@ function familyClassNames() {
   add(tokenizerSheetCreateRowClassName);
   add(tokenizerSheetCreateLabelClassName);
   add(tokenizerSheetFooterClassName);
+  add(tokenizerSheetFooterActionClassName);
   add(tokenizerSheetEmptyHostClassName);
   add(tokenizerSheetEmptyClassName);
   add(tokenizerSheetPendingClassName);
@@ -4309,7 +4323,53 @@ describe('dist/astryx-tailwind.css declarations', () => {
     // Lightbox's on-dark chrome moved from StyleX to class text (8a3365a03),
     // whose utility adds the next rule: the measurement is 2401, so the
     // exclusive ceiling moves one above it.
-    expect(stylesheet.rules.size).toBeLessThan(2402);
+    // The tokenizer's input-state arms, the sheet's search field and the
+    // footer's shared actions add three selector entries — the doubled arms
+    // collapse into the sheet's one nested `&&` selector — so the measurement
+    // is 2404 and the exclusive ceiling moves one above it.
+    expect(stylesheet.rules.size).toBeLessThan(2405);
+  });
+
+  it('raises the tokenizer input states over the shared input box they ride on', () => {
+    // `typeaheadInputClassName` sets `flex-1`, `min-w-[60px]` and `p-0` in the
+    // same layer. An arm of equal specificity would be settled by the sheet
+    // order, not by the input's state, so every arm carries the doubled class
+    // — (0,2,0) against the base utility's (0,1,0).
+    for (const arm of [
+      ...tokenizerInputAtMaxClassName.split(' '),
+      ...tokenizerInputCompactClassName.split(' '),
+      ...tokenizerInputInGroupClassName.split(' '),
+    ]) {
+      expect(stylesheet.blockOf(arm), arm).toContain('&&{');
+    }
+    // The placeholder arms keep their pseudo-class inside the doubled class.
+    expect(stylesheet.blockOf('[&&]:[&:placeholder-shown]:basis-0')).toBe(
+      '&&{&:placeholder-shown{flex-basis:0;}}',
+    );
+  });
+
+  it('lets the sheet indicator’s forced-colors border outrank its own border utility', () => {
+    // The indicator paints its border with a utility in the same layer; the
+    // doubled class makes the GrayText arm (0,2,0) beat it (0,1,0) in forced
+    // colors, whatever order the sheet prints the two in.
+    expect(stylesheet.blockOf(tokenizerSheetIndicatorDisabledClassName)).toBe(
+      '@media(forced-colors:active){&&{border-color:GrayText;}}',
+    );
+    expect(stylesheet.ruleFor('border-[color:var(--color-border)]')).toBe(
+      'border-color:var(--color-border);',
+    );
+  });
+
+  it('sizes the sheet search field and shares the footer actions', () => {
+    expect(stylesheet.ruleFor(tokenizerSheetSearchFieldClassName)).toBe(
+      'min-height:var(--size-element-lg);',
+    );
+    // Button's root sets `basis-auto` in the same layer, and the sheet prints
+    // it after `basis-0`; the doubled class wins on specificity instead.
+    for (const arm of tokenizerSheetFooterActionClassName.split(' ')) {
+      expect(stylesheet.blockOf(arm), arm).toContain('&&{');
+    }
+    expect(stylesheet.ruleFor('basis-auto')).toBe('flex-basis:auto;');
   });
 
   it('stacks AvatarGroupOverflow paint over a shared neutral image', () => {

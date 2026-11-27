@@ -34,7 +34,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {
   Tokenizer,
   type TokenizerChange,
@@ -43,10 +42,11 @@ import {
 import {Token} from '../Token/Token';
 import {__resetLiveRegionsForTest} from '../hooks/useAnnounce';
 import {__resetDevWarnings} from '../utils/devWarning';
-import {colorVars} from '../theme/tokens.stylex';
 import {expectClassSet} from '../__tests__/classNameAssertions';
 import {
   tokenizerSheetFieldDisabledClassName,
+  tokenizerSheetIndicatorDisabledClassName,
+  tokenizerSheetSearchFieldClassName,
   tokenizerSheetTokenDisabledClassName,
   tokenizerSheetTriggerPlaceholderClassName,
   tokenizerSheetTriggerPlaceholderDisabledClassName,
@@ -2135,21 +2135,8 @@ describe('Tokenizer sheet presentation (single-sheet touch flow)', () => {
     expect(spy).not.toHaveBeenCalled();
     expect(row).toHaveAttribute('aria-checked', 'false');
     // In forced colors its indicator border takes GrayText (AST-085 FR6).
-    const indicatorClasses = stylex
-      .props(
-        stylex.create({
-          indicatorBorder: {
-            borderColor: {
-              default: colorVars['--color-border'],
-              '@media (forced-colors: active)': 'GrayText',
-            },
-          },
-        }).indicatorBorder,
-      )
-      .className!.split(' ')
-      .filter(name => !name.includes('__'));
     const indicator = row.querySelector('.astryx-checkbox-indicator')!;
-    for (const name of indicatorClasses) {
+    for (const name of tokenizerSheetIndicatorDisabledClassName.split(' ')) {
       expect(indicator).toHaveClass(name);
     }
     // The checked row still toggles, making room (FR23).
@@ -3242,7 +3229,6 @@ describe('Tokenizer sheet draft, Save and dismissal (FR18, FR23, FR24, FR26, FR2
   it('draws the search field as the shared input box at the lg input height above the 44px rows — the input border with its forced-colors branch, accent on focus, element radius, surface — unlike the borderless panel field the dropdowns share (FR18)', () => {
     const atoms = (className: string | undefined) =>
       (className ?? '').split(' ').filter(name => !name.includes('__'));
-    const touchHeight = stylex.create({touch: {minHeight: 44}});
     render(<Harness />);
     fireEvent.click(openTrigger());
     const input = screen.getByLabelText('Search Tags');
@@ -3253,9 +3239,11 @@ describe('Tokenizer sheet draft, Save and dismissal (FR18, FR23, FR24, FR26, FR2
       expect(field).toHaveClass(name);
     }
     expect(field).toHaveClass('w-full');
-    for (const name of atoms(stylex.props(touchHeight.touch).className)) {
-      expect(field).not.toHaveClass(name);
+    for (const name of tokenizerSheetSearchFieldClassName.split(' ')) {
+      expect(field).toHaveClass(name);
     }
+    // The row's 44px touch height is a row's, not the field's.
+    expect(field).not.toHaveClass('min-h-11');
   });
 
   it('keeps Clear all and Save pinned while searching, while pending and with an empty query (FR18)', async () => {
