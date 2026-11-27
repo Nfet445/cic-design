@@ -30,7 +30,7 @@ Both tables below are generated: `node scripts/migration-map.mjs --write`.
 | 6    | Navigation: links, rows, tabs, side nav, top nav                                                          | 18–21, 44, 48–50                   | 8 done          |
 | 7    | Overlays: portals, layers, `::backdrop`, anchored placement — and `family:action-groups`                  | 07, 22–25, 41                      | 6 done          |
 | 8    | Data surfaces: `family:data-tables` (record first), charts, richtext, lab                                 | 26–30, 37, 42, 46, 47              | 9 done          |
-| 9    | Themes, consumer surfaces, deprecation, removal of StyleX                                                 | 31–36, 38, 45, 51–53, 58–67, 74–76 | 21 done, 3 open |
+| 9    | Themes, consumer surfaces, deprecation, removal of StyleX                                                 | 31–36, 38, 45, 51–53, 58–67, 74–76 | 22 done, 2 open |
 | 10   | The last interaction paint, and the modules that only exist to outrank a layer utility                    | 54–57                              | 4 done          |
 
 ## Tickets
@@ -69,7 +69,7 @@ Both tables below are generated: `node scripts/migration-map.mjs --write`.
 | 29  | `29-charts-and-richtext`            | 8    | —                                | 17         | done   |
 | 30  | `30-lab`                            | 8    | —                                | 22,29      | done   |
 | 31  | `31-themes`                         | 9    | —                                | 6          | done   |
-| 32  | `32-cli-docs-and-templates`         | 9    | —                                | 31         | open   |
+| 32  | `32-cli-docs-and-templates`         | 9    | —                                | 31         | done   |
 | 33  | `33-storybook-and-vibe-tests`       | 9    | —                                | 31         | done   |
 | 34  | `34-swizzle-and-render-pipeline`    | 9    | —                                | 32         | done   |
 | 35  | `35-deprecate-stylex-subpaths`      | 9    | —                                | 31,32      | done   |

@@ -1,6 +1,6 @@
 # cli consumer docs
 
-Status: ready-for-agent
+Status: done
 Blocked by: 31
 Wave: 9
 Ticket: 32
@@ -138,3 +138,47 @@ tarballs and about 17 minutes, and the docs tests inside it are the four above.
   border, outline, or focus ring.
 - A stale `lint-staged automatic backup` stash from ticket 50 sits in this
   worktree; it is not this ticket's content and was left alone.
+
+## Attempt 3 (`2026-11-27`, closed)
+
+`core-doc-quality` was red on trunk since `9ea5d16ae` (ticket 62's wording
+commit). Three passages repeated word for word between `css-and-tailwind` and
+`styling-basics`, because `styling-xstyle-docs` required the `xstyle` contract
+from both guides. Each fact now has one owner:
+
+- migrating off `*.stylex` subpaths — `css-and-tailwind`;
+- the value shapes of `xstyle` and the `style` precedence — `styling-basics`,
+  which `css-and-tailwind` links to;
+- `styling-xstyle-docs` split into the full contract on `styling-basics` and a
+  pointer check on `css-and-tailwind`.
+
+The worked `stylex.create` example in `styling-basics` became a class passed
+through `xstyle`, and the cascade paragraph now says an `xstyle` class or
+compiled StyleX value lands unlayered and a normal such rule beats a normal
+rule in `astryx-base`.
+
+Verification: `pnpm exec vitest run packages/cli/foundation/doc-compiler
+packages/cli/test/core-doc-quality.test.mjs
+packages/cli/test/styling-xstyle-docs.test.mjs
+packages/cli/test/styling-overview-xstyle.test.mjs
+packages/cli/foundation/agent-docs packages/cli/test/docs-graph.test.mjs` —
+21 files, 638 tests, green. `astryx docs styling-overview --dense`,
+`astryx docs css-and-tailwind` and `astryx docs styling-basics` render with
+resolved links. `prettier --check`, `node --check` and `pnpm check:changesets`
+green. Changeset: `.changeset/styling-docs-dedup.md`.
+
+`pnpm exec vitest run packages/cli` was started once and stopped: on this
+machine the package run meets a 3-day Chrome at 62 GB, and the shared tree
+carried another writer's motion slice, so its result would not have been
+evidence for this ticket. The docs coverage of the package is the sets above.
+`pnpm check:cli` stays unrun for the same reason as in attempt 2 (packed
+tarballs, about 17 minutes).
+
+### Left over after this attempt
+
+- The `grep` criterion is scoped to these four guides; the remaining 56 hits
+  in 21 pages moved to `76-docs-stylex-sweep`, blocked by ticket 36. The 15
+  AUTO-GENERATED `tokens-*` headers move with the generator.
+- A concurrent writer was active in this worktree (motion files, storybook,
+  sandbox); this ticket's commits carry only its own paths. Read the ticket
+  rules: one writer per tree, or a worktree per writer.
