@@ -15,10 +15,10 @@
  * holds it equal to the marked set:
  *
  *  - A file paints a press when its StyleX carries an `':active` key, a
- *    `[data-astryx-press` arm, or composes `interactionOverlayStyles`; in the
- *    class era, when it composes a press paint an owner module exports. The
- *    names are read off those modules, so a new press class is covered the
- *    moment its owner exports it — nobody edits this test to add a component.
+ *    `[data-astryx-press` arm, or composes a press paint an owner module
+ *    exports (the overlay's alpha arm included). The names are read off those
+ *    modules, so a new press class is covered the moment its owner exports it
+ *    — nobody edits this test to add a component.
  *  - A file is marked when it calls `usePressFeedback(`.
  *  - A file whose press arms are read off an ancestor scope marker
  *    (`stylex.when.ancestor(':active', someScope)`, the way an indicator
@@ -36,12 +36,11 @@ import {describe, expect, it} from 'vitest';
 const SRC = path.resolve(__dirname, '..');
 
 /**
- * The utility and its class-era twin, the press attribute's owner module (the
- * selector a themed press uses), the list row's class text and the controller
- * define the model; they are not surfaces.
+ * The class-era overlay, the press attribute's owner module (the selector a
+ * themed press uses), the list row's class text and the controller define the
+ * model; they are not surfaces.
  */
 const MODEL_FILES = new Set([
-  'utils/interactionOverlay.stylex.ts',
   'utils/interactionOverlayClasses.ts',
   'privateAttributes/press.ts',
   'privateAttributes/pressClasses.ts',
@@ -102,7 +101,7 @@ const PRESS_PAINT = new RegExp(
 );
 
 const PRESS_ARM = new RegExp(
-  `':active|'(?::is\\()?\\[data-astryx-press=|interactionOverlayStyles\\.|interactionOverlayPressedAlphaClassName|indicatorPressPaintStyles\\.|rowPressPaintStyles\\.|${PRESS_PAINT.source}`,
+  `':active|'(?::is\\()?\\[data-astryx-press=|interactionOverlayPressedAlphaClassName|indicatorPressPaintStyles\\.|rowPressPaintStyles\\.|${PRESS_PAINT.source}`,
 );
 function hasPressArm(text: string): boolean {
   // Importing or re-exporting the shared alpha recipe does not apply it.

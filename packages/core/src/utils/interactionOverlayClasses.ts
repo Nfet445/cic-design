@@ -5,12 +5,10 @@
  * @input The theme's overlay colours, the registered `--astryx-press-alpha`
  *   strength and `astryxPressRelease` keyframes from `tailwind/astryx.input.css`
  * @output The class arms of the system's hover and press overlay — the image
- *   one, beside `interactionOverlayStyles.backgroundImage`, the two colour ones,
- *   beside `backgroundColor` and `pressedBackgroundColor`, and the touch press
- *   strength/release arm, beside `pressedAlpha`
+ *   one, the two colour ones, and the touch press strength/release arm
  * @position Published from `@astryxdesign/core/utils` for a composer that draws
- *   the overlay on its own surface without StyleX; the Tailwind build scans it
- *   for class names
+ *   the overlay on its own surface; the Tailwind build scans it for class
+ *   names
  *
  * SYNC: When modified, update:
  * - /packages/core/src/Layout/tailwindStylesheet.source-build.test.mjs
@@ -20,9 +18,8 @@
  * The press arrives as the `data-astryx-press` attribute the controller writes
  * (`on` while the press is held, `fading` through the release); its strength
  * `--astryx-press-alpha` and release animation belong to
- * `interactionOverlayPressedAlphaClassName` (and `interactionOverlayStyles.pressedAlpha`
- * for StyleX callers), and the paint arms read `--_press-paint-image` with a
- * full-strength fallback when composed alone.
+ * `interactionOverlayPressedAlphaClassName`, and the paint arms read
+ * `--_press-paint-image` with a full-strength fallback when composed alone.
  */
 
 import {tw} from './tw';

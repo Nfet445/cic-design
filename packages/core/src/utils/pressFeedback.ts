@@ -9,11 +9,10 @@
  * @output PRESSABLE_ATTRIBUTE, PRESSED_ATTRIBUTE, pressableProps,
  *   pressFadeMs, installPressFeedback, cancelPress and installBoxHold
  * @position The DOM half of the touch press model. usePressFeedback installs
- *   it; interactionOverlayClasses.ts and the StyleX adapter declare its CSS.
+ *   it; utils/interactionOverlayClasses.ts declares its CSS.
  *
  * SYNC: When modified, update pressGesture.ts, hooks/usePressFeedback.ts,
- * hooks/usePressFeedback.doc.mjs, utils/interactionOverlay.stylex.ts and
- * pressFeedback.test.ts.
+ * hooks/usePressFeedback.doc.mjs and pressFeedback.test.ts.
  */
 
 // One delegated controller per document writes `data-astryx-press` on the

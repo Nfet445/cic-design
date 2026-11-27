@@ -4306,7 +4306,10 @@ describe('dist/astryx-tailwind.css declarations', () => {
     // one rule above the new measurement; the old StyleX sheet lost the same
     // fill's atomics (30 495 B raw, 5 835 B gzip there to 26 427 B / 5 277 B),
     // a net −244 B gzip across the two sheets.
-    expect(stylesheet.rules.size).toBeLessThan(2401);
+    // Lightbox's on-dark chrome moved from StyleX to class text (8a3365a03),
+    // whose utility adds the next rule: the measurement is 2401, so the
+    // exclusive ceiling moves one above it.
+    expect(stylesheet.rules.size).toBeLessThan(2402);
   });
 
   it('stacks AvatarGroupOverflow paint over a shared neutral image', () => {

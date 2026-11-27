@@ -3,18 +3,15 @@
 /**
  * @file publicStyleXNamespaces.test.ts
  * @input Every `.stylex` subpath that @astryxdesign/core exports
- * @output Every public style namespace has a CSS value type for each property,
- *   and each one fits the use it supports: a component's `xstyle`, or
- *   `stylex.props` for a namespace that sets only custom properties or a value
- *   outside StyleX's CSS types. The type check is the proof: `pnpm typecheck`
- *   compiles this file. The runtime test keeps the checked list equal to the
- *   exported subpaths and their style namespaces.
- * @position Type test over the public StyleX exports of packages/core
+ * @output Asserts the public `.stylex` subpaths hold no `stylex.create`
+ *   namespace: the remaining ones export variables, constants, a marker or
+ *   class builders. The runtime test keeps the checked list equal to the
+ *   exported subpaths.
+ * @position Guard over the public StyleX exports of packages/core
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import type * as stylex from '@stylexjs/stylex';
 import {describe, expect, expectTypeOf, it} from 'vitest';
 import * as layerAnimations from '@astryxdesign/core/Layer/layerAnimations.stylex';
 import * as layerTextReset from '@astryxdesign/core/Layer/layerTextReset.stylex';
@@ -27,52 +24,6 @@ import * as stackItem from '@astryxdesign/core/Stack/stackItem.stylex';
 import * as text from '@astryxdesign/core/Text/text.stylex';
 import * as dataTokens from '@astryxdesign/core/theme/dataTokens.stylex';
 import * as tokens from '@astryxdesign/core/theme/tokens.stylex';
-import * as interactionOverlay from '@astryxdesign/core/utils/interactionOverlay.stylex';
-
-type StyleNamespaces = {
-  interactionOverlayStyles: typeof interactionOverlay.interactionOverlayStyles;
-};
-
-/** A dynamic style is checked by the style its function returns. */
-type StyleOf<Value> = Value extends (...args: never[]) => infer Result
-  ? Result extends readonly [infer Style, ...unknown[]]
-    ? Style
-    : Result
-  : Value;
-
-/**
- * The properties of a style whose value type is `unknown`. StyleX infers
- * `unknown` for a property whose conditions are all attribute selectors.
- */
-type UnknownValueProperties<Style> = {
-  [Property in keyof Style]: Style[Property] extends {_value: infer Value}
-    ? unknown extends Value
-      ? Property
-      : never
-    : never;
-}[keyof Style];
-
-type KeysWithUnknownValues<Namespace> = {
-  [Key in keyof Namespace]: UnknownValueProperties<StyleOf<Namespace[Key]>>;
-}[keyof Namespace];
-
-/** The keys of a namespace whose style does not fit `Target`. */
-type KeysNotFitting<Namespace, Target> = {
-  [Key in keyof Namespace]: StyleOf<Namespace[Key]> extends Target
-    ? never
-    : Key;
-}[keyof Namespace];
-
-/** One argument of `stylex.props`, as its declaration types it. */
-type StylexPropsArgument = stylex.StyleXArray<
-  | null
-  | undefined
-  | boolean
-  | stylex.CompiledStyles
-  | Readonly<[stylex.CompiledStyles, stylex.InlineStyles]>
->;
-
-type NoKeys<Namespaces> = {[Name in keyof Namespaces]: never};
 
 /**
  * The exported `.stylex` subpaths, each with the exports that `stylex.create`
@@ -91,7 +42,6 @@ const styleNamespacesBySubpath = {
   './Text/text.stylex': [],
   './theme/dataTokens.stylex': [],
   './theme/tokens.stylex': [],
-  './utils/interactionOverlay.stylex': ['interactionOverlayStyles'],
 } as const;
 
 const modulesBySubpath: Readonly<
@@ -108,7 +58,6 @@ const modulesBySubpath: Readonly<
   './Text/text.stylex': text,
   './theme/dataTokens.stylex': dataTokens,
   './theme/tokens.stylex': tokens,
-  './utils/interactionOverlay.stylex': interactionOverlay,
 };
 
 function isCompiledStyle(value: unknown): boolean {
@@ -137,8 +86,8 @@ function isStyleNamespace(value: unknown): boolean {
   );
 }
 
-describe('public StyleX namespaces', () => {
-  it('cover every exported .stylex subpath and style namespace', () => {
+describe('public .stylex subpaths', () => {
+  it('cover every exported .stylex subpath and carry no style namespace', () => {
     const packageJson = JSON.parse(
       fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'),
     ) as {exports: Record<string, unknown>};
@@ -163,37 +112,6 @@ describe('public StyleX namespaces', () => {
         ].sort(),
       });
     }
-
-    type CheckedNames = keyof StyleNamespaces;
-    type ListedNames =
-      (typeof styleNamespacesBySubpath)[keyof typeof styleNamespacesBySubpath][number];
-    expectTypeOf<CheckedNames>().toEqualTypeOf<ListedNames>();
-  });
-
-  it('give every property a CSS value type', () => {
-    expectTypeOf<{
-      [Name in keyof StyleNamespaces]: KeysWithUnknownValues<
-        StyleNamespaces[Name]
-      >;
-    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
-  });
-
-  it('fit the xstyle prop of a component', () => {
-    expectTypeOf<{
-      [Name in keyof StyleNamespaces]: KeysNotFitting<
-        StyleNamespaces[Name],
-        stylex.StyleXStyles
-      >;
-    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
-  });
-
-  it('fit stylex.props', () => {
-    expectTypeOf<{
-      [Name in keyof StyleNamespaces]: KeysNotFitting<
-        StyleNamespaces[Name],
-        StylexPropsArgument
-      >;
-    }>().toEqualTypeOf<NoKeys<StyleNamespaces>>();
   });
 
   it('build styles that fit their use', () => {

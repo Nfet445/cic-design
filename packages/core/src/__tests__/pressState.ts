@@ -18,7 +18,8 @@
  * (`.x:active`) or off an ancestor scope marker (`.x:where(.marker:active *)`).
  *
  * The touch arms are asserted the same way: the paint reads the press's
- * strength (`--astryx-press-alpha`, see utils/interactionOverlay.stylex.ts)
+ * strength (`--astryx-press-alpha`, see
+ * utils/interactionOverlayClasses.ts `interactionOverlayPressedAlphaClassName`)
  * and the element the controller writes to runs the release animation on the
  * machine's own clock; a list row's compositor layer
  * (privateAttributes/pressClasses.ts `rowPressLayerClassName`) runs its own

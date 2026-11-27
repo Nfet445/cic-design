@@ -155,11 +155,6 @@ const STATIC_EXPORTS = {
     types: './dist/Text/text.stylex.d.ts',
     default: './dist/Text/text.stylex.js',
   },
-  './utils/interactionOverlay.stylex': {
-    source: './src/utils/interactionOverlay.stylex.ts',
-    types: './dist/utils/interactionOverlay.stylex.d.ts',
-    default: './dist/utils/interactionOverlay.stylex.js',
-  },
   './docs.mjs': './docs.mjs',
   './groups.doc.mjs': './groups.doc.mjs',
   // Rich authoring catalogs keep their existing JSON paths. Generated string

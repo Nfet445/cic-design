@@ -139,7 +139,7 @@ function appendPseudoToSelectorList(selector: string, pseudo: string): string {
 }
 
 /**
- * The touch press model (utils/interactionOverlay.stylex.ts, pressFeedback.ts).
+ * The touch press model (utils/pressFeedback.ts, utils/interactionOverlayClasses.ts).
  * A mouse keeps `:active`. Under a coarse primary pointer, the press
  * controller marks a press it believes. A finger then paints no press on the
  * touch or through a scroll.

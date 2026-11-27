@@ -37,7 +37,7 @@ describe('classesOf', () => {
         element(
           'astryx-button',
           'py-[var(--spacing-2)]',
-          'interactionOverlay__interactionOverlayStyles.background',
+          'interactionOverlay__interactionOverlayBackgroundImageClassName',
         ),
       ),
     ).toEqual(['astryx-button', 'py-[var(--spacing-2)]']);

@@ -23,7 +23,7 @@ import {describe, expect, it} from 'vitest';
 
 /**
  * StyleX prints a debug name beside each atomic class in development, e.g.
- * `interactionOverlay__interactionOverlayStyles.background`. It names the
+ * `interactionOverlay__interactionOverlayBackgroundImageClassName`. It names the
  * source of a style, not a class the element asked for, so it never counts as
  * styling.
  */

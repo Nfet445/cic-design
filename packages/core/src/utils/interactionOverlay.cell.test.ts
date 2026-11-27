@@ -31,9 +31,9 @@ it('resolves, without a theme, to the clock the controller checks the release at
 });
 
 it('keeps the row layer out of the Card bundle', () => {
-  // The shared overlay reaches nearly every component (`.stylex` modules
-  // are side effects in core's package.json), so whatever it imports does
-  // too. esbuild runs in its own process: it needs a native TextEncoder.
+  // Card carries its own class map, and the shared overlay's class text
+  // reaches a component that composes it; the row layer must reach neither.
+  // esbuild runs in its own process: it needs a native TextEncoder.
   const script = [
     "import {build} from 'esbuild';",
     'const result = await build({',
@@ -48,9 +48,9 @@ it('keeps the row layer out of the Card bundle', () => {
     ['--input-type=module', '-e', script],
     {cwd: resolve(__dirname, '../../../..'), encoding: 'utf8'},
   );
-  // The shared overlay reaches the Card…
-  expect(bundle).toContain('astryx-press-alpha');
-  // …and brings none of the row layer's constants.
+  // The bundle carries Card's own class map…
+  expect(bundle).toContain('astryx-card');
+  // …and none of the row layer's constants.
   expect(bundle).not.toContain(rowPressLayerClassName);
 });
 

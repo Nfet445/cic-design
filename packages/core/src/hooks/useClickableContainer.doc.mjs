@@ -100,7 +100,7 @@ export const docs = {
       {
         guidance: true,
         description:
-          'For a pressable surface without Card chrome, such as a quoted message that jumps on press, compose it yourself: this hook on the surface; `usePressFeedback()` and `interactionOverlayStyles.backgroundColor` (from `@astryxdesign/core/utils`) on the same element for the hover tint and touch press; a native `<button>` (or an `<a>` for a destination) inside `VisuallyHidden` as the named control and interactiveRef; and `focusOutlineWithinClassName` (from `@astryxdesign/core/utils`) in `className` on the surface for the shared focus ring, the one ClickableCard draws. The `Core/Hooks/useClickableContainer` story has the full recipe.',
+          'For a pressable surface without Card chrome, such as a quoted message that jumps on press, compose it yourself: this hook on the surface; `usePressFeedback()` with `interactionOverlayBackgroundImageClassName` and `interactionOverlayPressedAlphaClassName` (from `@astryxdesign/core/utils`) in `className` on the same element for the hover tint and touch press; a native `<button>` (or an `<a>` for a destination) inside `VisuallyHidden` as the named control and interactiveRef; and `focusOutlineWithinClassName` (from `@astryxdesign/core/utils`) in `className` on the surface for the shared focus ring, the one ClickableCard draws. The `Core/Hooks/useClickableContainer` story has the full recipe.',
       },
       {
         guidance: false,
@@ -156,7 +156,7 @@ export const docsDense = {
       {
         guidance: true,
         description:
-          'Pressable surface w/o Card chrome (e.g. quoted message jumping on press): this hook on surface; usePressFeedback() + interactionOverlayStyles.backgroundColor on same element; native <button> (or <a> for destination) inside VisuallyHidden as named control + interactiveRef; focusOutlineWithinClassName from @astryxdesign/core/utils in className on surface for shared focus ring (the one ClickableCard draws). Full recipe: Core/Hooks/useClickableContainer story.',
+          'Pressable surface w/o Card chrome (e.g. quoted message jumping on press): this hook on surface; usePressFeedback() + interactionOverlayBackgroundImageClassName and interactionOverlayPressedAlphaClassName in className on same element; native <button> (or <a> for destination) inside VisuallyHidden as named control + interactiveRef; focusOutlineWithinClassName from @astryxdesign/core/utils in className on surface for shared focus ring (the one ClickableCard draws). Full recipe: Core/Hooks/useClickableContainer story.',
       },
       {
         guidance: false,

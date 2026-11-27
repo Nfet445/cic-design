@@ -116,7 +116,7 @@ function complexSelectorTriggerChromeClassName({
       : tw(
           '[transform:scale(1)]',
           // A mouse press; under a coarse pointer the touch press model writes
-          // `data-astryx-press` instead (see interactionOverlay.stylex.ts).
+          // `data-astryx-press` instead (see interactionOverlayClasses.ts).
           '[&:active:not(:has([aria-expanded=true]))]:pointer-fine:[transform:scale(0.98)]',
           '[&[data-astryx-press=on]:not(:has([aria-expanded=true]))]:[transform:scale(0.98)]',
         ),

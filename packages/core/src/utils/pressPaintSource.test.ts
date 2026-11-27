@@ -3,7 +3,7 @@
 /**
  * @file pressPaintSource.test.ts
  * @input The core source tree
- * @output Only the StyleX and Tailwind overlay adapters publish the same paint formula
+ * @output Only the Tailwind overlay adapter publishes the paint formula
  * @position Guards the one-source rule for the press paint: a copied
  *   `color-mix` across files is where a component quietly stops responding to
  *   the theme while the rest keep working. Components paint
@@ -16,9 +16,8 @@ import {describe, expect, it} from 'vitest';
 
 const SRC = join(__dirname, '..');
 const FORMULA =
-  /color-mix\(\s*in[\s_]+srgb,\s*(?:\$\{colorVars\['--color-overlay-pressed'\]\}|var\(--color-overlay-pressed\))[\s_]*calc\(/g;
+  /color-mix\(\s*in[\s_]+srgb,\s*var\(--color-overlay-pressed\)[\s_]*calc\(/g;
 
-const STYLE_X_ADAPTER = 'utils/interactionOverlay.stylex.ts';
 const CLASS_ADAPTER = 'utils/interactionOverlayClasses.ts';
 const PAINT =
   'color-mix(insrgb,var(--color-overlay-pressed)calc(var(--astryx-press-alpha)*100%),transparent)';
@@ -40,8 +39,8 @@ function* sourceFiles(dir: string): Generator<string> {
   }
 }
 
-describe('the touch press paint adapters', () => {
-  it('publish one equivalent formula each and leave all other code to read it', () => {
+describe('the touch press paint adapter', () => {
+  it('publishes the formula once and leaves all other code to read it', () => {
     const publishers = new Map<string, string[]>();
     for (const file of sourceFiles(SRC)) {
       const code = readFileSync(file, 'utf8')
@@ -55,17 +54,11 @@ describe('the touch press paint adapters', () => {
         publishers.set(relative(SRC, file).split('\\').join('/'), formulas);
       }
     }
-    expect([...publishers.keys()].sort()).toEqual(
-      [STYLE_X_ADAPTER, CLASS_ADAPTER].sort(),
-    );
+    expect([...publishers.keys()]).toEqual([CLASS_ADAPTER]);
     for (const formulas of publishers.values()) {
-      expect(
-        formulas.map(formula =>
-          formula
-            .replace('${PRESS_ALPHA}', 'var(--astryx-press-alpha)')
-            .replace(/[\s_]/g, ''),
-        ),
-      ).toEqual([PAINT]);
+      expect(formulas.map(formula => formula.replace(/[\s_]/g, ''))).toEqual([
+        PAINT,
+      ]);
     }
   });
 });

@@ -128,13 +128,10 @@ export {xstyleProps} from './xstyle';
 export type {AstryxXStyle, XStyleProps} from './xstyle';
 
 // The touch press model's one composable: the shared hover and pressed overlay
-// styles, which carry the press's strength, its release and its paint. A local
-// pressable spreads the result of the `usePressFeedback` hook on the element
-// that paints and composes one of these on it; the controller, its attributes
+// as class arms, which carry the press's strength, its release and its paint.
+// A local pressable spreads the result of the `usePressFeedback` hook on the
+// element that paints and composes these on it; the controller, its attributes
 // and its clocks are internals.
-export {interactionOverlayStyles} from './interactionOverlay.stylex';
-// The same overlay as a class arm, for a surface that paints its own press
-// without StyleX.
 export {
   interactionOverlayBackgroundImageClassName,
   interactionOverlayPressedAlphaClassName,

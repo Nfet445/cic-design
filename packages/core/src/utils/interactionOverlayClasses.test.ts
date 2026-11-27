@@ -3,9 +3,9 @@
 /**
  * @file interactionOverlayClasses.test.ts
  * @input The colour arms of the shared overlay class map
- * @output Asserts each colour arm keeps the hover and press arms its StyleX
- *   twin (interactionOverlay.stylex.ts) declares: the pointer guards, the
- *   coarse-pointer drop, and the two press arms that yield to the image
+ * @output Asserts each colour arm keeps the hover and press arms the overlay
+ *   declares: the pointer guards, the coarse-pointer drop, and the two press
+ *   arms that yield to the image
  * @position Beside utils/interactionOverlayClasses.ts; the stylesheet test
  *   (Layout/tailwindStylesheet.source-build.test.mjs) asserts the built rules
  */
