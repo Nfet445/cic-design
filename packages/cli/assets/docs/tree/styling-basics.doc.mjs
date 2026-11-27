@@ -150,11 +150,11 @@ const panelWidth = '20rem';
       content: [
         {
           type: 'prose',
-          text: 'If you import an Astryx `*.stylex` subpath, migrate to an equivalent class exported from `@astryxdesign/core` where available, or write your own CSS class. If you used `truncationTooltipStyles.content` from `@astryxdesign/core/Text/text.stylex` for tooltip content in an earlier version, replace it with `truncationTooltipContentClassName` from `@astryxdesign/core`. Token subpaths publish CSS custom-property references rather than classes. Use `@astryxdesign/core/theme/tokens` for general tokens and `@astryxdesign/core/theme/dataTokens` for `dataVars`, or read the same `var(--…)` names from CSS. Pass a class to `className` or `xstyle`, or pass a `React.CSSProperties` object to `xstyle`.',
+          text: 'See {@link generic:css-and-tailwind} for which class to use instead of an Astryx `*.stylex` import. It also lists the token subpaths that publish `var(--…)` references rather than classes.',
         },
         {
           type: 'prose',
-          text: 'In the planned breaking release, the remaining Astryx `*.stylex` subpaths will be removed and `xstyle` will narrow to classes and style objects. The StyleX Babel plugin will no longer be needed for Astryx. Until that removal is complete, the existing StyleX compatibility still applies. Your own StyleX code continues to work and still needs its normal compiler setup.',
+          text: 'Astryx will remove the remaining `*.stylex` subpaths and narrow `xstyle` to classes and style objects in the next breaking release, so you will no longer need the StyleX Babel plugin for Astryx.',
         },
       ],
     },
@@ -168,19 +168,14 @@ const panelWidth = '20rem';
         {
           type: 'code',
           lang: 'tsx',
-          label: 'A StyleX override',
-          code: `import * as stylex from '@stylexjs/stylex';
-import {Card} from '@astryxdesign/core';
+          label: 'A class through xstyle',
+          code: `import {Card} from '@astryxdesign/core';
 
-const overrides = stylex.create({
-  tight: {padding: 'var(--spacing-6)'},
-});
-
-<Card xstyle={overrides.tight}>...</Card>`,
+<Card xstyle="rounded-[var(--radius-element)] bg-surface p-6">...</Card>`,
         },
         {
           type: 'prose',
-          text: 'Classes from `xstyle` and `className` follow the CSS cascade, including layer order, specificity, and stylesheet order. An inline style overrides normal class declarations, but `!important` rules can take precedence.',
+          text: 'Classes from `xstyle` and `className` follow the CSS cascade, including layer order, specificity, and stylesheet order. For a class or compiled StyleX value passed through `xstyle`, a normal unlayered rule overrides a normal rule in `astryx-base`. An inline style overrides normal class declarations, but `!important` rules can take precedence.',
         },
       ],
     },

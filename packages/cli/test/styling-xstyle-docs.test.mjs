@@ -17,8 +17,8 @@ describe('xstyle documentation', () => {
     expect(guidance).toContain('`!important` rules can take precedence');
   });
 
-  it.each([basics, css])('$name describes the supported overrides', doc => {
-    const text = JSON.stringify(doc);
+  it('describes the full override contract in styling-basics', () => {
+    const text = JSON.stringify(basics);
     expect(text).toContain('string');
     expect(text).toContain('React.CSSProperties');
     expect(text).toContain('StyleXStyles');
@@ -32,5 +32,13 @@ describe('xstyle documentation', () => {
     expect(text).not.toMatch(/mixed or nested lists containing StyleX/i);
     expect(text).not.toContain('avoid those combinations');
     expect(text).not.toContain('one release');
+  });
+
+  it('points from css-and-tailwind to the full override contract', () => {
+    const guidance = css.sections
+      .flatMap(section => section.content)
+      .find(entry => entry.type === 'prose' && entry.text.includes('StyleXStyles'));
+    expect(guidance?.text).toContain('{@link generic:styling-basics}');
+    expect(JSON.stringify(css)).not.toContain('one release');
   });
 });

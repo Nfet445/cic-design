@@ -170,7 +170,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: '`xstyle` accepts a class name string, a `React.CSSProperties` object, a `StyleXStyles` value, or a list. A list, including a nested list, shaped like `[compiled StyleX, inline object]` or `[compiled StyleX, compiled StyleX, inline object]` is indistinguishable from a dynamic StyleX tuple and uses legacy StyleX semantics. `style` takes priority over inline values from `xstyle`; {@link generic:styling-basics} covers the CSS cascade.',
+          text: '`xstyle` also accepts a `StyleXStyles` value or a list. `style` takes priority over an inline value from `xstyle`. See {@link generic:styling-basics} for all supported value shapes.',
         },
         {
           type: 'prose',
