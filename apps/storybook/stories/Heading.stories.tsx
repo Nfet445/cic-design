@@ -4,7 +4,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import * as stylex from '@stylexjs/stylex';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
-import {spacingVars} from '@astryxdesign/core/theme';
+import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 
 const auditStyles = stylex.create({
   column: {

@@ -11,7 +11,7 @@ import {
   radiusVars,
   shadowVars,
   spacingVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const PEOPLE = {
   ada: {

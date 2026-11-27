@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import * as stylex from '@stylexjs/stylex';
-import {colorVars, radiusVars} from '@astryxdesign/core/theme';
+import {colorVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {ResizeHandle, useResizable} from '@astryxdesign/core/Resizable';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {

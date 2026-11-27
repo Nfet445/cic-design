@@ -32,7 +32,11 @@ import {
   radiusDefaults,
   textSizeDefaults,
 } from '@astryxdesign/core/theme';
-import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  typographyVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 // =============================================================================
 // Sample Data

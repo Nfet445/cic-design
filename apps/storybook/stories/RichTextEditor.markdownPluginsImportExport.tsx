@@ -21,7 +21,7 @@ import {
   radiusVars,
   spacingVars,
   typographyVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {
   createMarkdownPlugin,
   type MarkdownExtensionNode,

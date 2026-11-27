@@ -19,7 +19,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
-import {spacingVars} from '@astryxdesign/core/theme';
+import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 
 const meta: Meta<typeof Popover> = {
   title: 'Core/Popover',

@@ -7,7 +7,11 @@ import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
 import {VStack} from '@astryxdesign/core/Layout';
-import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  typographyVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   pageWrapper: {

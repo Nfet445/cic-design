@@ -63,7 +63,7 @@ import {
   focusVars,
   radiusVars,
   spacingVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {useLexicalComposerContext} from '@lexical/react/LexicalComposerContext';
 import {useLexicalEditable} from '@lexical/react/useLexicalEditable';
 import {useLexicalNodeSelection} from '@lexical/react/useLexicalNodeSelection';

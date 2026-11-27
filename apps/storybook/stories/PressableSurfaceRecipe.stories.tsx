@@ -19,7 +19,7 @@ import {
   colorVars,
   radiusVars,
   spacingVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 /**
  * A pressable surface without Card chrome: the recipe for a surface that owns

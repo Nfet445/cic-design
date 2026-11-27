@@ -25,7 +25,7 @@ import {pixel, proportional} from '@astryxdesign/core/Table';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Theme} from '@astryxdesign/core';
-import {colorVars} from '@astryxdesign/core/theme';
+import {colorVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 import {ListInput, type ListInputColumn} from '@astryxdesign/lab';
 const storyStyles = stylex.create({

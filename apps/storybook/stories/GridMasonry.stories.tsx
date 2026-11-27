@@ -7,7 +7,11 @@ import {Section} from '@astryxdesign/core/Section';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
 import {MediaTheme} from '@astryxdesign/core/theme';
-import {colorVars, spacingVars, radiusVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  radiusVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {SAMPLE_IMAGES} from './assets/samples/samples';
 
 const meta: Meta = {

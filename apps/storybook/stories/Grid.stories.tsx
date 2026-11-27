@@ -10,7 +10,11 @@ import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
 import {Tokenizer} from '@astryxdesign/core/Tokenizer';
 import type {SearchableItem} from '@astryxdesign/core/Typeahead';
-import {colorVars, spacingVars, radiusVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  radiusVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   container: {

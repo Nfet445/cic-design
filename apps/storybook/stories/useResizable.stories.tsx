@@ -3,7 +3,11 @@
 import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import type {Meta, StoryObj} from '@storybook/react';
 import * as stylex from '@stylexjs/stylex';
-import {colorVars, radiusVars, spacingVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  radiusVars,
+  spacingVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {useResizable, ResizeHandle} from '@astryxdesign/core/Resizable';
 import {percent, pixel} from '@astryxdesign/core/Resizable/utils';
 import {Layout, LayoutContent, LayoutPanel} from '@astryxdesign/core/Layout';

@@ -12,7 +12,11 @@ import {
   LayoutPanel,
 } from '@astryxdesign/core/Layout';
 import {Button} from '@astryxdesign/core/Button';
-import {colorVars, spacingVars, typographyVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  typographyVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   surfaceWrapper: {

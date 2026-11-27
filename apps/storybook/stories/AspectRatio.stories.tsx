@@ -7,7 +7,11 @@ import {Grid} from '@astryxdesign/core/Grid';
 import {HStack} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
-import {colorVars, spacingVars, radiusVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  spacingVars,
+  radiusVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {SAMPLE_IMAGES} from './assets/samples/samples';
 
 const GALLERY_IMAGES = [

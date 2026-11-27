@@ -7,7 +7,11 @@ import {expect, fireEvent, userEvent, waitFor, within} from 'storybook/test';
 import {Button, Card, Stack, Text} from '@astryxdesign/core';
 import {Theme, defineTheme, useTheme} from '@astryxdesign/core/theme';
 import {dataVars} from '@astryxdesign/core/theme/dataTokens';
-import {colorVars, radiusVars, spacingVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  radiusVars,
+  spacingVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {Heading} from '@astryxdesign/core/Text';
 
 const meta: Meta = {

@@ -43,7 +43,7 @@ import {
   colorVars,
   spacingVars,
   typeScaleVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {
   RichTextEditor,
   RichTextView,

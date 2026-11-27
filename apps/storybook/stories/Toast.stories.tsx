@@ -19,7 +19,11 @@ import {Dialog} from '@astryxdesign/core/Dialog';
 import {BottomSheet} from '@astryxdesign/core/BottomSheet';
 import {Drawer} from '@astryxdesign/core/Drawer';
 import {Text} from '@astryxdesign/core/Text';
-import {colorVars, radiusVars, spacingVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  radiusVars,
+  spacingVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   narrowLayoutReference: {

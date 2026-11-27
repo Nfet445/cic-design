@@ -22,7 +22,11 @@ import {usePopover} from '@astryxdesign/core/Popover';
 import {Button} from '@astryxdesign/core/Button';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
-import {colorVars, radiusVars, spacingVars} from '@astryxdesign/core/theme';
+import {
+  colorVars,
+  radiusVars,
+  spacingVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const meta: Meta = {
   title: 'Core/Hooks/useCombobox',

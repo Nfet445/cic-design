@@ -6,7 +6,7 @@ import {useState} from 'react';
 import {useContainerReveal} from '@astryxdesign/core/hooks';
 import {Button} from '@astryxdesign/core/Button';
 import {mergeProps} from '@astryxdesign/core/utils';
-import {colorVars} from '@astryxdesign/core/theme';
+import {colorVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {TrashIcon, PencilIcon} from '@heroicons/react/24/outline';
 
 const styles = stylex.create({

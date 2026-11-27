@@ -6,7 +6,10 @@ import * as stylex from '@stylexjs/stylex';
 import {Avatar} from '@astryxdesign/core/Avatar';
 import {AvatarStatusDot} from '@astryxdesign/core/Avatar';
 import {Theme, defineTheme} from '@astryxdesign/core/theme';
-import {spacingVars, typographyVars} from '@astryxdesign/core/theme';
+import {
+  spacingVars,
+  typographyVars,
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {CheckIcon, ClockIcon, XMarkIcon} from '@heroicons/react/24/solid';
 
 const styles = stylex.create({

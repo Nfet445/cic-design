@@ -8,7 +8,7 @@ import {
   spacingVars,
   radiusVars,
   typographyVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 
 const styles = stylex.create({
   box: {

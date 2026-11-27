@@ -14,7 +14,7 @@ import {
   spacingVars,
   typographyVars,
   radiusVars,
-} from '@astryxdesign/core/theme';
+} from '@astryxdesign/core/theme/tokens.stylex';
 import {SAMPLE_IMAGES} from './assets/samples/samples';
 
 const styles = stylex.create({
