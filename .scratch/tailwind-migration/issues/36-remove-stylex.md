@@ -93,12 +93,25 @@ Parent: `00-epic-stylex-to-tailwind-4`
   «3 results» до прихода текста пустого состояния — тот же класс дефекта, что
   `Selector.test.tsx` (отдельный тикет, не входит в 36). Поэтому коммит
   `c0ecd93bc` прошёл с `SKIP_HEAVY_CHECKS=1` после ручных прогонов.
-- Дальше: StyleX-ветки `xstyle.ts` и сужение `AstryxXStyle`; константы
-  `reducedMotion` — последними, вместе с их `stylex.create`-потребителями.
-  После этого plain `.stylex`-модули и 15 субпутей, build-половина
-  (`packages/build`, `scripts/build-css.mjs`), `@stylexjs`-deps и lockfile,
-  changeset, повторный перевод историй/sandbox, `pnpm install` и `pnpm build`;
-  затем перепроверка тикетов 62 и 63.
+- `dcbb57d69`: удалён `motion/reducedMotion.stylex.ts` — у него не было
+  production-потребителей, обе константы читали только тесты. Тесты
+  переведены на `timing.ts` и экспорты `reducedMotion.ts`, `build-css.test`
+  берёт длительность из `timing.reducedMotionCrossFadeMs`, удалены пять
+  мёртвых `import * as stylex` (TimeInput, TextInput, CheckboxList,
+  DateTimeInput, TouchDateTimeField), комментарии motion/README и
+  selectorClasses больше не ссылаются на модуль. Проверки: 59/59, 11/11,
+  typecheck.
+- Сужение `AstryxXStyle` заблокировано производителями StyleX-значений:
+  73 истории Storybook (72 с `stylex.create`, 68 с `stylex.props`) и 62
+  файла sandbox всё ещё передают `StyleXStyles` в `xstyle`. Порядок
+  исправлен: сначала перевод историй и sandbox на классы/plain-стили и
+  `@astryxdesign/core/theme`; после него StyleX-ветки `xstyle.ts`,
+  `legacyXstyleProps` и `composeXstyle` удаляются, тип сужается. Затем plain
+  `.stylex`-модули и 15 субпутей, build-половина (`packages/build`,
+  `scripts/build-css.mjs`), `@stylexjs`-deps и lockfile, changeset,
+  `pnpm install` и `pnpm build`; затем перепроверка тикетов 62 и 63.
+  `composeXstyle` в Core уже без production-потребителей — удаляется вместе
+  с сужением.
 - Sandbox `motion-lab/proposed/TabList/{Tab,List,Menu}.tsx` (5 вызовов
   `focusOutlineProps`) переводит отдельная сессия cic-design-02; её коммит
   не входит в этот счёт.

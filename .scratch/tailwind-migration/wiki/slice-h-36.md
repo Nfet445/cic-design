@@ -184,6 +184,23 @@ HEAD-версий всех `*Classes.ts` (сканируются только о
 Первые прогоны сравнения «HEAD проходит» были единичной удачей; вывод —
 повторять прогон, прежде чем винить свой дифф.
 
+## `reducedMotion.stylex.ts` оказался мёртвым (2026-11-30, `dcbb57d69`)
+
+Модуль с `defineConsts` (`reducedMotionFadeConsts`, `reducedMotionKeys`) не
+имел production-потребителей: обе константы читали только тесты, а живой код
+давно берёт значения из `motion/uikit/timing.ts`, а ключи пишет литералами.
+Урок из вики («`defineConsts` нельзя заменить plain-объектом, пока живы
+`stylex.create`») больше не сдерживал: `stylex.create`-потребителей у
+констант не осталось. Заодно нашлись пять мёртвых `import * as stylex`
+(TimeInput, TextInput, CheckboxList, DateTimeInput, TouchDateTimeField) —
+`noUnusedLocals` выключен, поэтому typecheck их не видел.
+
+Сужение `AstryxXStyle` пока невозможно: 73 истории Storybook и 62 файла
+sandbox ещё передают `StyleXStyles` в `xstyle`. Порядок работ исправлен:
+сначала эти два производителя, потом удаление StyleX-ветвей `xstyle.ts`
+(`legacyXstyleProps`, `composeXstyle`, `isStyleXValue`, `data-style-src`) и
+сужение типа. `composeXstyle` уже без production-потребителей.
+
 ## Уборка worktree задачи 36 (2026-11-27)
 
 Три worktree слайса H (`/private/tmp/h-wt-{fr10,sandbox,storybook}`, база
