@@ -33,7 +33,6 @@ import {
   useState,
   useTransition,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {BottomSheet} from '../BottomSheet';
 import {Button} from '../Button';
 import {useCalendarConstraints, type ISODateString} from '../Calendar';

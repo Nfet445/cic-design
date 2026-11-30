@@ -22,7 +22,10 @@ import {
   COMPACT_TOUCH_PRESENTATION_QUERY,
   useAdaptivePresentation,
 } from '../hooks/useAdaptivePresentation';
-import {reducedMotionKeys} from '../motion/reducedMotion.stylex';
+import {
+  REDUCED_MOTION_FADE_QUERY,
+  REDUCED_MOTION_INSTANT_QUERY,
+} from '../motion/reducedMotion';
 import {DEFAULT_COMPACT_DEFINITION} from '../theme/themeAdaptations';
 import {Theme, defineTheme} from '../theme';
 import {
@@ -217,40 +220,6 @@ describe('touch presentation', () => {
     expect(IOS_SUPPORTS_QUERY).toBe('(-webkit-touch-callout: none)');
   });
 
-  it('keeps every touch and Reduce Motion key literal in core: no computed StyleX key', () => {
-    // An imported defineConsts at-rule key compiles to a different StyleX
-    // priority than the same literal (6000 vs 3200), which reorders the
-    // cascade; core spells the keys and matches them to the constants.
-    const root = path.resolve(__dirname, '..');
-    const computed: string[] = [];
-    const walk = (dir: string): void => {
-      for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          if (entry.name !== '__tests__' && entry.name !== 'node_modules') {
-            walk(full);
-          }
-        } else if (
-          /\.(ts|tsx)$/.test(entry.name) &&
-          !/\.test\.|\.spec\./.test(entry.name)
-        ) {
-          fs.readFileSync(full, 'utf8')
-            .split('\n')
-            .forEach((line, index) => {
-              if (
-                !/^\s*(\*|\/\/)/.test(line) &&
-                /\[(touchKeys|reducedMotionKeys)\.[a-zA-Z]+\]\s*:/.test(line)
-              ) {
-                computed.push(`${path.relative(root, full)}:${index + 1}`);
-              }
-            });
-        }
-      }
-    };
-    walk(root);
-    expect(computed).toEqual([]);
-  });
-
   it('keeps every quoted at-rule key in core that names the pointer, the touch callout or a compact size, or that is a few characters off a reference spelling, one of the reference spellings', () => {
     // Every quoted string that starts with `@` is read, whatever its at-rule
     // is spelled. Two rules, so no drift depends on which character moved:
@@ -268,8 +237,8 @@ describe('touch presentation', () => {
       `@supports ${IOS_SUPPORTS_QUERY}`,
       '@media (any-pointer: coarse)',
       '@media (pointer: fine)',
-      reducedMotionKeys.fade,
-      reducedMotionKeys.instant,
+      `@media ${REDUCED_MOTION_FADE_QUERY}`,
+      `@media ${REDUCED_MOTION_INSTANT_QUERY}`,
     ]);
     const references = new Set<string>([
       ...pointerKeys,

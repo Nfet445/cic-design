@@ -32,7 +32,6 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {useEntryErrorBehavior} from '../Field/useEntryErrorBehavior';
 import type {EntryErrorBehavior} from '../FormLayout/FormLayoutContext';
 import {

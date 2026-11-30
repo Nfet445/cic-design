@@ -28,7 +28,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import {textInputClassName, textInputHeightClassName} from './textInputClasses';
 import type {TextInputSize} from './textInputClasses';
 

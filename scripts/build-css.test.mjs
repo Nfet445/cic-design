@@ -18,33 +18,17 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ensureCoreBuilt} from '../packages/cli/clients/cli/commands/ensure-core-built.mjs';
+import {timing} from '../packages/core/src/motion/uikit/timing';
 
 /**
- * The Reduce Motion fade, read off its one source: `reducedMotionFadeConsts`
- * in motion/reducedMotion.stylex.ts. A finger's press release under Reduce
- * Motion is no longer than it. The module itself cannot be imported here,
- * since a StyleX source file only runs compiled.
+ * The release's clocks as the sheet writes them: the exit token and its
+ * Reduce Motion bound. A finger's press release under Reduce Motion is no
+ * longer than the timing table's cross-fade.
  */
-async function readReducedFade() {
-  const source = await fs.readFile(
-    path.join(
-      path.dirname(fileURLToPath(import.meta.url)),
-      '../packages/core/src/motion/reducedMotion.stylex.ts',
-    ),
-    'utf8',
-  );
-  const match = source.match(/duration:\s*'([^']+)'/);
-  if (match == null) {
-    throw new Error('reducedMotionFadeConsts.duration not found');
-  }
-  return match[1];
-}
-
-/** The release's clocks as the sheet writes them: the exit token and its Reduce Motion bound. */
 async function releaseClocks() {
   return {
     plain: 'var(--duration-exit)',
-    reduced: `min(var(--duration-exit),${await readReducedFade()})`,
+    reduced: `min(var(--duration-exit),${timing.reducedMotionCrossFadeMs}ms)`,
   };
 }
 

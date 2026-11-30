@@ -16,31 +16,16 @@
  * call site lengthens the fade (DR4). The animator follows the same policy on
  * its own (animator.ts).
  *
- * In StyleX, a transition spells the two keys literally and takes its values
- * from reducedMotion.stylex.ts. A constant used as a computed key compiles to
- * a later priority layer than the literal media key, which would outrank the
- * element's state styles, so the keys stay literal:
+ * A CSS transition spells the two keys literally — in class text as
+ * `[@media_(prefers-reduced-motion:reduce)_and_(pointer:coarse)]` variants —
+ * and takes the timing table's cross-fade for the coarse arm. Computed keys
+ * are avoided so a key never drifts from the queries below; the literal
+ * spellings must match them.
  *
- * ```
- * transitionProperty: {
- *   default: 'opacity, translate',
- *   '@media (prefers-reduced-motion: reduce) and (pointer: coarse)': 'opacity',
- *   '@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))': 'none',
- * },
- * transitionDuration: {
- *   default: '300ms',
- *   '@media (prefers-reduced-motion: reduce) and (pointer: coarse)':
- *     reducedMotionFadeConsts.duration,
- *   '@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))': '0s',
- * },
- * ```
- *
- * The literal StyleX keys must match the queries below. The timing table also
- * supplies the duration cap for a press release, which keeps its exit curve
- * on any pointer.
+ * The timing table also supplies the duration cap for a press release, which
+ * keeps its exit curve on any pointer.
  *
  * SYNC: When modified, update:
- * - /packages/core/src/motion/reducedMotion.stylex.ts
  * - /packages/core/src/motion/reducedMotion.test.ts
  * - /packages/core/src/motion/animator.ts (its Reduced Motion path)
  */

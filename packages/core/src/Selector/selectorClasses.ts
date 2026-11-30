@@ -47,7 +47,7 @@ export const selectorListboxClassName = tw(
   'py-[var(--spacing-1)]',
   'px-[var(--spacing-1)]',
   // Under Reduce Motion the list appears at once on a fine pointer and takes
-  // the shared cross-fade on a coarse one (`reducedMotionFadeConsts`).
+  // the shared 200 ms cross-fade on a coarse one (design:reduced-motion).
   'transition-opacity',
   'duration-[var(--duration-fast)]',
   'ease-[ease]',
