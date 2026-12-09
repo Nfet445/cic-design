@@ -41,7 +41,8 @@ describe('token defaults', () => {
       .join('\n');
     const css = fs.readFileSync(TOKENS_CSS, 'utf8');
     expect(css).toContain(declarations);
-    expect(css.startsWith('/* Astryx token defaults')).toBe(true);
+    expect(css.startsWith('/* Copyright (c) Meta Platforms')).toBe(true);
+    expect(css).toContain('/* Astryx token defaults');
   });
 
   it('declares every default exactly once', () => {

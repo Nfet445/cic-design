@@ -33,13 +33,13 @@ export const SHEETS = [
     name: 'tokens.css',
     source: path.join(THEME, 'tokenVars.ts'),
     banner:
-      'Astryx token defaults — generated from packages/core/src/theme/tokenVars.ts',
+      '/* Copyright (c) Meta Platforms, Inc. and affiliates. */\n/* Astryx token defaults — generated from packages/core/src/theme/tokenVars.ts */',
   },
   {
     name: 'dataTokens.css',
     source: path.join(THEME, 'dataTokenVars.ts'),
     banner:
-      'Astryx data token defaults — generated from packages/core/src/theme/dataTokenVars.ts',
+      '/* Copyright (c) Meta Platforms, Inc. and affiliates. */\n/* Astryx data token defaults — generated from packages/core/src/theme/dataTokenVars.ts */',
   },
 ];
 
@@ -69,7 +69,7 @@ export async function readTokenGroups(source = SHEETS[0].source) {
  * @param banner - The generated-file banner the sheet starts with.
  * @returns The stylesheet text.
  */
-export function renderTokenCss(groups, banner = `/* ${SHEETS[0].banner} */`) {
+export function renderTokenCss(groups, banner = SHEETS[0].banner) {
   const declarations = groups
     .flatMap(group => Object.entries(group.defaults))
     .map(([name, value]) => `  ${name}: ${value};`)
@@ -85,7 +85,7 @@ async function main() {
   for (const sheet of SHEETS) {
     const output = path.join(THEME, sheet.name);
     const groups = await readTokenGroups(sheet.source);
-    const css = renderTokenCss(groups, `/* ${sheet.banner} */`);
+    const css = renderTokenCss(groups, sheet.banner);
     const current = await fs.readFile(output, 'utf8').catch(() => '');
     if (check) {
       if (current !== css) {
