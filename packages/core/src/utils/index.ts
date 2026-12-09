@@ -76,6 +76,7 @@ export {characterCount, firstCharacter, truncateCharacters} from './characters';
 
 export {mergeProps} from './mergeProps';
 export {mergeRefs} from './mergeRefs';
+export {tw} from './tw';
 export {isFocusDetached} from './isFocusDetached';
 export {composeEventHandlers} from './composeEventHandlers';
 export {themeProps, themeDataAttributes} from './themeProps';
@@ -104,17 +105,34 @@ export type {RGBA} from './color';
 
 export {devWarn, devError, warnOnce, formatDevMessage} from './devWarning';
 
-export {rtlStyles} from './rtlStyles';
+export {
+  RTL_MIRROR_CLASS,
+  rtlCenterInlineClassName,
+  rtlCenterInlineBlockOffsetClassName,
+} from './rtlClasses';
 
-// The shared focus ring, exported for @astryxdesign/lab — same reason
-// rtlStyles is: a style that must be identical across packages, not copied.
-export {focusOutlineStyles, focusOutlineProps} from './focusOutline.stylex';
+export {
+  focusOutlineFocusVisibleClassName,
+  focusOutlinePublishVarsClassName,
+  focusOutlineSuppressedClassName,
+  focusOutlineWithinClassName,
+  focusOutlineWithinComboboxClassName,
+  focusOutlineWithinFirstChildClassName,
+  focusOutlineWithinOrPublishedClassName,
+} from './focusOutlineClasses';
 
 export {isImeKeyEvent} from './ime';
 
+// A consumer's `xstyle` override, classified into the two slots an element takes.
+export {xstyleProps} from './xstyle';
+export type {AstryxXStyle, XStyleProps} from './xstyle';
+
 // The touch press model's one composable: the shared hover and pressed overlay
-// styles, which carry the press's strength, its release and its paint. A local
-// pressable spreads the result of the `usePressFeedback` hook on the element
-// that paints and composes one of these on it; the controller, its attributes
+// as class arms, which carry the press's strength, its release and its paint.
+// A local pressable spreads the result of the `usePressFeedback` hook on the
+// element that paints and composes these on it; the controller, its attributes
 // and its clocks are internals.
-export {interactionOverlayStyles} from './interactionOverlay.stylex';
+export {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from './interactionOverlayClasses';

@@ -11,6 +11,9 @@ import {DateRangeInput} from '../DateRangeInput/DateRangeInput';
 import {TimeInput} from '../TimeInput/TimeInput';
 import {FileInput} from '../FileInput/FileInput';
 import type {FieldStatusVariant} from '../FieldStatus/FieldStatus';
+import {expectClassSet} from '../__tests__/classNameAssertions';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
+import {inputStatusIconButtonClassName} from './inputStatusIconClasses';
 
 // Every id referenced by an aria-describedby must resolve to an element in the
 // document (WCAG 1.3.1) — a described-by pointing at a non-rendered node is a
@@ -177,6 +180,28 @@ describe('useInputStatusIcon — no dangling aria-describedby (WCAG 1.3.1)', () 
     );
     const statusButton = screen.getByRole('button', {name: 'Error details'});
     expect(statusButton).toHaveStyle({pointerEvents: 'auto'});
+  });
+
+  it('applies the shared focus ring and 2px offset class on the tooltip status button', () => {
+    render(
+      <TextInput
+        label="Field"
+        value=""
+        onChange={() => {}}
+        status={{type: 'error', message: 'Message'}}
+        statusVariant="tooltip"
+      />,
+    );
+    const statusButton = screen.getByRole('button', {name: 'Error details'});
+    expectClassSet(statusButton, {
+      includes: [
+        ...focusOutlineFocusVisibleClassName.split(' '),
+        ...inputStatusIconButtonClassName.split(' '),
+      ],
+    });
+    expect(statusButton).toHaveClass(
+      '[&[class]]:focus-visible:[outline-offset:2px]',
+    );
   });
 });
 

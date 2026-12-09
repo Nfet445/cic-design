@@ -21,43 +21,61 @@
 import {describe, it, expect, vi, afterEach} from 'vitest';
 import {renderHook, render} from '@testing-library/react';
 import {useContainerReveal} from './useContainerReveal';
-import {TOUCH_QUERY} from '../utils/touchQueries';
+import {mergeProps} from '../utils/mergeProps';
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-/** The media of every injected rule on `className` that sets `property`. */
-function mediaDeclaring(
-  className: string | undefined,
-  property: string,
-): string[] {
-  const classes = (className ?? '')
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(name => `.${name}`);
-  const medias: string[] = [];
-  const walk = (rules: CSSRuleList, media: string | null) => {
-    for (const rule of Array.from(rules)) {
-      if (rule instanceof CSSMediaRule) {
-        walk(rule.cssRules, rule.media.mediaText);
-      } else if (
-        media !== null &&
-        rule instanceof CSSStyleRule &&
-        classes.some(cls => rule.selectorText.startsWith(cls)) &&
-        rule.style.getPropertyValue(property) !== ''
-      ) {
-        medias.push(media);
+describe('useContainerReveal', () => {
+  it('maps all options to explicit recipe classes', () => {
+    const {result} = renderHook(() => useContainerReveal());
+    for (const state of [undefined, 'active', 'inactive'] as const) {
+      const props = result.current.getContainerProps({
+        forceState: state,
+        hoverDelay: 120,
+      });
+      expect(props.className?.split(' ')).toEqual([
+        'astryx-reveal',
+        'astryx-cr-container',
+        ...(state ? [`astryx-cr-${state}`] : []),
+      ]);
+      expect(props.style).toEqual({'--_hover-delay': '120ms'});
+    }
+    for (const inverted of [false, true]) {
+      for (const preserved of [false, true]) {
+        for (const visibility of [undefined, 'shown', 'hidden'] as const) {
+          const props = result.current.getContentRevealProps({
+            isRevealInverted: inverted,
+            isLayoutPreserved: preserved,
+            forceVisibility: visibility,
+          });
+          expect(new Set(props.className?.split(' '))).toEqual(
+            new Set([
+              'astryx-reveal',
+              'astryx-cr-content',
+              ...(inverted ? ['astryx-cr-inverted'] : []),
+              ...(!inverted && !preserved ? ['astryx-cr-collapse'] : []),
+              ...(preserved ? ['astryx-cr-preserved'] : []),
+              ...(visibility ? [`astryx-cr-${visibility}`] : []),
+            ]),
+          );
+        }
       }
     }
-  };
-  for (const sheet of Array.from(document.styleSheets)) {
-    walk(sheet.cssRules, null);
-  }
-  return medias;
-}
+  });
 
-describe('useContainerReveal', () => {
+  it('merges consumer classes and inline styles after returned props', () => {
+    const {result} = renderHook(() => useContainerReveal());
+    const merged = mergeProps(
+      result.current.getContainerProps({hoverDelay: 120}),
+      'consumer',
+      {'--_hover-delay': '25ms', color: 'red'} as React.CSSProperties,
+    );
+    expect(merged.className).toBe('astryx-reveal astryx-cr-container consumer');
+    expect(merged.style).toEqual({'--_hover-delay': '25ms', color: 'red'});
+  });
+
   it('returns spreadable getter props for container and content', () => {
     const {result} = renderHook(() => useContainerReveal());
     const container = result.current.getContainerProps();
@@ -160,34 +178,6 @@ describe('useContainerReveal', () => {
     expect(props.className).not.toBe(
       result.current.getContainerProps({hoverDelay: 120}).className,
     );
-  });
-
-  it('keeps content revealed for a coarse primary pointer only, so a touchscreen laptop used with a mouse still reveals on hover', () => {
-    const {result} = renderHook(() => useContainerReveal());
-    const containers = {
-      auto: result.current.getContainerProps().className,
-      inactive: result.current.getContainerProps({forceState: 'inactive'})
-        .className,
-      active: result.current.getContainerProps({forceState: 'active'})
-        .className,
-    };
-    const touchProperties = [
-      '--_reveal-opacity',
-      '--_reveal-position',
-      '--_reveal-delay',
-      '--_reveal-delay-reduced',
-      '--_fade-delay',
-    ];
-    for (const [state, className] of Object.entries(containers)) {
-      for (const property of touchProperties) {
-        expect(
-          mediaDeclaring(className, property).filter(media =>
-            media.includes('pointer'),
-          ),
-          `${state} ${property}`,
-        ).toEqual([TOUCH_QUERY]);
-      }
-    }
   });
 
   it('ignores container options while disabled', () => {

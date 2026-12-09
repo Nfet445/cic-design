@@ -827,7 +827,7 @@ async function main() {
       measurement.measurementErrors = layers.errors;
       const {chromium} = await import('playwright');
       const {server, origin} = await serve(distDir);
-      const browser = await chromium.launch();
+      const browser = await chromium.launch({args: ['--use-mock-keychain']});
 
       for (const colorScheme of ['light', 'dark']) {
         const mainReading = await readScheme({

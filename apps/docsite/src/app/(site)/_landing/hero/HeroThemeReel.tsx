@@ -576,7 +576,7 @@ export function HeroReelDots() {
         as="span"
         type="supporting"
         aria-live="polite"
-        xstyle={styles.srOnly}>
+        {...stylex.props(styles.srOnly)}>
         {active.label} theme
       </Text>
     </>

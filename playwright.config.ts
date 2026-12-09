@@ -91,7 +91,15 @@ export default defineConfig({
   // `matchMedia` in this Playwright version — both were measured returning
   // false. The specs call `holdMotionStill(page)` instead, which does work.
   projects: [
-    {name: 'chromium', use: {...devices['Desktop Chrome']}},
+    {
+      name: 'chromium',
+      // Without --use-mock-keychain Chromium asks macOS to store the profile
+      // key in the login keychain and shows a system dialog on every run.
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: {args: ['--use-mock-keychain']},
+      },
+    },
     {
       name: 'webkit',
       testMatch: [...WEBKIT_A11Y_SPEC_GLOBS],

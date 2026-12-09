@@ -30,7 +30,7 @@ beforeAll(async () => {
     'utf8',
   );
   ({dataVars} =
-    await import('../packages/core/dist/theme/dataTokens.stylex.js'));
+    await import('../packages/core/dist/theme/dataTokens.js'));
   dir = await fs.mkdtemp(path.join(os.tmpdir(), 'astryx-prebuilt-data-'));
   await fs.writeFile(
     path.join(dir, 'override.mjs'),
@@ -47,7 +47,9 @@ beforeAll(async () => {
   themeCSS = await fs.readFile(path.join(dir, 'override.css'), 'utf8');
   expect(themeCSS.match(/--color-data-[\w-]+:/g)).toHaveLength(1);
   expect(themeCSS).not.toMatch(/:root\s*\{[^}]*--color-data-/s);
-  browser = await chromium.launch({args: ['--no-sandbox']});
+  browser = await chromium.launch({
+    args: ['--no-sandbox', '--use-mock-keychain'],
+  });
 }, 200_000);
 
 afterAll(async () => {
@@ -110,7 +112,7 @@ describe.runIf(process.env.ASTRYX_PREBUILT_DATA_BROWSER === '1')(
       });
       it(`rejects unlayered defaults at a themed document root (${mode})`, async () => {
         const block = coreCSS.match(
-          /:root,\s*\.\w+\{[^}]*--color-data-categorical-blue:[^}]+\}/,
+          /:root\s*\{[^}]*--color-data-categorical-blue:[^}]+\}/,
         )[0];
         const unlayered = await colors([themeCSS, block], mode, true);
         expect(unlayered.raw).toBe('rgb(1, 113, 227)');

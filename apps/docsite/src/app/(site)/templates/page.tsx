@@ -264,7 +264,7 @@ function TemplatesGallery() {
             label="Filter templates by category"
             value={activeCategory}
             onChange={value => setActiveCategory(value ?? 'All')}
-            xstyle={styles.categoryFilter}>
+            {...stylex.props(styles.categoryFilter)}>
             {categories.map(category => (
               <ToggleButton key={category} label={category} value={category} />
             ))}

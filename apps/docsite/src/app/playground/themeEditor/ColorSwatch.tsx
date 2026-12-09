@@ -128,7 +128,8 @@ export function ColorSwatch({
               onChange(tokenName, newValue);
             }
           }}
-          controlXstyle={s.input}
+          controlClassName={stylex.props(s.input).className}
+          controlStyle={stylex.props(s.input).style}
         />
       }
     />

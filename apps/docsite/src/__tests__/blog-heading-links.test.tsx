@@ -43,12 +43,24 @@ function renderPost(slug: string): string {
 
 /** Each post heading in the markup: its id, its text, and what follows it. */
 function postHeadings(html: string) {
-  return Array.from(
-    html.matchAll(
-      /<h([2-6]) id="([^"]+)" class="astryx-markdown-heading"[^>]*>([^<]*)<\/h\1>([\s\S]{0,600})/g,
-    ),
-    ([, , id, text, after]) => ({id, text, after}),
-  );
+  const headings: {id: string; text: string; after: string}[] = [];
+  // Split on heading openings so `after` runs to the next heading, however
+  // long the migrated class list of the heading's own control became.
+  for (const section of html.split(/(?=<h[2-6] id=")/).slice(1)) {
+    const match =
+      /^<h([2-6]) id="([^"]+)" class="[^"]*\bastryx-markdown-heading\b[^"]*"[^>]*>([^<]*)<\/h\1>/.exec(
+        section,
+      );
+    if (match == null) {
+      continue;
+    }
+    headings.push({
+      id: match[2],
+      text: match[3],
+      after: section.slice(match[0].length),
+    });
+  }
+  return headings;
 }
 
 describe('blog post headings', () => {

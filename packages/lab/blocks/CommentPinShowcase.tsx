@@ -18,12 +18,6 @@ import * as stylex from '@stylexjs/stylex';
 import {CommentPin} from '@astryxdesign/lab';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
-import {
-  colorVars,
-  radiusVars,
-  shadowVars,
-  spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 
 const PEOPLE = {
   ada: {
@@ -65,10 +59,10 @@ const styles = stylex.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderStyle: 'solid',
-    borderColor: colorVars['--color-border'],
-    borderRadius: radiusVars['--radius-container'],
-    backgroundColor: colorVars['--color-background-surface'],
-    boxShadow: shadowVars['--shadow-med'],
+    borderColor: 'var(--color-border)',
+    borderRadius: 'var(--radius-container)',
+    backgroundColor: 'var(--color-background-surface)',
+    boxShadow: 'var(--shadow-med)',
   },
   media: {
     position: 'relative',
@@ -98,15 +92,15 @@ const styles = stylex.create({
     minHeight: 360,
     borderInlineStartWidth: 1,
     borderInlineStartStyle: 'solid',
-    borderInlineStartColor: colorVars['--color-border'],
-    backgroundColor: colorVars['--color-background-muted'],
+    borderInlineStartColor: 'var(--color-border)',
+    backgroundColor: 'var(--color-background-muted)',
   },
   marginRule: {
     position: 'absolute',
     insetInlineStart: '50%',
-    insetBlock: spacingVars['--spacing-5'],
+    insetBlock: 'var(--spacing-5)',
     width: 1,
-    backgroundColor: colorVars['--color-border'],
+    backgroundColor: 'var(--color-border)',
   },
   marginMarker: {
     position: 'absolute',
@@ -125,7 +119,7 @@ export default function CommentPinShowcase() {
     setSelected(current => (current === id ? null : id));
 
   return (
-    <VStack gap={4} xstyle={styles.root}>
+    <VStack gap={4} className={stylex.props(styles.root).className}>
       <VStack gap={1}>
         <Text as="h3" type="display-3" weight="bold">
           Annotations keep identity at the anchor
@@ -143,43 +137,46 @@ export default function CommentPinShowcase() {
             alt="Design materials arranged on a desk"
             {...stylex.props(styles.image)}
           />
-          <CommentPin
-            label="Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread"
-            participants={[
-              PEOPLE.ada,
-              PEOPLE.lin,
-              PEOPLE.mira,
-              PEOPLE.noah,
-              PEOPLE.sam,
-            ]}
-            threadCount={6}
-            unreadCount={2}
-            isSelected={selected === 'grouped'}
-            isDimmed={selected != null && selected !== 'grouped'}
-            onClick={() => toggle('grouped')}
-            xstyle={styles.groupedMarker}
-          />
-          <CommentPin
-            label="Open annotation from Mira"
-            participants={[PEOPLE.mira]}
-            isSelected={selected === 'resolved'}
-            isDimmed={selected != null && selected !== 'resolved'}
-            onClick={() => toggle('resolved')}
-            xstyle={styles.resolvedMarker}
-          />
+          <div {...stylex.props(styles.groupedMarker)}>
+            <CommentPin
+              label="Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread"
+              participants={[
+                PEOPLE.ada,
+                PEOPLE.lin,
+                PEOPLE.mira,
+                PEOPLE.noah,
+                PEOPLE.sam,
+              ]}
+              threadCount={6}
+              unreadCount={2}
+              isSelected={selected === 'grouped'}
+              isDimmed={selected != null && selected !== 'grouped'}
+              onClick={() => toggle('grouped')}
+            />
+          </div>
+          <div {...stylex.props(styles.resolvedMarker)}>
+            <CommentPin
+              label="Open annotation from Mira"
+              participants={[PEOPLE.mira]}
+              isSelected={selected === 'resolved'}
+              isDimmed={selected != null && selected !== 'resolved'}
+              onClick={() => toggle('resolved')}
+            />
+          </div>
         </div>
 
         <div aria-label="Annotation margin" {...stylex.props(styles.margin)}>
           <span aria-hidden="true" {...stylex.props(styles.marginRule)} />
-          <CommentPin
-            label="Open unread margin annotation from Mira"
-            participants={[PEOPLE.mira]}
-            unreadCount={1}
-            isSelected={selected === 'margin'}
-            isDimmed={selected != null && selected !== 'margin'}
-            onClick={() => toggle('margin')}
-            xstyle={styles.marginMarker}
-          />
+          <div {...stylex.props(styles.marginMarker)}>
+            <CommentPin
+              label="Open unread margin annotation from Mira"
+              participants={[PEOPLE.mira]}
+              unreadCount={1}
+              isSelected={selected === 'margin'}
+              isDimmed={selected != null && selected !== 'margin'}
+              onClick={() => toggle('margin')}
+            />
+          </div>
         </div>
       </div>
     </VStack>

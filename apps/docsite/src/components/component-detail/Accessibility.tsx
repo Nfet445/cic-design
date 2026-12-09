@@ -175,7 +175,7 @@ function MeasurementBreakdownPopover({
                   key={item.label}
                   gap={2}
                   vAlign="center"
-                  xstyle={styles.breakdownItem}>
+                  {...stylex.props(styles.breakdownItem)}>
                   <ColorPairPreview {...item.colorPair} />
                   <VStack gap={0}>
                     <Text weight="bold">{item.label}</Text>
@@ -418,10 +418,13 @@ function ThemeCoverageTable({
                     )}
                     <VStack gap={1}>
                       <Text
-                        xstyle={styles.measurement}
-                        style={
-                          failed ? {color: 'var(--color-text-red)'} : undefined
-                        }>
+                        {...stylex.props(styles.measurement)}
+                        style={{
+                          ...stylex.props(styles.measurement).style,
+                          ...(failed
+                            ? {color: 'var(--color-text-red)'}
+                            : undefined),
+                        }}>
                         {(item[label] as string | undefined) ?? '—'}
                       </Text>
                       {(applicability || detail) && (

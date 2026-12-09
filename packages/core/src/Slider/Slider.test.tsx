@@ -14,18 +14,21 @@ import {Suspense, startTransition, use, useState, type ReactNode} from 'react';
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, act, fireEvent, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {
-  declaresPressedOverlay,
-  rulesDeclaredFor,
-} from '../__tests__/pressState';
-import * as stylex from '@stylexjs/stylex';
+import {classesOf} from '../__tests__/classNameAssertions';
 import {Slider} from './Slider';
 import {FormLayout} from '../FormLayout';
-import {focusOutlineStyles} from '../utils/focusOutline.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {
   __resetInteractionModalityForTest,
   getInteractionModality,
 } from '../utils/interactionModality';
+
+/** The thumb's pressed paint is a class: it reads the pressed overlay token. */
+function declaresPressedOverlay(el: Element): boolean {
+  return classesOf(el).some(className =>
+    className.includes('--color-overlay-pressed'),
+  );
+}
 
 // Mock showPopover/hidePopover (not implemented in jsdom) so the tooltip layer
 // reflects its open state via a `popover-open` attribute the tests can assert.
@@ -1009,13 +1012,10 @@ describe('Slider', () => {
   // --- Marks color ---
 
   /** Whether the element has an unconditional rule painting a token. */
+  // The mark's fill is a class now, and jsdom never loads the built Tailwind
+  // sheet, so the class set is what these tests can read.
   function declaresColorToken(el: Element, token: string): boolean {
-    return rulesDeclaredFor(el).some(rule => {
-      const selector = rule
-        .slice(0, rule.indexOf('{'))
-        .replaceAll(':not(#\\#)', '');
-      return !selector.includes(':') && rule.includes(`var(${token})`);
-    });
+    return classesOf(el).some(className => className.includes(`var(${token})`));
   }
 
   it('uses the track color for unfilled marks and the accent for filled marks', () => {
@@ -1301,11 +1301,8 @@ describe('Slider', () => {
       __resetInteractionModalityForTest();
     });
 
-    // The ring is a stylex class, so derive it from the same source the
-    // component applies rather than hardcoding a hash.
-    const RING = stylex
-      .props(focusOutlineStyles.focusVisible)
-      .className!.split(' ');
+    // Derive the ring tokens from the shared class arm the component applies.
+    const RING = focusOutlineFocusVisibleClassName.split(' ');
     const isRinged = (el: HTMLElement) =>
       RING.every(c => el.classList.contains(c));
 

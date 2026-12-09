@@ -55,12 +55,20 @@ const STATIC_EXPORTS = {
     default: './src/reset.css',
   },
   './astryx.css': {
-    types: './src/astryx.css.d.ts',
+    types: './dist/astryx.css.d.ts',
     default: './dist/astryx.css',
+  },
+  './astryx-tailwind.css': {
+    types: './dist/astryx-tailwind.css.d.ts',
+    default: './dist/astryx-tailwind.css',
   },
   './tailwind-theme.css': {
     types: './src/tailwind-theme.css.d.ts',
     default: './src/tailwind-theme.css',
+  },
+  './tokens.css': {
+    types: './src/theme/tokens.css.d.ts',
+    default: './src/theme/tokens.css',
   },
   './BaseProps': {
     source: './src/BaseProps.ts',
@@ -82,6 +90,11 @@ const STATIC_EXPORTS = {
     types: './dist/theme/tokens.stylex.d.ts',
     default: './dist/theme/tokens.stylex.js',
   },
+  './theme/dataTokens': {
+    source: './src/theme/dataTokens.ts',
+    types: './dist/theme/dataTokens.d.ts',
+    default: './dist/theme/dataTokens.js',
+  },
   './theme/dataTokens.stylex': {
     source: './src/theme/dataTokens.stylex.ts',
     types: './dist/theme/dataTokens.stylex.d.ts',
@@ -97,21 +110,6 @@ const STATIC_EXPORTS = {
   // import a swizzled copy uses (see api/swizzle/_moduleGraph.mjs). No wildcard —
   // a future cross-directory .stylex import needs a deliberate entry here.
   // Precedent: ./theme/tokens.stylex and ./theme/dataTokens.stylex above.
-  './DateInput/tokens.stylex': {
-    source: './src/DateInput/tokens.stylex.ts',
-    types: './dist/DateInput/tokens.stylex.d.ts',
-    default: './dist/DateInput/tokens.stylex.js',
-  },
-  './Icon/IconSize.stylex': {
-    source: './src/Icon/IconSize.stylex.ts',
-    types: './dist/Icon/IconSize.stylex.d.ts',
-    default: './dist/Icon/IconSize.stylex.js',
-  },
-  './Indicator/indicator.markers.stylex': {
-    source: './src/Indicator/indicator.markers.stylex.ts',
-    types: './dist/Indicator/indicator.markers.stylex.d.ts',
-    default: './dist/Indicator/indicator.markers.stylex.js',
-  },
   './Layer/layerAnimations.stylex': {
     source: './src/Layer/layerAnimations.stylex.ts',
     types: './dist/Layer/layerAnimations.stylex.d.ts',
@@ -142,16 +140,6 @@ const STATIC_EXPORTS = {
     types: './dist/Layout/padding.stylex.d.ts',
     default: './dist/Layout/padding.stylex.js',
   },
-  './NavItem/navItemStyles.stylex': {
-    source: './src/NavItem/navItemStyles.stylex.ts',
-    types: './dist/NavItem/navItemStyles.stylex.d.ts',
-    default: './dist/NavItem/navItemStyles.stylex.js',
-  },
-  './Selector/selectorPresentation.stylex': {
-    source: './src/Selector/selectorPresentation.stylex.ts',
-    types: './dist/Selector/selectorPresentation.stylex.d.ts',
-    default: './dist/Selector/selectorPresentation.stylex.js',
-  },
   './Stack/stack.stylex': {
     source: './src/Stack/stack.stylex.ts',
     types: './dist/Stack/stack.stylex.d.ts',
@@ -166,16 +154,6 @@ const STATIC_EXPORTS = {
     source: './src/Text/text.stylex.ts',
     types: './dist/Text/text.stylex.d.ts',
     default: './dist/Text/text.stylex.js',
-  },
-  './utils/focusOutline.stylex': {
-    source: './src/utils/focusOutline.stylex.ts',
-    types: './dist/utils/focusOutline.stylex.d.ts',
-    default: './dist/utils/focusOutline.stylex.js',
-  },
-  './utils/interactionOverlay.stylex': {
-    source: './src/utils/interactionOverlay.stylex.ts',
-    types: './dist/utils/interactionOverlay.stylex.d.ts',
-    default: './dist/utils/interactionOverlay.stylex.js',
   },
   './docs.mjs': './docs.mjs',
   './groups.doc.mjs': './groups.doc.mjs',
@@ -237,9 +215,7 @@ const FILE_MODULE_SUBPATH_EXPORTS = [
   // Internal entries for Astryx's own packages: undocumented, outside the
   // public API, and allowed by lint only in Core and Lab
   // (architecture:react-component-runtime INV13).
-  'internal/indicatorPress.stylex',
   'internal/reorder',
-  'internal/touchHitArea.stylex',
   'internal/touch',
   'internal/selectable-card',
   'internal/spinner-rotor',

@@ -6,7 +6,7 @@
  * @description Generates the tokens namespace (tree/tokens.doc.mjs), one child
  *   guide per token category (tree/tokens-<key>.doc.mjs), and a hand-written
  *   usage guide (tree/tokens-usage.doc.mjs), from the sources of truth:
- *   packages/core/src/theme/tokens.stylex.ts, plus the domain tokens in
+ *   packages/core/src/theme/tokenVars.ts, plus the domain tokens in
  *   packages/core/src/theme/domainTokens/dataTokens.ts (data visualization) and
  *   packages/core/src/theme/syntax/tokens.ts (code syntax).
  *
@@ -29,10 +29,10 @@ import {fileURLToPath} from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const TOKENS_SRC = resolve(ROOT, 'packages/core/src/theme/tokens.stylex.ts');
+const TOKENS_SRC = resolve(ROOT, 'packages/core/src/theme/tokenVars.ts');
 const DATA_TOKENS_SRC = resolve(
   ROOT,
-  'packages/core/src/theme/dataTokens.stylex.ts',
+  'packages/core/src/theme/dataTokenVars.ts',
 );
 const SYNTAX_TOKENS_SRC = resolve(
   ROOT,
@@ -57,7 +57,7 @@ function sourceText(file) {
  * Extract key-value pairs from a `const xxxDefaults = { ... } as const;` block.
  * Returns array of [tokenName, defaultValue].
  * @param {string} name
- * @param {string} [file] the source that exports it (default tokens.stylex.ts)
+ * @param {string} [file] the source that exports it (default tokenVars.ts)
  */
 function extractDefaults(name, file = TOKENS_SRC) {
   const src = sourceText(file);
@@ -188,7 +188,7 @@ const groups = [
     file: DATA_TOKENS_SRC,
     title: 'Data Visualization Tokens',
     description:
-      'Colors for charts and graphs: one categorical accent per series, a neutral for labels and reference lines, and sequential ramps from 5 (darkest) to 1 (lightest) for ordered scales and heatmaps. Import dataVars from @astryxdesign/core/theme/dataTokens.stylex for CSS-capable code. Source compilation emits the complete 56-variable group when any member is retained and none for an unused graph. Prebuilt CSS consumers load @astryxdesign/core/astryx.css, which defines the complete group for the already-compiled dataVars entry.',
+      'Colors for charts and graphs: one categorical accent per series, a neutral for labels and reference lines, and sequential ramps from 5 (darkest) to 1 (lightest) for ordered scales and heatmaps. Import dataVars from @astryxdesign/core/theme/dataTokens for CSS and SVG paint props. The map contains CSS custom-property references; load @astryxdesign/core/astryx.css for their defaults.',
     headers: LIGHT_DARK_HEADERS,
     formatRow: lightDarkRow,
   },
@@ -365,7 +365,7 @@ for (const group of groups) {
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 // AUTO-GENERATED — do not edit manually.
-// Source: packages/core/src/theme/tokens.stylex.ts,
+// Source: packages/core/src/theme/tokenVars.ts,
 //   dataTokens.stylex.ts, and syntax/tokens.ts
 // Run: node scripts/generate-token-docs.mjs
 
@@ -421,39 +421,26 @@ const usageSlug = 'tokens-usage';
 const usageDoc = {
   type: 'generic',
   name: usageSlug,
-  title: 'Usage in StyleX',
+  title: 'Using Token References',
   placement: {parent: 'namespace:tokens', slot: 'guides', order},
   category: 'foundations',
-  description: 'How to import and use token variables in StyleX styles.',
+  description: 'How to use token references in CSS and SVG.',
   sections: [
     {
-      title: 'Usage in StyleX',
+      title: 'CSS and SVG',
       content: [
         {
           type: 'code',
           lang: 'tsx',
-          label: 'Using token imports',
-          code: `import * as stylex from '@stylexjs/stylex';
-import {colorVars, spacingVars, sizeVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
-import {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';
+          label: 'Passing a data token to SVG',
+          code: `import {dataVars} from '@astryxdesign/core/theme/dataTokens';
 
-const styles = stylex.create({
-  card: {
-    padding: spacingVars['--spacing-4'],
-    backgroundColor: colorVars['--color-background-surface'],
-    borderRadius: radiusVars['--radius-container'],
-  },
-  series: {
-    color: dataVars['--color-data-categorical-blue'],
-  },
-  button: {
-    height: sizeVars['--size-element-md'],
-  },
-});`,
+const fill = dataVars['--color-data-categorical-blue'];
+const marker = <circle cx={8} cy={8} r={6} fill={fill} />;`,
         },
         {
           type: 'prose',
-          text: 'Use `dataVars` for StyleX, DOM styles, and SVG presentation attributes. Canvas and other APIs that require concrete mode-resolved values use `resolveThemeToken()` or `useTheme().token()` instead. Raw CSS may use the stable custom-property names only when compiled dataVars output is guaranteed or the declaration carries an explicit fallback. See {@link namespace:styling} for xstyle, className, and compound component patterns, and {@link generic:author-a-theme} for overriding tokens with defineTheme.',
+          text: 'Use `dataVars` for DOM styles and SVG presentation attributes, or use the same custom-property names directly in CSS. Load `@astryxdesign/core/astryx.css` for default values. Canvas and other APIs that require resolved colors use `resolveThemeToken()` or `useTheme().token()` instead. See {@link namespace:styling} for styling components and {@link generic:author-a-theme} for overriding tokens.',
         },
       ],
     },

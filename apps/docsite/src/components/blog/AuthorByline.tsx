@@ -92,7 +92,7 @@ export function AuthorByline({
               </Fragment>
             ))}
           </Text>
-          <Divider orientation="vertical" xstyle={styles.divider} />
+          <Divider orientation="vertical" {...stylex.props(styles.divider)} />
         </>
       ) : null}
       <Text type={textType} color="secondary">
@@ -100,7 +100,7 @@ export function AuthorByline({
       </Text>
       {variant === 'full' && updatedAt ? (
         <>
-          <Divider orientation="vertical" xstyle={styles.divider} />
+          <Divider orientation="vertical" {...stylex.props(styles.divider)} />
           <Text type={textType} color="secondary">
             Updated {formatDate(updatedAt)}
           </Text>
@@ -108,7 +108,7 @@ export function AuthorByline({
       ) : null}
       {readingTimeMinutes ? (
         <>
-          <Divider orientation="vertical" xstyle={styles.divider} />
+          <Divider orientation="vertical" {...stylex.props(styles.divider)} />
           <Text type={textType} color="secondary">
             {readingTimeMinutes} min read
           </Text>

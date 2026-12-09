@@ -12,7 +12,7 @@
  *   fine pointer leave the press layer out of it. A row held and released
  *   between two divided rows keeps both dividers visible through its tint.
  * @position Interaction evidence for the row press layer
- *   (privateAttributes/press.stylex.ts `rowPressLayerStyles.cell`), beside
+ *   (privateAttributes/pressClasses.ts `rowPressLayerClassName`), beside
  *   ListRowPress.interaction.browser.spec.ts
  */
 

@@ -25,6 +25,16 @@ import * as stylex from '@stylexjs/stylex';
 import {focusVars} from '../theme/tokens.stylex';
 import {ComplexSelector, type ComplexSelectorHandle} from './ComplexSelector';
 import {readAnchorNames} from '../Layer/anchorName';
+import {
+  layerPlacementBlockEndClassName,
+  layerPlacementBlockStartClassName,
+} from '../Layer/layerClasses';
+import {LAYER_CLEARANCE_PROPERTY} from '../Layer/layerSlideRules';
+import {classesOf, expectClassSet} from '../__tests__/classNameAssertions';
+import {
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
+} from '../utils/interactionOverlayClasses';
 
 const originalMatches = HTMLElement.prototype.matches;
 
@@ -188,12 +198,11 @@ describe('ComplexSelector', () => {
     // The clearance rides the edge facing the trigger and the viewport gutter
     // the far edge; a position-try flip swaps the two with the area, so the
     // gap survives opening upward (spec:AST-059 FR1, FR4). jsdom resolves
-    // neither the var indirection nor logical margins, so read the
-    // debug-mode declarations it emits.
-    const blockStart = popup.style.getPropertyValue('--x-marginBlockStart');
-    expect(blockStart).not.toBe('');
-    expect(popup.style.getPropertyValue('--x-marginBlockEnd')).toBe('');
-    expect(popup.className).toContain('useLayer__styles.placementBelow');
+    // neither the var indirection nor logical margins, so read the clearance
+    // property and the placement class the layer applies.
+    expect(popup.style.getPropertyValue(LAYER_CLEARANCE_PROPERTY)).not.toBe('');
+    expect(classesOf(popup)).toContain(layerPlacementBlockStartClassName);
+    expect(classesOf(popup)).not.toContain(layerPlacementBlockEndClassName);
   });
 
   it('runs changeAction through the provided onChange helper', async () => {
@@ -573,6 +582,35 @@ describe('ComplexSelector popup theme target', () => {
     const layer = document.querySelector('[popover]') as HTMLElement;
     expect(popup).not.toBe(layer);
     expect(layer.contains(popup)).toBe(true);
+  });
+
+  it('applies class and style contentXstyle to popup content', async () => {
+    const user = userEvent.setup();
+    const {rerender} = render(
+      <ComplexSelector
+        label="Fruit blend"
+        value="Apple"
+        triggerLabel="Apple"
+        contentXstyle="consumer-content">
+        {() => <button type="button">Done</button>}
+      </ComplexSelector>,
+    );
+    await user.click(screen.getByRole('combobox', {name: 'Fruit blend'}));
+    const content = screen.getByRole('button', {name: 'Done', ...h})
+      .parentElement as HTMLElement;
+    expect(content).toHaveClass('consumer-content');
+    rerender(
+      <ComplexSelector
+        label="Fruit blend"
+        value="Apple"
+        triggerLabel="Apple"
+        contentXstyle={{backgroundColor: 'red', color: 'blue'}}
+        contentStyle={{color: 'green'}}>
+        {() => <button type="button">Done</button>}
+      </ComplexSelector>,
+    );
+    expect(content.style.backgroundColor).toBe('red');
+    expect(content.style.color).toBe('green');
   });
 
   it('keeps the target when the consumer also passes contentXstyle', async () => {
@@ -1976,7 +2014,7 @@ describe('ComplexSelector disabledMessage', () => {
   });
 
   it('keeps aria-disabled and the reason on the ghost toolbar trigger', async () => {
-    const {container} = render(
+    render(
       <ComplexSelector
         label="View options"
         value={[]}
@@ -1989,11 +2027,19 @@ describe('ComplexSelector disabledMessage', () => {
       </ComplexSelector>,
     );
 
-    expect(container.querySelector('.astryx-complex-selector')).toHaveAttribute(
-      'data-variant',
-      'ghost',
-    );
     const trigger = screen.getByRole('combobox', {name: 'View options'});
+    const root = trigger.closest('.astryx-complex-selector')!;
+    expect(root).toHaveAttribute('data-variant', 'ghost');
+    expectClassSet(root, {
+      includes: [
+        ...interactionOverlayBackgroundImageClassName.split(' '),
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+        '[&.astryx-complex-selector:hover]:[background-image:none]',
+        '[&.astryx-complex-selector:active]:[background-image:none]',
+        '[&.astryx-complex-selector[data-astryx-press=on]]:[background-image:none]',
+        '[&.astryx-complex-selector[data-astryx-press=fading]]:[background-image:none]',
+      ],
+    });
     expect(trigger).not.toBeDisabled();
     expect(trigger).toHaveAttribute('aria-disabled', 'true');
 

@@ -8,7 +8,7 @@
  * @position Colocated test for ChartCandlestick.tsx
  */
 
-import {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';
+import {dataVars} from '@astryxdesign/core/theme/dataTokens';
 import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
 import {render, act} from '@testing-library/react';
 import {Chart} from './Chart';

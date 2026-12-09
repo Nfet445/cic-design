@@ -22,7 +22,10 @@ import {
   COMPACT_TOUCH_PRESENTATION_QUERY,
   useAdaptivePresentation,
 } from '../hooks/useAdaptivePresentation';
-import {reducedMotionKeys} from '../motion/reducedMotion.stylex';
+import {
+  REDUCED_MOTION_FADE_QUERY,
+  REDUCED_MOTION_INSTANT_QUERY,
+} from '../motion/reducedMotion';
 import {DEFAULT_COMPACT_DEFINITION} from '../theme/themeAdaptations';
 import {Theme, defineTheme} from '../theme';
 import {
@@ -34,7 +37,6 @@ import {
   readTouchPresentation,
   useTouchPresentation,
 } from './touchPresentation';
-import {touchKeys} from './touchPresentation.stylex';
 
 /**
  * A device: what its primary pointer is, how big its viewport is, and
@@ -209,49 +211,13 @@ describe('touch presentation', () => {
     });
   });
 
-  it('holds the same keys the resolver defines', () => {
-    expect(touchKeys.touch).toBe(`@media ${TOUCH_QUERY}`);
-    expect(touchKeys.compact).toBe(`@media ${COMPACT_QUERY}`);
-    expect(touchKeys.compactTouch).toBe(`@media ${COMPACT_TOUCH_QUERY}`);
-    expect(touchKeys.iosSupports).toBe(`@supports ${IOS_SUPPORTS_QUERY}`);
-    expect(IOS_TOUCH_STYLE_KEYS).toEqual([
-      touchKeys.touch,
-      touchKeys.iosSupports,
-    ]);
-  });
-
-  it('keeps every touch and Reduce Motion key literal in core: no computed StyleX key', () => {
-    // An imported defineConsts at-rule key compiles to a different StyleX
-    // priority than the same literal (6000 vs 3200), which reorders the
-    // cascade; core spells the keys and matches them to the constants.
-    const root = path.resolve(__dirname, '..');
-    const computed: string[] = [];
-    const walk = (dir: string): void => {
-      for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          if (entry.name !== '__tests__' && entry.name !== 'node_modules') {
-            walk(full);
-          }
-        } else if (
-          /\.(ts|tsx)$/.test(entry.name) &&
-          !/\.test\.|\.spec\./.test(entry.name)
-        ) {
-          fs.readFileSync(full, 'utf8')
-            .split('\n')
-            .forEach((line, index) => {
-              if (
-                !/^\s*(\*|\/\/)/.test(line) &&
-                /\[(touchKeys|reducedMotionKeys)\.[a-zA-Z]+\]\s*:/.test(line)
-              ) {
-                computed.push(`${path.relative(root, full)}:${index + 1}`);
-              }
-            });
-        }
-      }
-    };
-    walk(root);
-    expect(computed).toEqual([]);
+  it('keeps the resolver queries at their defined conditions', () => {
+    expect(TOUCH_QUERY).toBe('(pointer: coarse)');
+    expect(COMPACT_QUERY).toBe('(width < 768px), (height < 500px)');
+    expect(COMPACT_TOUCH_QUERY).toBe(
+      '(width < 768px) and (pointer: coarse), (height < 500px) and (pointer: coarse)',
+    );
+    expect(IOS_SUPPORTS_QUERY).toBe('(-webkit-touch-callout: none)');
   });
 
   it('keeps every quoted at-rule key in core that names the pointer, the touch callout or a compact size, or that is a few characters off a reference spelling, one of the reference spellings', () => {
@@ -266,19 +232,22 @@ describe('touch presentation', () => {
     //   is that spelling exactly: a capital, a digit or a typo anywhere, in
     //   the at-rule, a feature or a value, fails.
     const pointerKeys = new Set<string>([
-      touchKeys.touch,
-      touchKeys.compactTouch,
-      touchKeys.iosSupports,
+      `@media ${TOUCH_QUERY}`,
+      `@media ${COMPACT_TOUCH_QUERY}`,
+      `@supports ${IOS_SUPPORTS_QUERY}`,
       '@media (any-pointer: coarse)',
       '@media (pointer: fine)',
-      reducedMotionKeys.fade,
-      reducedMotionKeys.instant,
+      `@media ${REDUCED_MOTION_FADE_QUERY}`,
+      `@media ${REDUCED_MOTION_INSTANT_QUERY}`,
     ]);
-    const references = new Set<string>([...pointerKeys, touchKeys.compact]);
+    const references = new Set<string>([
+      ...pointerKeys,
+      `@media ${COMPACT_QUERY}`,
+    ]);
     const lowered = [...references].map(reference => reference.toLowerCase());
     const root = path.resolve(__dirname, '..');
     const drifted: string[] = [];
-    let pointerLiterals = 0;
+    const scanned: string[] = [];
     const walk = (dir: string): void => {
       for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
         const full = path.join(dir, entry.name);
@@ -290,13 +259,11 @@ describe('touch presentation', () => {
           /\.(ts|tsx)$/.test(entry.name) &&
           !/\.(test|spec|stories)\./.test(entry.name)
         ) {
+          scanned.push(path.relative(root, full));
           const source = fs.readFileSync(full, 'utf8');
           for (const match of source.matchAll(/'(@[^'\n]*)'/g)) {
             const key = match[1];
             if (references.has(key)) {
-              if (pointerKeys.has(key)) {
-                pointerLiterals++;
-              }
               continue;
             }
             const names =
@@ -315,8 +282,16 @@ describe('touch presentation', () => {
     };
     walk(root);
     expect(drifted).toEqual([]);
-    // Core writes the touch key as a literal in many places.
-    expect(pointerLiterals).toBeGreaterThan(50);
+    // The walk must reach the modules that spell the keys; without this, a
+    // walk that stopped finding files would pass by finding nothing. The
+    // number of literals is not fixed: the touch gates moved from quoted
+    // StyleX keys into `pointer-coarse:` class text.
+    expect(scanned).toEqual(
+      expect.arrayContaining([
+        'utils/touchPresentation.ts',
+        'motion/reducedMotion.ts',
+      ]),
+    );
   });
 
   it('keeps every iOS gate in core spelled and nested as the resolver', () => {
@@ -339,11 +314,19 @@ describe('touch presentation', () => {
         } else if (
           /\.(ts|tsx)$/.test(entry.name) &&
           !/\.test\.|\.spec\./.test(entry.name) &&
-          entry.name !== 'touchPresentation.ts' &&
-          entry.name !== 'touchPresentation.stylex.ts'
+          entry.name !== 'touchPresentation.ts'
         ) {
           const lines = fs.readFileSync(full, 'utf8').split('\n');
           lines.forEach((line, index) => {
+            // A class map spells the same gate as a Tailwind variant, so it
+            // carries both queries in one bracket. Count those too, or the
+            // floor's move into a class map would read as "no gates at all".
+            const classGates = line.matchAll(
+              /pointer-coarse:\[@supports\(-webkit-touch-callout:none\)\]/g,
+            );
+            for (const _ of classGates) {
+              gates++;
+            }
             for (const match of line.matchAll(/'@supports ([^']*)'/g)) {
               const where = `${path.relative(root, full)}:${index + 1}`;
               if (match[1].includes('pointer')) {
@@ -375,7 +358,8 @@ describe('touch presentation', () => {
     };
     walk(root);
     expect(problems).toEqual([]);
-    // Core already gates its 16px input floor this way.
+    // Core already gates its 16px input floor this way, as a style key or as
+    // the `pointer-coarse:[@supports(-webkit-touch-callout:none)]` variant.
     expect(gates).toBeGreaterThan(0);
   });
 

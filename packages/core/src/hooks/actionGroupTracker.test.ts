@@ -23,7 +23,7 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {__resetClickGuardForTest, isClickGuardArmed} from '../utils/clickGuard';
 import {PRESSED_ATTRIBUTE} from '../utils/pressFeedback';
-import {reducedMotionFadeConsts} from '../motion/reducedMotion.stylex';
+import {timing} from '../motion/uikit/timing';
 import {PRESS_FADE_MS} from '../utils/pressGesture';
 import {
   createActionGroupTracker,
@@ -286,9 +286,7 @@ describe('createActionGroupTracker', () => {
       const group = tracker();
       group.begin(100, 20);
       group.end();
-      vi.advanceTimersByTime(
-        Number.parseFloat(reducedMotionFadeConsts.duration) - 1,
-      );
+      vi.advanceTimersByTime(timing.reducedMotionCrossFadeMs - 1);
       expect(first.button.getAttribute(PRESSED_ATTRIBUTE)).toBe('fading');
       vi.advanceTimersByTime(1);
       expect(first.button.hasAttribute(PRESSED_ATTRIBUTE)).toBe(false);

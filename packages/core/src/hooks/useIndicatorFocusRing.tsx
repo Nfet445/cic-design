@@ -28,7 +28,7 @@ import type {FocusEvent, RefObject} from 'react';
 import {
   FOCUS_OUTLINE_PARTS,
   FOCUS_OUTLINE_PARTS_NONE,
-} from '../utils/focusOutline.stylex';
+} from '../utils/focusOutlineValues';
 
 export interface UseIndicatorFocusRingReturn {
   /** Spread onto the element that owns the focusable input. */

@@ -52,10 +52,10 @@ function TargetLabel({
   const [isOpen, setIsOpen] = useState(false);
   const badge = (
     <MediaTheme mode="dark">
-      <HStack gap={2} vAlign="center" xstyle={styles.badge}>
+      <HStack gap={2} vAlign="center" {...stylex.props(styles.badge)}>
         <Text>{name}</Text>
         {isInteractive && (
-          <HStack xstyle={styles.badgeActions}>
+          <HStack {...stylex.props(styles.badgeActions)}>
             <Button
               label="Properties"
               variant="ghost"
@@ -93,7 +93,10 @@ function TargetLabel({
       width={400}
       isOpen={isOpen}
       onOpenChange={setIsOpen}
-      xstyle={styles.popover}
+      // A class string, because Popover paints `xstyle` on both the anchored
+      // layer and the surface; className/style reach the surface only. The
+      // sheet is static, so no style half.
+      xstyle={stylex.props(styles.popover).className}
       content={
         <PropertyEditor
           code={code}

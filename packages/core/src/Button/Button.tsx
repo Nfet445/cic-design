@@ -29,13 +29,13 @@ import {
 } from 'react';
 import type {BaseProps} from '../BaseProps';
 import type {Elevation, SizeValue} from '../utils/types';
-import * as stylex from '@stylexjs/stylex';
 import {useTooltip} from '../Tooltip/useTooltip';
 import {Spinner} from '../Spinner/Spinner';
 import {Icon} from '../Icon/Icon';
 import {VisuallyHidden} from '../VisuallyHidden/VisuallyHidden';
 import {IconDefaultSizeProvider} from '../Icon/IconDefaultSizeContext';
-import {iconBoxSizeStyles, type IconSize} from '../Icon/IconSize.stylex';
+import type {IconSize} from '../Icon/IconSize';
+import {iconBoxClassName} from '../Icon/iconBoxClasses';
 
 import {EDGE_COMP_ATTR} from '../Layout/edgeCompensation.stylex';
 import {useSize} from '../SizeContext/SizeContext';
@@ -48,24 +48,23 @@ import {
 } from '../hooks/pressGroupContext';
 import {useInputGroup} from '../InputGroup/InputGroupContext';
 import {InputGroupInternalContext} from '../InputGroup/InputGroupInternalContext';
-import {
-  groupStyles as inputGroupStyles,
-  inputGroupItemProps,
-} from '../InputGroup/groupStyles';
+import {inputGroupItemProps} from '../InputGroup/groupStyles';
+import {inputGroupButtonAddonClassName} from '../InputGroup/inputGroupClasses';
 import {mergeProps} from '../utils/mergeProps';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import {useTouchHitArea} from '../utils/touchHitArea';
 import {ButtonHitAreaContext} from './buttonHitArea';
-import {touchHitAreaStyles} from '../internal/touchHitArea.stylex';
+import {touchHitAreaLayerClassName} from '../internal/touchHitAreaClasses';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import type {LinkComponentType} from '../Link/types';
 import {themeProps} from '../utils/themeProps';
-import {focusOutlineProps} from '../utils/focusOutline.stylex';
-import {interactionOverlayStyles} from '../utils/interactionOverlay.stylex';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 import {
-  controlPressLayerStyles,
-  rowPressLayerStyles,
-} from '../privateAttributes/press.stylex';
+  controlPressHeldClassName,
+  rowPressImageClassName,
+  rowPressLayerClassName,
+} from '../privateAttributes/pressClasses';
 import {usePressFeedback} from '../hooks/usePressFeedback';
 import type {ButtonVariantMap} from './index';
 import {
@@ -93,6 +92,7 @@ import {
   buttonWidthVar,
 } from './buttonClasses';
 import {tw} from '../utils/tw';
+import {xstyleProps} from '../utils/xstyle';
 
 registerEnglishFallback(english);
 
@@ -478,9 +478,6 @@ export function Button({
   const isFlat = variant === 'ghost';
   const edgeCompAttr = isFlat ? {[EDGE_COMP_ATTR]: ''} : null;
 
-  // The button's own layout comes from utility classes. The shared modules it
-  // borrows — focus ring, interaction overlay, press layers, touch band — still
-  // lower through StyleX until they migrate themselves.
   const layoutClassName = tw(
     buttonClassName({
       variant,
@@ -510,39 +507,38 @@ export function Button({
       ? null
       : {[buttonWidthVar]: typeof width === 'number' ? `${width}px` : width};
 
-  // Shared StyleX props for both button and link rendering. `xstyle` stays last
-  // so a consumer style still lands after the component's own atoms.
-  const sharedStylexProps = focusOutlineProps.focusVisible(
-    interactionOverlayStyles.backgroundImage,
-    // The press the controller writes, on a layer under the label whose
-    // release runs on the compositor.
-    rowPressLayerStyles.cell,
-    rowPressLayerStyles.cellOnImage,
-    controlPressLayerStyles.control,
-    inputGroup != null && buttonGroup == null && inputGroupStyles.buttonAddon,
-    xstyle,
-  );
-
   const sharedMergedProps = mergeProps(
     // Inside a group the group owns the surface's elevation, so the button
     // reflects the tier it actually paints rather than the prop it was handed.
-    mergeProps(
-      themeProps('button', {
-        variant,
-        size,
-        elevation: buttonGroup ? 'none' : elevation,
-      }),
-      sharedStylexProps,
-    ),
-    {className: layoutClassName, style: widthStyle ?? undefined},
-    className,
-    style,
+    themeProps('button', {
+      variant,
+      size,
+      elevation: buttonGroup ? 'none' : elevation,
+    }),
+    {
+      // Under a coarse primary pointer the button keeps its press layer from
+      // the touch to the end of the release (`controlPressHeldClassName`).
+      className: tw(
+        layoutClassName,
+        controlPressHeldClassName,
+        rowPressLayerClassName,
+        rowPressImageClassName,
+        interactionOverlayPressedAlphaClassName,
+        focusOutlineFocusVisibleClassName,
+        // Inside a group the addon runs the row's height and squares the
+        // corners it shares with a neighbour.
+        inputGroup != null &&
+          buttonGroup == null &&
+          inputGroupButtonAddonClassName,
+      ),
+      style: widthStyle ?? undefined,
+    },
+    tw(className, xstyleProps(xstyle).className),
+    {...xstyleProps(xstyle).style, ...style},
   );
 
   const iconSize = iconSizeByButtonSize[size];
-  const hitAreaClassName = hasHitArea
-    ? stylex.props(touchHitAreaStyles.layer).className
-    : undefined;
+  const hitAreaClassName = hasHitArea ? touchHitAreaLayerClassName : undefined;
 
   const buttonContent = (
     <>
@@ -573,7 +569,7 @@ export function Button({
           <span
             className={tw(
               buttonIconWrapperClassName,
-              stylex.props(iconBoxSizeStyles[iconSize]).className,
+              iconBoxClassName[iconSize],
             )}>
             <IconDefaultSizeProvider value={iconSize}>
               {icon}

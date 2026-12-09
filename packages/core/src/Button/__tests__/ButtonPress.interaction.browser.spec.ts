@@ -415,11 +415,9 @@ test(
     };
     // The release ends when its animation does, and on a busy machine it can
     // end before the lift's photo. So the page holds the release itself as
-    // soon as it runs. The press runs one animation (the scale) and the
-    // release runs two (the scale back and the layer's fade), so the hold
-    // waits for two.
+    // soon as it runs. The coarse pointer keeps the scale at 1, so only
+    // the layer's opacity animates during the release.
     const hold = await armHold(page, opened.surface, {
-      count: 2,
       judges: {
         target: opened.surface,
         property: 'opacity',

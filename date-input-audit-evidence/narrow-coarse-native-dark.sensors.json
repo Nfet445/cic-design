@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-value",
+    "args": {},
+    "surface": "native",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "rest",
+    "pointer": "coarse",
+    "forcedColors": false,
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "label": "Event date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "reducedMotion": true,
+    "coarsePointer": true,
+    "hoverCapable": false,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": null,
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgb(82, 82, 82)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 44,
+        "width": 288,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "date",
+      "role": null,
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": null,
+      "readOnly": false,
+      "focused": false,
+      "value": "2026-01-25",
+      "alertText": "",
+      "describedText": ""
+    },
+    "toggleState": null,
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-coarse-native-dark.png",
+    "sha256": "595646c841a0afb0787ff0c4e3d2f37ee6e3b66dec13f2ecdbd98136a215093d",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

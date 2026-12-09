@@ -225,9 +225,15 @@ export function SiteFooter({year}: {year: number}) {
   );
 
   return (
-    <Section role="contentinfo" padding={6} xstyle={styles.siteFooter}>
-      <VStack gap={4} xstyle={styles.stack}>
-        <Grid columns={5} align="center" xstyle={[styles.row, styles.navRow]}>
+    <Section
+      role="contentinfo"
+      padding={6}
+      {...stylex.props(styles.siteFooter)}>
+      <VStack gap={4} {...stylex.props(styles.stack)}>
+        <Grid
+          columns={5}
+          align="center"
+          {...stylex.props(styles.row, styles.navRow)}>
           {astryxLogo}
           <GridSpan columns={3}>
             <HStack
@@ -235,18 +241,25 @@ export function SiteFooter({year}: {year: number}) {
               wrap="wrap"
               align="center"
               hAlign="center"
-              xstyle={[styles.navLinks, styles.mobileFooterLinks]}>
+              {...stylex.props(styles.navLinks, styles.mobileFooterLinks)}>
               <NavLinks />
             </HStack>
           </GridSpan>
-          <HStack gap={2} align="center" justify="end" xstyle={styles.social}>
+          <HStack
+            gap={2}
+            align="center"
+            justify="end"
+            {...stylex.props(styles.social)}>
             <SocialButtons />
           </HStack>
         </Grid>
 
         <Divider />
 
-        <Grid columns={4} align="center" xstyle={[styles.row, styles.legalRow]}>
+        <Grid
+          columns={4}
+          align="center"
+          {...stylex.props(styles.row, styles.legalRow)}>
           {metaOpenSourceLink}
           <GridSpan columns={2}>
             <HStack
@@ -262,7 +275,7 @@ export function SiteFooter({year}: {year: number}) {
             type="supporting"
             color="secondary"
             justify="end"
-            xstyle={styles.copyright}>
+            {...stylex.props(styles.copyright)}>
             {copyright}
           </Text>
         </Grid>

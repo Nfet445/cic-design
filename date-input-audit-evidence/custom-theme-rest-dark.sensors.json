@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-value",
+    "args": {},
+    "surface": "popover",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "butter",
+    "state": "rest",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Event date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "butter",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": null,
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgba(243, 242, 226, 0.1)",
+      "backgroundColor": "rgb(46, 33, 23)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 40
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": false,
+      "focused": false,
+      "value": "January 25, 2026",
+      "alertText": "",
+      "describedText": ""
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "custom-theme-rest-dark.png",
+    "sha256": "9c9275fe3372939e659aa1a828a5b920bb8fdb0afb077db3ccfef2e28c9bfc49",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

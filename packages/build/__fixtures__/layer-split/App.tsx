@@ -53,6 +53,38 @@ export function App() {
         variant="destructive"
         xstyle={styles.themedButton}
       />
+      <Button id="xstyle-base" label="Base" width={101} />
+      <Button
+        id="xstyle-layered"
+        label="Layered"
+        width={101}
+        xstyle="fixture-layered-width"
+      />
+      <Button
+        id="xstyle-unlayered"
+        label="Unlayered"
+        width={101}
+        xstyle="fixture-unlayered-width"
+      />
+      <Button
+        id="xstyle-unlayered-over-layered"
+        label="Unlayered over layered"
+        width={101}
+        xstyle="fixture-layered-width fixture-unlayered-width"
+      />
+      <Button
+        id="xstyle-inline"
+        label="Inline"
+        width={101}
+        xstyle={['fixture-layered-width fixture-unlayered-width', {width: 123}]}
+      />
+      <Button
+        id="xstyle-style"
+        label="Style"
+        width={101}
+        xstyle={['fixture-layered-width fixture-unlayered-width', {width: 123}]}
+        style={{width: 129}}
+      />
       <span
         id="data-default"
         style={{color: dataVars['--color-data-categorical-orange']}}>

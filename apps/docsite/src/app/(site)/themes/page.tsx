@@ -186,7 +186,10 @@ function ThemeExplorerFallback() {
               hasButtons={false}
               hasSnap
               aria-label="Themes loading"
-              xstyle={[mobileCarouselStyle, styles.loadingMobileCarousel]}>
+              {...stylex.props(
+                mobileCarouselStyle,
+                styles.loadingMobileCarousel,
+              )}>
               {Array.from({length: 4}, (_, index) => (
                 <ThemeExplorerMobileCarouselItem key={index}>
                   <Skeleton width="100%" height={120} index={index + 3} />

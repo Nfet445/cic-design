@@ -480,7 +480,10 @@ describe('BottomSheet replace: the handoff', () => {
     expect(one).not.toHaveAttribute('data-sheet-stack-depth');
     // The retained panel stays put (no exit transform) and takes no pointer.
     expect(getPanel(one).style.transform).toBe('');
-    expect(getComputedStyle(getPanel(one)).pointerEvents).toBe('none');
+    // jsdom injects no Tailwind sheet, so the arm is read off the class set.
+    expect(getPanel(one).className.split(/\s+/)).toContain(
+      'pointer-events-none',
+    );
   });
 
   it('fades the replaced sheet only after the entering motion completes, then closes its dialog', () => {
@@ -1443,7 +1446,9 @@ describe('BottomSheet replace: non-modal sheets', () => {
     expect(one).toHaveAttribute('inert');
     expect(one).toHaveAttribute('aria-hidden', 'true');
     expect(two).not.toHaveAttribute('aria-modal');
-    expect(getPanel(one).className).not.toContain('sheetClosing');
+    expect(getPanel(one).className).not.toContain(
+      '[transition-timing-function:var(--ease-exit)]',
+    );
     // No stack attributes and no z-index band on either dialog.
     expect(one).not.toHaveAttribute('data-sheet-stack');
     expect(two).not.toHaveAttribute('data-sheet-stack');
@@ -1611,7 +1616,9 @@ describe('BottomSheet replace: non-modal sheets', () => {
     tap(screen.getByRole('button', {name: 'Next'}));
     expect(summary()).toEqual(['B:top:0']);
     expect(getDialog('A')).not.toHaveAttribute('data-sheet-stack');
-    expect(getPanel(getDialog('A')).className).toContain('sheetClosing');
+    expect(getPanel(getDialog('A')).className).toContain(
+      '[transition-timing-function:var(--ease-exit)]',
+    );
     expect(calls()).toEqual(['showPopover:A', 'showModal:B']);
   });
 

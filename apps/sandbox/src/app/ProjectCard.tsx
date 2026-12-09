@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Card} from '@astryxdesign/core/Card';
 import {VStack} from '@astryxdesign/core/Stack';
-import {shadowVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {shadowVars} from '@astryxdesign/core/theme';
 import type {SandboxPage} from './sandboxPages';
 
 const styles = stylex.create({

@@ -2,34 +2,26 @@
 
 /**
  * @file reducedMotionValues.test.ts
- * @input Core's component sources and reducedMotionFadeConsts
- * @output Every Reduce Motion fade arm that spells the cross-fade's duration
- *   or curve as a literal spells reducedMotionFadeConsts' value exactly. So
- *   does an arm that caps a theme duration at it.
- * @position Unit test beside reducedMotion.test.ts. A swizzled component
- *   cannot import the internal reducedMotion.stylex.ts, so it spells the
- *   values. This test keeps them one definition.
+ * @input Core's class maps and the reduced-motion cross-fade timing
+ * @output The duration, duration cap, and curve literals agree with the timing table.
+ * @position Tailwind reads literal class names, not TypeScript values.
  */
 
 import {readdirSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {describe, expect, it} from 'vitest';
-import {
-  reducedMotionFadeConsts,
-  reducedMotionKeys,
-} from './reducedMotion.stylex';
+import {REDUCED_MOTION_FADE_QUERY} from './reducedMotion';
+import {reducedMotionCrossFade} from './uikit/timing';
 
 describe("the cross-fade's values spelled in components", () => {
-  it('equal reducedMotionFadeConsts wherever a fade arm spells them', () => {
+  it('equal the timing table wherever a fade arm spells them', () => {
     const root = resolve(__dirname, '..');
-    const arm = new RegExp(
-      `'${reducedMotionKeys.fade.replace(/[()]/g, '\\$&')}':\\s*'([^']*)'`,
-      'g',
-    );
-    // A theme duration capped under Reduce Motion is capped at the
-    // cross-fade's bound: `min(<duration token>, <cap>)`.
-    const capped =
-      /`min\(\$\{durationVars\['--duration-[a-z-]+'\]\},\s*([\d.]+m?s)\)`/g;
+    // A class spells the Reduce Motion fade key either as Tailwind's two
+    // stacked variants or as the media query itself, written as a variant.
+    const spellings = [
+      'motion-reduce:pointer-coarse:',
+      `[@media_${REDUCED_MOTION_FADE_QUERY.replaceAll(' ', '_')}]:`,
+    ];
     const spelled: string[] = [];
     const offenders: string[] = [];
     const walk = (dir: string) => {
@@ -40,30 +32,57 @@ describe("the cross-fade's values spelled in components", () => {
             walk(path);
           }
         } else if (
-          /\.tsx?$/.test(entry.name) &&
-          !/\.(test|spec|stories)\.tsx?$/.test(entry.name)
+          entry.name.endsWith('Classes.ts') &&
+          !/\.(test|spec|stories)\.ts$/.test(entry.name)
         ) {
           const source = readFileSync(path, 'utf8');
-          for (const match of source.matchAll(capped)) {
-            const where = `${path.slice(root.length)}: ${match[0]}`;
-            spelled.push(where);
-            if (match[1].trim() !== reducedMotionFadeConsts.duration) {
-              offenders.push(where);
-            }
-          }
-          for (const match of source.matchAll(arm)) {
-            const value = match[1];
-            const where = `${path.slice(root.length)}: ${value}`;
-            // A zero duration applies a change at once; it is not a fade.
-            if (/^[\d.]+m?s$/.test(value) && parseFloat(value) !== 0) {
-              spelled.push(where);
-              if (value !== reducedMotionFadeConsts.duration) {
-                offenders.push(where);
+          for (const spelling of spellings) {
+            for (
+              let at = source.indexOf(spelling);
+              at >= 0;
+              at = source.indexOf(spelling, at + 1)
+            ) {
+              const className = source
+                .slice(at + spelling.length)
+                .split(/[\s'`]/)[0];
+              const duration =
+                /(?:duration-\[|\[transition-duration:)([^\]]+)\]/.exec(
+                  className,
+                )?.[1];
+              const easing =
+                /(?:ease-\[|\[transition-timing-function:)([^\]]+)\]/.exec(
+                  className,
+                )?.[1];
+              const where = `${path.slice(root.length)}: ${className}`;
+
+              if (duration != null) {
+                const times = Array.from(
+                  duration.matchAll(/([\d.]+)(ms|s)\b/g),
+                  ([, value, unit]) =>
+                    Number(value) * (unit === 's' ? 1000 : 1),
+                );
+                for (const [index, ms] of times.entries()) {
+                  // A leading 10 ms settling transition is not the opacity fade.
+                  if (
+                    ms === 0 ||
+                    (index === 0 && ms === 10 && times.length === 2)
+                  ) {
+                    continue;
+                  }
+                  spelled.push(where);
+                  if (ms !== reducedMotionCrossFade.durationMs) {
+                    offenders.push(where);
+                  }
+                }
               }
-            } else if (value.startsWith('cubic-bezier')) {
-              spelled.push(where);
-              if (value !== reducedMotionFadeConsts.easing) {
-                offenders.push(where);
+              if (easing != null && easing.startsWith('cubic-bezier')) {
+                spelled.push(where);
+                if (
+                  easing.replace(/[_\s]/g, '') !==
+                  `cubic-bezier(${reducedMotionCrossFade.curve.join(',')})`
+                ) {
+                  offenders.push(where);
+                }
               }
             }
           }

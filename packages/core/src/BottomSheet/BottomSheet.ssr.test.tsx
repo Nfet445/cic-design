@@ -83,19 +83,21 @@ describe('BottomSheet: open on the server (FR17)', () => {
   });
 
   it('opens settled after hydration, without its rise, and animates a later open (spec:AST-013 FR13)', async () => {
-    const entryMotion = (dialog: HTMLDialogElement) =>
-      getComputedStyle(
-        dialog.querySelector('.astryx-bottom-sheet') as HTMLElement,
-      ).transitionDuration;
+    // The settled-entry arm is the `0.01s` duration class; jsdom does not
+    // resolve the Tailwind sheet, so the class set is the evidence.
+    const isSettledEntry = (dialog: HTMLDialogElement) =>
+      (dialog.querySelector('.astryx-bottom-sheet') as HTMLElement).className
+        .split(/\s+/)
+        .includes('[transition-duration:0.01s]');
     // A client-opened BottomSheet plays its rise.
     const client = document.createElement('div');
     document.body.appendChild(client);
     const clientRoot = createRoot(client);
     await act(async () => clientRoot.render(tree(true)));
-    const clientMotion = entryMotion(
+    const clientSettled = isSettledEntry(
       client.querySelector('dialog') as HTMLDialogElement,
     );
-    expect(clientMotion).not.toBe('.01s');
+    expect(clientSettled).toBe(false);
     await act(async () => clientRoot.unmount());
 
     // One open on the server opens where it rests once hydrated.
@@ -107,14 +109,14 @@ describe('BottomSheet: open on the server (FR17)', () => {
       root = hydrateRoot(container, tree(true));
     });
     const dialog = container.querySelector('dialog') as HTMLDialogElement;
-    expect(entryMotion(dialog)).toBe('.01s');
+    expect(isSettledEntry(dialog)).toBe(true);
 
     // Closed and opened again, it animates as a client open does.
     await act(async () => root.render(tree(false)));
     await act(async () => root.render(tree(true)));
     expect(
-      entryMotion(container.querySelector('dialog') as HTMLDialogElement),
-    ).toBe(clientMotion);
+      isSettledEntry(container.querySelector('dialog') as HTMLDialogElement),
+    ).toBe(clientSettled);
     await act(async () => root.unmount());
   });
 
@@ -146,25 +148,25 @@ describe('BottomSheet: open on the server (FR17)', () => {
       ) as HTMLDialogElement;
       expect(dialog).toHaveAttribute('aria-modal', 'true');
       expect(
-        getComputedStyle(
-          dialog.querySelector('.astryx-bottom-sheet') as HTMLElement,
-        ).transitionDuration,
-      ).toBe('.01s');
+        (dialog.querySelector('.astryx-bottom-sheet') as HTMLElement).className
+          .split(/\s+/)
+          .includes('[transition-duration:0.01s]'),
+      ).toBe(true);
     }
     await act(async () => root.unmount());
   });
 
   it('releases the settled transition once the settled entry ends, so a drag settles with its usual glide', async () => {
-    const panelDuration = (container: HTMLElement) =>
-      getComputedStyle(
-        container.querySelector('.astryx-bottom-sheet') as HTMLElement,
-      ).transitionDuration;
+    const settledEntry = (container: HTMLElement) =>
+      (container.querySelector('.astryx-bottom-sheet') as HTMLElement).className
+        .split(/\s+/)
+        .includes('[transition-duration:0.01s]');
     // A client-opened sheet's usual transition.
     const client = document.createElement('div');
     document.body.appendChild(client);
     const clientRoot = createRoot(client);
     await act(async () => clientRoot.render(tree(true)));
-    const usual = panelDuration(client);
+    const usual = settledEntry(client);
     await act(async () => clientRoot.unmount());
 
     const container = document.createElement('div');
@@ -174,14 +176,14 @@ describe('BottomSheet: open on the server (FR17)', () => {
     await act(async () => {
       root = hydrateRoot(container, tree(true));
     });
-    expect(panelDuration(container)).toBe('.01s');
+    expect(settledEntry(container)).toBe(true);
     // The settled rise ends; the sheet stays open with its usual transition.
     fireEvent.transitionEnd(
       container.querySelector('.astryx-bottom-sheet') as HTMLElement,
       {propertyName: 'transform'},
     );
     expect(container.querySelector('dialog')).toHaveAttribute('open');
-    expect(panelDuration(container)).toBe(usual);
+    expect(settledEntry(container)).toBe(usual);
     await act(async () => root.unmount());
   });
 });

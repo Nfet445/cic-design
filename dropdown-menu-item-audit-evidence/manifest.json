@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "component": "core/DropdownMenuItem",
+  "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+  "frames": [
+    {
+      "key": "neutral-light",
+      "image": "neutral-light.png",
+      "receipt": "neutral-light.sensors.json"
+    },
+    {
+      "key": "neutral-dark",
+      "image": "neutral-dark.png",
+      "receipt": "neutral-dark.sensors.json"
+    },
+    {
+      "key": "focus-light",
+      "image": "focus-light.png",
+      "receipt": "focus-light.sensors.json"
+    },
+    {
+      "key": "focus-dark",
+      "image": "focus-dark.png",
+      "receipt": "focus-dark.sensors.json"
+    },
+    {
+      "key": "hover-light",
+      "image": "hover-light.png",
+      "receipt": "hover-light.sensors.json"
+    },
+    {
+      "key": "hover-dark",
+      "image": "hover-dark.png",
+      "receipt": "hover-dark.sensors.json"
+    },
+    {
+      "key": "butter-light",
+      "image": "butter-light.png",
+      "receipt": "butter-light.sensors.json"
+    },
+    {
+      "key": "butter-dark",
+      "image": "butter-dark.png",
+      "receipt": "butter-dark.sensors.json"
+    },
+    {
+      "key": "rtl-light",
+      "image": "rtl-light.png",
+      "receipt": "rtl-light.sensors.json"
+    },
+    {
+      "key": "rtl-dark",
+      "image": "rtl-dark.png",
+      "receipt": "rtl-dark.sensors.json"
+    },
+    {
+      "key": "narrow-light",
+      "image": "narrow-light.png",
+      "receipt": "narrow-light.sensors.json"
+    },
+    {
+      "key": "narrow-dark",
+      "image": "narrow-dark.png",
+      "receipt": "narrow-dark.sensors.json"
+    }
+  ]
+}

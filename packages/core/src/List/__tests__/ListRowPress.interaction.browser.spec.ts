@@ -12,8 +12,8 @@
  *   is blocked (Chromium screencast, WebKit video); the release does no
  *   Layout or Paint; storyboards of the release and of the blocked window
  * @position Interaction evidence for the row press layer
- *   (privateAttributes/press.stylex.ts `rowPressLayerStyles.cell`) as composed by Item
- *   (List rows) and TreeList rows
+ *   (privateAttributes/pressClasses.ts `rowPressLayerClassName`) as composed
+ *   by Item (List rows) and TreeList rows
  *
  * The press strength is read from pixels: the row's own background before
  * the press is strength 0, the frame the press is believed is strength 1, and
@@ -805,7 +805,7 @@ test('WebKit: the release keeps fading while the main thread is blocked (video)'
   const path = await video?.path();
   expect(path).toBeTruthy();
   const bytes = (await readFile(path as string)).toString('base64');
-  const decoder = await chromium.launch();
+  const decoder = await chromium.launch({args: ['--use-mock-keychain']});
   try {
     const playerContext = await decoder.newContext();
     await keepRequestsLocal(playerContext);

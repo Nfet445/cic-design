@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "component": "core/DateInput",
+  "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+  "frames": [
+    {
+      "key": "empty-rest-light",
+      "image": "empty-rest-light.png",
+      "receipt": "empty-rest-light.sensors.json"
+    },
+    {
+      "key": "empty-rest-dark",
+      "image": "empty-rest-dark.png",
+      "receipt": "empty-rest-dark.sensors.json"
+    },
+    {
+      "key": "valued-rest-light",
+      "image": "valued-rest-light.png",
+      "receipt": "valued-rest-light.sensors.json"
+    },
+    {
+      "key": "valued-rest-dark",
+      "image": "valued-rest-dark.png",
+      "receipt": "valued-rest-dark.sensors.json"
+    },
+    {
+      "key": "valued-hover-light",
+      "image": "valued-hover-light.png",
+      "receipt": "valued-hover-light.sensors.json"
+    },
+    {
+      "key": "valued-hover-dark",
+      "image": "valued-hover-dark.png",
+      "receipt": "valued-hover-dark.sensors.json"
+    },
+    {
+      "key": "focus-toggle-light",
+      "image": "focus-toggle-light.png",
+      "receipt": "focus-toggle-light.sensors.json"
+    },
+    {
+      "key": "focus-toggle-dark",
+      "image": "focus-toggle-dark.png",
+      "receipt": "focus-toggle-dark.sensors.json"
+    },
+    {
+      "key": "focus-input-light",
+      "image": "focus-input-light.png",
+      "receipt": "focus-input-light.sensors.json"
+    },
+    {
+      "key": "focus-input-dark",
+      "image": "focus-input-dark.png",
+      "receipt": "focus-input-dark.sensors.json"
+    },
+    {
+      "key": "typed-invalid-light",
+      "image": "typed-invalid-light.png",
+      "receipt": "typed-invalid-light.sensors.json"
+    },
+    {
+      "key": "typed-invalid-dark",
+      "image": "typed-invalid-dark.png",
+      "receipt": "typed-invalid-dark.sensors.json"
+    },
+    {
+      "key": "open-calendar-light",
+      "image": "open-calendar-light.png",
+      "receipt": "open-calendar-light.sensors.json"
+    },
+    {
+      "key": "open-calendar-dark",
+      "image": "open-calendar-dark.png",
+      "receipt": "open-calendar-dark.sensors.json"
+    },
+    {
+      "key": "size-sm-light",
+      "image": "size-sm-light.png",
+      "receipt": "size-sm-light.sensors.json"
+    },
+    {
+      "key": "size-sm-dark",
+      "image": "size-sm-dark.png",
+      "receipt": "size-sm-dark.sensors.json"
+    },
+    {
+      "key": "size-lg-light",
+      "image": "size-lg-light.png",
+      "receipt": "size-lg-light.sensors.json"
+    },
+    {
+      "key": "size-lg-dark",
+      "image": "size-lg-dark.png",
+      "receipt": "size-lg-dark.sensors.json"
+    },
+    {
+      "key": "busy-rest-light",
+      "image": "busy-rest-light.png",
+      "receipt": "busy-rest-light.sensors.json"
+    },
+    {
+      "key": "busy-rest-dark",
+      "image": "busy-rest-dark.png",
+      "receipt": "busy-rest-dark.sensors.json"
+    },
+    {
+      "key": "busy-hover-light",
+      "image": "busy-hover-light.png",
+      "receipt": "busy-hover-light.sensors.json"
+    },
+    {
+      "key": "busy-hover-dark",
+      "image": "busy-hover-dark.png",
+      "receipt": "busy-hover-dark.sensors.json"
+    },
+    {
+      "key": "busy-focus-input-light",
+      "image": "busy-focus-input-light.png",
+      "receipt": "busy-focus-input-light.sensors.json"
+    },
+    {
+      "key": "busy-focus-input-dark",
+      "image": "busy-focus-input-dark.png",
+      "receipt": "busy-focus-input-dark.sensors.json"
+    },
+    {
+      "key": "disabled-rest-light",
+      "image": "disabled-rest-light.png",
+      "receipt": "disabled-rest-light.sensors.json"
+    },
+    {
+      "key": "disabled-rest-dark",
+      "image": "disabled-rest-dark.png",
+      "receipt": "disabled-rest-dark.sensors.json"
+    },
+    {
+      "key": "disabled-hover-light",
+      "image": "disabled-hover-light.png",
+      "receipt": "disabled-hover-light.sensors.json"
+    },
+    {
+      "key": "disabled-hover-dark",
+      "image": "disabled-hover-dark.png",
+      "receipt": "disabled-hover-dark.sensors.json"
+    },
+    {
+      "key": "disabled-focus-input-light",
+      "image": "disabled-focus-input-light.png",
+      "receipt": "disabled-focus-input-light.sensors.json"
+    },
+    {
+      "key": "disabled-focus-input-dark",
+      "image": "disabled-focus-input-dark.png",
+      "receipt": "disabled-focus-input-dark.sensors.json"
+    },
+    {
+      "key": "disabled-message-focus-light",
+      "image": "disabled-message-focus-light.png",
+      "receipt": "disabled-message-focus-light.sensors.json"
+    },
+    {
+      "key": "disabled-message-focus-dark",
+      "image": "disabled-message-focus-dark.png",
+      "receipt": "disabled-message-focus-dark.sensors.json"
+    },
+    {
+      "key": "status-error-light",
+      "image": "status-error-light.png",
+      "receipt": "status-error-light.sensors.json"
+    },
+    {
+      "key": "status-error-dark",
+      "image": "status-error-dark.png",
+      "receipt": "status-error-dark.sensors.json"
+    },
+    {
+      "key": "status-warning-light",
+      "image": "status-warning-light.png",
+      "receipt": "status-warning-light.sensors.json"
+    },
+    {
+      "key": "status-warning-dark",
+      "image": "status-warning-dark.png",
+      "receipt": "status-warning-dark.sensors.json"
+    },
+    {
+      "key": "status-success-light",
+      "image": "status-success-light.png",
+      "receipt": "status-success-light.sensors.json"
+    },
+    {
+      "key": "status-success-dark",
+      "image": "status-success-dark.png",
+      "receipt": "status-success-dark.sensors.json"
+    },
+    {
+      "key": "clearable-rest-light",
+      "image": "clearable-rest-light.png",
+      "receipt": "clearable-rest-light.sensors.json"
+    },
+    {
+      "key": "clearable-rest-dark",
+      "image": "clearable-rest-dark.png",
+      "receipt": "clearable-rest-dark.sensors.json"
+    },
+    {
+      "key": "clearable-hover-clear-light",
+      "image": "clearable-hover-clear-light.png",
+      "receipt": "clearable-hover-clear-light.sensors.json"
+    },
+    {
+      "key": "clearable-hover-clear-dark",
+      "image": "clearable-hover-clear-dark.png",
+      "receipt": "clearable-hover-clear-dark.sensors.json"
+    },
+    {
+      "key": "native-rest-light",
+      "image": "native-rest-light.png",
+      "receipt": "native-rest-light.sensors.json"
+    },
+    {
+      "key": "native-rest-dark",
+      "image": "native-rest-dark.png",
+      "receipt": "native-rest-dark.sensors.json"
+    },
+    {
+      "key": "native-busy-light",
+      "image": "native-busy-light.png",
+      "receipt": "native-busy-light.sensors.json"
+    },
+    {
+      "key": "native-busy-dark",
+      "image": "native-busy-dark.png",
+      "receipt": "native-busy-dark.sensors.json"
+    },
+    {
+      "key": "sheet-rest-light",
+      "image": "sheet-rest-light.png",
+      "receipt": "sheet-rest-light.sensors.json"
+    },
+    {
+      "key": "sheet-rest-dark",
+      "image": "sheet-rest-dark.png",
+      "receipt": "sheet-rest-dark.sensors.json"
+    },
+    {
+      "key": "sheet-busy-light",
+      "image": "sheet-busy-light.png",
+      "receipt": "sheet-busy-light.sensors.json"
+    },
+    {
+      "key": "sheet-busy-dark",
+      "image": "sheet-busy-dark.png",
+      "receipt": "sheet-busy-dark.sensors.json"
+    },
+    {
+      "key": "styling-parts-light",
+      "image": "styling-parts-light.png",
+      "receipt": "styling-parts-light.sensors.json"
+    },
+    {
+      "key": "styling-parts-dark",
+      "image": "styling-parts-dark.png",
+      "receipt": "styling-parts-dark.sensors.json"
+    },
+    {
+      "key": "custom-theme-rest-light",
+      "image": "custom-theme-rest-light.png",
+      "receipt": "custom-theme-rest-light.sensors.json"
+    },
+    {
+      "key": "custom-theme-rest-dark",
+      "image": "custom-theme-rest-dark.png",
+      "receipt": "custom-theme-rest-dark.sensors.json"
+    },
+    {
+      "key": "custom-theme-busy-light",
+      "image": "custom-theme-busy-light.png",
+      "receipt": "custom-theme-busy-light.sensors.json"
+    },
+    {
+      "key": "custom-theme-busy-dark",
+      "image": "custom-theme-busy-dark.png",
+      "receipt": "custom-theme-busy-dark.sensors.json"
+    },
+    {
+      "key": "custom-theme-disabled-light",
+      "image": "custom-theme-disabled-light.png",
+      "receipt": "custom-theme-disabled-light.sensors.json"
+    },
+    {
+      "key": "custom-theme-disabled-dark",
+      "image": "custom-theme-disabled-dark.png",
+      "receipt": "custom-theme-disabled-dark.sensors.json"
+    },
+    {
+      "key": "custom-theme-open-light",
+      "image": "custom-theme-open-light.png",
+      "receipt": "custom-theme-open-light.sensors.json"
+    },
+    {
+      "key": "custom-theme-open-dark",
+      "image": "custom-theme-open-dark.png",
+      "receipt": "custom-theme-open-dark.sensors.json"
+    },
+    {
+      "key": "rtl-clearable-light",
+      "image": "rtl-clearable-light.png",
+      "receipt": "rtl-clearable-light.sensors.json"
+    },
+    {
+      "key": "rtl-clearable-dark",
+      "image": "rtl-clearable-dark.png",
+      "receipt": "rtl-clearable-dark.sensors.json"
+    },
+    {
+      "key": "rtl-open-light",
+      "image": "rtl-open-light.png",
+      "receipt": "rtl-open-light.sensors.json"
+    },
+    {
+      "key": "rtl-open-dark",
+      "image": "rtl-open-dark.png",
+      "receipt": "rtl-open-dark.sensors.json"
+    },
+    {
+      "key": "narrow-fine-light",
+      "image": "narrow-fine-light.png",
+      "receipt": "narrow-fine-light.sensors.json"
+    },
+    {
+      "key": "narrow-fine-dark",
+      "image": "narrow-fine-dark.png",
+      "receipt": "narrow-fine-dark.sensors.json"
+    },
+    {
+      "key": "narrow-coarse-native-light",
+      "image": "narrow-coarse-native-light.png",
+      "receipt": "narrow-coarse-native-light.sensors.json"
+    },
+    {
+      "key": "narrow-coarse-native-dark",
+      "image": "narrow-coarse-native-dark.png",
+      "receipt": "narrow-coarse-native-dark.sensors.json"
+    },
+    {
+      "key": "narrow-coarse-sheet-open-light",
+      "image": "narrow-coarse-sheet-open-light.png",
+      "receipt": "narrow-coarse-sheet-open-light.sensors.json"
+    },
+    {
+      "key": "narrow-coarse-sheet-open-dark",
+      "image": "narrow-coarse-sheet-open-dark.png",
+      "receipt": "narrow-coarse-sheet-open-dark.sensors.json"
+    },
+    {
+      "key": "forced-colors-focus-input-light",
+      "image": "forced-colors-focus-input-light.png",
+      "receipt": "forced-colors-focus-input-light.sensors.json"
+    },
+    {
+      "key": "forced-colors-focus-input-dark",
+      "image": "forced-colors-focus-input-dark.png",
+      "receipt": "forced-colors-focus-input-dark.sensors.json"
+    }
+  ]
+}

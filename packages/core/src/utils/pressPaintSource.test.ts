@@ -3,8 +3,7 @@
 /**
  * @file pressPaintSource.test.ts
  * @input The core source tree
- * @output Fails when the touch press's paint formula is written anywhere but
- *   interactionOverlay.stylex.ts
+ * @output Only the Tailwind overlay adapter publishes the paint formula
  * @position Guards the one-source rule for the press paint: a copied
  *   `color-mix` across files is where a component quietly stops responding to
  *   the theme while the rest keep working. Components paint
@@ -16,13 +15,12 @@ import {join, relative} from 'node:path';
 import {describe, expect, it} from 'vitest';
 
 const SRC = join(__dirname, '..');
-const ONE_SOURCE = 'utils/interactionOverlay.stylex.ts';
-/**
- * The formula's shape: the pressed token mixed at a computed strength, as
- * StyleX source (`${colorVars['--color-overlay-pressed']}`) or as plain CSS.
- */
 const FORMULA =
-  /color-mix\(in srgb,\s*(?:\$\{colorVars\['--color-overlay-pressed'\]\}|var\(--color-overlay-pressed\))\s*calc\(/;
+  /color-mix\(\s*in[\s_]+srgb,\s*var\(--color-overlay-pressed\)[\s_]*calc\(/g;
+
+const CLASS_ADAPTER = 'utils/interactionOverlayClasses.ts';
+const PAINT =
+  'color-mix(insrgb,var(--color-overlay-pressed)calc(var(--astryx-press-alpha)*100%),transparent)';
 
 function* sourceFiles(dir: string): Generator<string> {
   for (const entry of readdirSync(dir)) {
@@ -41,25 +39,26 @@ function* sourceFiles(dir: string): Generator<string> {
   }
 }
 
-describe('the touch press paint has one source', () => {
-  it('writes the pressed-token-at-strength formula in interactionOverlay.stylex.ts and nowhere else', () => {
-    const offenders: string[] = [];
-    let declaredInSource = 0;
+describe('the touch press paint adapter', () => {
+  it('publishes the formula once and leaves all other code to read it', () => {
+    const publishers = new Map<string, string[]>();
     for (const file of sourceFiles(SRC)) {
-      const text = readFileSync(file, 'utf8');
-      const rel = relative(SRC, file).split('\\').join('/');
-      // Doc comments describe the formula in words; only code counts.
-      const code = text
+      const code = readFileSync(file, 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/^\s*\/\/.*$/gm, '');
-      const hits = code.match(new RegExp(FORMULA.source, 'g')) ?? [];
-      if (rel === ONE_SOURCE) {
-        declaredInSource = hits.length;
-      } else if (hits.length > 0) {
-        offenders.push(`${rel} (${hits.length})`);
+      const formulas = Array.from(
+        code.matchAll(FORMULA),
+        match => code.slice(match.index).split(/[`\]'\n]/)[0],
+      );
+      if (formulas.length > 0) {
+        publishers.set(relative(SRC, file).split('\\').join('/'), formulas);
       }
     }
-    expect(declaredInSource).toBe(1);
-    expect(offenders).toEqual([]);
+    expect([...publishers.keys()]).toEqual([CLASS_ADAPTER]);
+    for (const formulas of publishers.values()) {
+      expect(formulas.map(formula => formula.replace(/[\s_]/g, ''))).toEqual([
+        PAINT,
+      ]);
+    }
   });
 });

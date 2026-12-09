@@ -8,8 +8,9 @@ import {
   usePressFeedback,
 } from '@astryxdesign/core/hooks';
 import {
-  focusOutlineStyles,
-  interactionOverlayStyles,
+  focusOutlineWithinClassName,
+  interactionOverlayBackgroundImageClassName,
+  interactionOverlayPressedAlphaClassName,
 } from '@astryxdesign/core/utils';
 import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
 import {Text} from '@astryxdesign/core/Text';
@@ -27,11 +28,11 @@ import {
  *
  * - `useClickableContainer` gives the surface its press rules: a press on the
  *   words acts, a press on a nested link or a text drag does not.
- * - `usePressFeedback` plus `interactionOverlayStyles.backgroundColor` paint
- *   the system's hover tint and the touch press on the surface.
+ * - `usePressFeedback` plus the overlay's image and press-strength class arms
+ *   paint the system's hover tint and the touch press on the surface.
  * - A visually hidden native `<button>` (or `<a>` for a destination) is the
  *   named control: it carries the role, the name and the Tab stop.
- * - `focusOutlineStyles.focusWithin` draws the shared focus ring, the one
+ * - `focusOutlineWithinClassName` draws the shared focus ring, the one
  *   ClickableCard draws, on the surface while its control has keyboard focus.
  */
 const meta: Meta = {
@@ -41,7 +42,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'A pressable surface without Card chrome: `useClickableContainer` for the press rules, `usePressFeedback` with `interactionOverlayStyles.backgroundColor` for the hover tint and touch press, a visually hidden `<button>` (or `<a>` for a destination) as the named control, and `focusOutlineStyles.focusWithin` for the shared focus ring, the one ClickableCard draws. Use it when a surface owns its own box; use ClickableCard when the surface is a card.',
+          'A pressable surface without Card chrome: `useClickableContainer` for the press rules, `usePressFeedback` with `interactionOverlayBackgroundImageClassName` and `interactionOverlayPressedAlphaClassName` in `className` for the hover tint and touch press, a visually hidden `<button>` (or `<a>` for a destination) as the named control, and `focusOutlineWithinClassName` for the shared focus ring, the one ClickableCard draws. Use it when a surface owns its own box; use ClickableCard when the surface is a card.',
       },
     },
   },
@@ -84,6 +85,9 @@ function PressableQuote({label, href, onPress, children}: PressableQuoteProps) {
     href,
     onClick: onPress,
   });
+  // The overlay and the ring are class arms, so they join `className` beside
+  // the StyleX surface rather than resolving inside `stylex.props`.
+  const surfaceProps = stylex.props(styles.surface);
   return (
     <div
       ref={containerRef}
@@ -91,11 +95,15 @@ function PressableQuote({label, href, onPress, children}: PressableQuoteProps) {
       onClick={onClick}
       onMouseUp={onMouseUp}
       onPointerDown={onPointerDown}
-      {...stylex.props(
-        styles.surface,
-        interactionOverlayStyles.backgroundColor,
-        focusOutlineStyles.focusWithin,
-      )}>
+      {...surfaceProps}
+      className={[
+        surfaceProps.className,
+        interactionOverlayBackgroundImageClassName,
+        interactionOverlayPressedAlphaClassName,
+        focusOutlineWithinClassName,
+      ]
+        .filter(Boolean)
+        .join(' ')}>
       <VisuallyHidden>
         {href != null ? (
           <a

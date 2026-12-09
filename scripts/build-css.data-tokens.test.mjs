@@ -7,6 +7,7 @@
  * @position Distribution regression guard for spec:AST-066 FR3/FR12
  */
 
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -27,6 +28,29 @@ describe('prebuilt Core data variables (spec:AST-066)', () => {
     );
   }, 180_000);
 
+  it('resolves the public entry in Node with every legacy reference unchanged', () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import {dataVars} from '@astryxdesign/core/theme/dataTokens';
+      import {dataVars as legacy} from '@astryxdesign/core/theme/dataTokens.stylex';
+      assert.equal(dataVars, legacy);
+      process.stdout.write(JSON.stringify(dataVars));
+    `,
+      ],
+      {cwd: path.join(ROOT, 'packages/core'), encoding: 'utf8'},
+    );
+    expect(JSON.parse(output)).toEqual(
+      Object.fromEntries(
+        Object.keys(dataTokenDefaults).map(name => [name, `var(${name})`]),
+      ),
+    );
+  });
+
   it('defines all 56 defaults exactly once with canonical values', () => {
     expect(Object.keys(dataTokenDefaults)).toHaveLength(56);
     const declarations = [...css.matchAll(/(--color-data-[\w-]+):([^;}]+)/g)];
@@ -38,7 +62,7 @@ describe('prebuilt Core data variables (spec:AST-066)', () => {
     }
   });
 
-  it('uses the same layered root-plus-group-class shape as other defineVars defaults', () => {
+  it('declares the group on :root beside the token defaults, inside the layer', () => {
     const layer = css.indexOf('@layer astryx-base {');
     expect(layer).toBeGreaterThan(0);
     const blocks = [...css.matchAll(/([^{}]+)\{([^{}]+)\}/g)];
@@ -49,8 +73,8 @@ describe('prebuilt Core data variables (spec:AST-066)', () => {
     expect(data).toBeDefined();
     expect(colors).toBeDefined();
     expect(data.index).toBeGreaterThan(layer);
-    expect(data[1].trim()).toMatch(/^:root,\s*\.\w+$/);
-    expect(colors[1].trim()).toMatch(/^:root,\s*\.\w+$/);
+    expect(data[1].trim()).toBe(':root');
+    expect(colors[1].trim()).toBe(':root');
     expect(
       css
         .slice(data.index + data[0].length)

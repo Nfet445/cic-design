@@ -3,7 +3,7 @@
 /**
  * @file DropdownMenuForcedColors.test.tsx
  * @input vitest, @testing-library/react, DropdownMenu row components, the
- *   forced-colors CSS helper
+ *   shared ring and menu-row state classes
  * @output Asserts every focusable menu row draws the standard focus ring,
  *   inset by its own width, which forced colors keep
  * @position Component-local; the real-engine frames live in
@@ -17,14 +17,20 @@
  * standard focus ring after keyboard input, inset by the ring's own width, in
  * every color mode; forced colors keep an outline where they drop the
  * overlay, and leave labels, icons, and end content under user-agent control.
- * jsdom cannot render forced colors, so these assert the compiled rules each
- * focusable row carries; the Chromium spec observes the rendered result.
+ * jsdom neither renders forced colors nor loads the built sheet, so these
+ * assert that each focusable row carries the shared ring class and its state
+ * class; the sheet test asserts the declarations and the Chromium spec
+ * observes the rendered result.
  */
 
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {getAllInjectedCss} from '../__tests__/forcedColors';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
+import {
+  menuRowPaintedStateClassName,
+  menuRowStateClassName,
+} from './menuRowStateClasses';
 import {DropdownMenu} from './DropdownMenu';
 import {DropdownMenuItem} from './DropdownMenuItem';
 import {DropdownMenuCheckboxItem} from './DropdownMenuCheckboxItem';
@@ -58,42 +64,25 @@ beforeEach(() => {
 });
 
 /**
- * The declarations the row's own classes apply, joined into one string: on
- * `:focus-visible` (the ring), or unconditionally.
+ * The row carries every atom of the shared ring and of its state class (the
+ * inset offset and fill). The declarations themselves live in the built
+ * sheet, which `Layout/tailwindStylesheet.source-build.test.mjs` asserts;
+ * jsdom does not load it.
  */
-function rowDeclarations(
-  row: HTMLElement,
-  condition: ':focus-visible' | '' = ':focus-visible',
-): string {
-  const css = getAllInjectedCss();
-  const declarations: string[] = [];
-  for (const className of Array.from(row.classList)) {
-    const escaped = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(
-      condition === ''
-        ? // StyleX may raise a rule's priority with `:not(#\#)` suffixes.
-          `\\.${escaped}(?::not\\(#\\\\#\\))*\\s*\\{([^}]*)\\}`
-        : `\\.${escaped}:focus-visible[^{,]*\\{([^}]*)\\}`,
-      'g',
-    );
-    for (const match of css.matchAll(pattern)) {
-      declarations.push(match[1] ?? '');
-    }
+function expectSystemFocusOutline(row: HTMLElement, stateClassName: string) {
+  const atoms = [
+    ...focusOutlineFocusVisibleClassName.split(/\s+/),
+    ...stateClassName.split(/\s+/),
+  ];
+  expect(atoms.length).toBeGreaterThan(0);
+  for (const className of atoms) {
+    expect(row).toHaveClass(className);
   }
-  return declarations.join(' ');
-}
-
-function expectSystemFocusOutline(row: HTMLElement) {
-  const declarations = rowDeclarations(row);
-  expect(declarations).toContain('outline-width: var(--focus-outline-width)');
-  expect(declarations).toContain('outline-style: var(--focus-outline-style)');
-  expect(declarations).toContain('outline-color: var(--focus-outline-color)');
-  expect(declarations).not.toContain('background-color: highlight');
-  expect(declarations).not.toContain('color: highlighttext');
-  // Inset by the ring's own width, from the token rather than a fixed length.
-  expect(rowDeclarations(row, '').replace(/\s+/g, '')).toContain(
-    'outline-offset:calc(-1*var(--focus-outline-width))',
-  );
+  // The row's own classes force no colors: forced colors keep the UA's
+  // choices for labels, icons and end content.
+  for (const className of Array.from(row.classList)) {
+    expect(className).not.toContain('forced-colors');
+  }
 }
 
 async function openMenu() {
@@ -111,6 +100,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
     await openMenu();
     expectSystemFocusOutline(
       screen.getByRole('menuitem', {name: 'Edit', hidden: true}),
+      menuRowPaintedStateClassName,
     );
   });
 
@@ -121,6 +111,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
     await openMenu();
     expectSystemFocusOutline(
       screen.getByRole('menuitem', {name: 'Edit', hidden: true}),
+      menuRowPaintedStateClassName,
     );
   });
 
@@ -137,6 +128,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
     await openMenu();
     expectSystemFocusOutline(
       screen.getByRole('menuitem', {name: 'Delete', hidden: true}),
+      menuRowPaintedStateClassName,
     );
   });
 
@@ -152,6 +144,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
         name: /Show archived/,
         hidden: true,
       }),
+      menuRowStateClassName,
     );
   });
 
@@ -169,6 +162,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
     await openMenu();
     expectSystemFocusOutline(
       screen.getByRole('menuitemradio', {name: /Newest/, hidden: true}),
+      menuRowStateClassName,
     );
   });
 
@@ -183,6 +177,7 @@ describe('a focused menu row draws the standard focus ring, kept under forced co
     await openMenu();
     expectSystemFocusOutline(
       screen.getByRole('menuitem', {name: /Share/, hidden: true}),
+      menuRowPaintedStateClassName,
     );
   });
 });

@@ -2,73 +2,26 @@
 
 /**
  * @file RadioListItem.press.source-build.test.mjs
- * @input Uses Babel, the StyleX plugin as the package stylesheet compiles it,
- *   and the RadioListItem source and its press paint's owner module
- *   (privateAttributes/press.stylex.ts)
- * @output Verifies the shipped mouse press reaches the radio circle through an
- *   inherited custom property, with no `:has()` ancestor scan. Its press
- *   exempts the nested controls the row's container rule names
- * @position Regression test for the compiled CSS of the RadioListItem module
- *   and its row press paint (`rowPressPaintStyles.radioRow`)
- *
- * The circle's pressed layer once read the row through
- * `.layer:where(.row:active:not(:has(...)) *)`. That shape makes the browser
- * restyle everything under the row on every DOM change. The row now declares
- * the press's paint under a `:has()` on itself, and the layer reads it.
+ * @input The compiled Tailwind sheet and the RadioList row press classes
+ * @output Verifies the row's mouse press and nested-control exclusions
+ * @position Regression test for the selector that hands paint to the indicator
  */
 
-import fs from 'node:fs/promises';
-import {createRequire} from 'node:module';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {transformAsync} from '@babel/core';
-import stylexBabelPlugin from '@stylexjs/babel-plugin';
+import postcss from 'postcss';
 import {describe, expect, it} from 'vitest';
-import stylexResolution from '../../../../scripts/stylex-module-resolution.cjs';
+import {buildAstryxTailwindCss} from '../../scripts/build-css-tailwind.mjs';
+import {radioListItemPressOverlayClassName} from './radioListItemClasses';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// Core declares the presets, so they resolve from here, not from the folder
-// the tests run in.
-const require = createRequire(import.meta.url);
-// The press attribute's owner module writes the row's press paint.
-const PRESS_OWNER = '../privateAttributes/press.stylex.ts';
-
-async function compiledCss(fileName) {
-  const file = path.join(__dirname, fileName);
-  const result = await transformAsync(await fs.readFile(file, 'utf8'), {
-    babelrc: false,
-    configFile: false,
-    filename: file,
-    presets: [
-      [
-        require.resolve('@babel/preset-typescript'),
-        {isTSX: true, allExtensions: true},
-      ],
-      [require.resolve('@babel/preset-react'), {runtime: 'automatic'}],
-    ],
-    plugins: [
-      [
-        stylexBabelPlugin,
-        {
-          dev: false,
-          runtimeInjection: false,
-          genConditionalClasses: true,
-          treeshakeCompensation: true,
-          unstable_moduleResolution: stylexResolution.stylexModuleResolution,
-        },
-      ],
-    ],
-  });
-  return stylexBabelPlugin.processStylexRules(
-    result?.metadata?.stylex ?? [],
-    false,
-  );
-}
-
-/** Every selector in `css`, one per rule. */
-function selectorsOf(css) {
-  return [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].map(match => match[1].trim());
-}
+const {rowPressPaintRadioRowClassName} =
+  await import('../privateAttributes/pressClasses.ts');
+/** The class token that declares the paint, without the coarse-pointer arm. */
+const PAINT_CLASS = rowPressPaintRadioRowClassName
+  .split(/\s+/)
+  .find(className => className.startsWith('[&:active'));
+/** The same paint under a coarse primary pointer. */
+const COARSE_PAINT_CLASS = rowPressPaintRadioRowClassName
+  .split(/\s+/)
+  .find(className => className.startsWith('pointer-coarse:'));
 
 /** The parts of a selector list, split at the commas outside any brackets. */
 function listParts(list) {
@@ -90,28 +43,48 @@ function listParts(list) {
 }
 
 describe('the shipped RadioListItem mouse press', () => {
-  it('ships no :has() followed by a descendant *', async () => {
-    const selectors = [
-      ...selectorsOf(await compiledCss('RadioListItem.tsx')),
-      ...selectorsOf(await compiledCss(PRESS_OWNER)),
-    ];
-    expect(
-      selectors.filter(selector => /:has\([^{]*\)[^{,]* \*/.test(selector)),
-    ).toEqual([]);
+  it('ships the mouse and coarse arms on the host only, with paint handed down to the circle', async () => {
+    const root = postcss.parse(await buildAstryxTailwindCss());
+    const paint = [];
+    const readers = [];
+    root.walkDecls(declaration => {
+      if (declaration.prop === '--_radio-row-press') paint.push(declaration);
+      if (declaration.value === 'var(--_radio-row-press,transparent)')
+        readers.push(declaration);
+    });
+    expect(paint.map(declaration => declaration.value)).toEqual([
+      'var(--color-overlay-pressed)',
+      'transparent',
+    ]);
+    for (const declaration of paint) {
+      expect(declaration.parent.selector).toMatch(
+        /^&:active.*:not\(:has\(button:/,
+      );
+      expect(declaration.parent.selector).not.toMatch(/ \*/);
+    }
+    expect(paint[1].parent.parent).toMatchObject({
+      name: 'media',
+      params: '(pointer: coarse)',
+    });
+    expect(readers).toHaveLength(1);
+    expect(readers[0].parent.selector).toBe('&::after');
+    expect(radioListItemPressOverlayClassName.split(' ')).toContain(
+      'after:bg-[var(--_radio-row-press,transparent)]',
+    );
   });
 
-  it('keeps the nested-control exclusion on the row itself, and leaves a press the controller paints to its image', async () => {
-    const css = await compiledCss(PRESS_OWNER);
-    const press = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(match =>
-      match[2].includes('--_radio-row-press:'),
+  it('keeps the nested-control exclusion on the row itself, and leaves a press the controller paints to its image', () => {
+    expect(PAINT_CLASS).toBeDefined();
+    expect(PAINT_CLASS).toMatch(
+      /:active:not\(\[data-astryx-press="on"\],\[data-astryx-press="fading"\]\):not\(:has\(button:/,
     );
-    expect(press.length).toBeGreaterThan(0);
-    for (const [, selector] of press) {
-      expect(selector).toMatch(
-        /:active:not\(\[data-astryx-press="on"\],\s*\[data-astryx-press="fading"\]\):not\(:has\(button:/,
-      );
-      expect(selector).not.toMatch(/ \*/);
-    }
+    expect(PAINT_CLASS).not.toMatch(/ \*/);
+    expect(PAINT_CLASS).toContain(
+      ':[--_radio-row-press:var(--color-overlay-pressed)]',
+    );
+    // A finger presses nothing into the row; only the circle answers.
+    expect(COARSE_PAINT_CLASS).toBeDefined();
+    expect(COARSE_PAINT_CLASS).toContain(':[--_radio-row-press:transparent]');
   });
 
   it('exempts the nested controls the row’s container rule names, less read-only ones and the row’s own radio', async () => {
@@ -122,14 +95,12 @@ describe('the shipped RadioListItem mouse press', () => {
         ? 'input:not([type="radio"],[aria-readonly="true"]):active'
         : `${control}:not([aria-readonly="true"]):active`,
     );
-    const css = await compiledCss(PRESS_OWNER);
-    const press = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(match =>
-      match[2].includes('--_radio-row-press:'),
-    );
-    expect(press.length).toBeGreaterThan(0);
-    for (const [, selector] of press) {
-      const exempt = /:not\(:has\((.*)\)\)/.exec(selector)?.[1] ?? '';
-      expect(listParts(exempt)).toEqual(listParts(expected.join(',')));
+    const exempt = /:not\(:has\((.*?)\)\)\]:\[--_radio-row-press/.exec(
+      PAINT_CLASS,
+    )?.[1];
+    if (exempt == null) {
+      throw new Error('the row press class names no nested-control exclusion');
     }
+    expect(listParts(exempt)).toEqual(listParts(expected.join(',')));
   });
 });

@@ -82,7 +82,7 @@ describe('the shipped Item module and the swipe gesture', () => {
     expect(statics).not.toContainEqual(expect.stringMatching(SWIPE_CODE));
     expect(
       statics.filter(specifier => specifier.startsWith('../Swipe/')),
-    ).toEqual(['../Swipe/swipeHost.js', '../Swipe/swipeHost.stylex.js']);
+    ).toEqual(['../Swipe/swipeHost.js', '../Swipe/swipeHostClasses.js']);
   });
 
   it('reaches swipe code only through DEP-0017\u2019s loader for the deprecated props', async () => {

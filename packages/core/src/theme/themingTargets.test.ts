@@ -354,8 +354,8 @@ describe('extractThemeTargets', () => {
  * - a key inside a nested block, such as a `'::before'` pseudo-element block;
  * - a namespace written as a function, such as `sm: v => ({fontSize: v})`;
  * - a map imported from another file;
- * - a lookup outside a `stylex.props()` call, such as inside
- *   `focusOutlineProps.focusVisible()`;
+ * - a lookup outside a `stylex.props()` call, such as inside a helper that
+ *   wraps one;
  * - a lookup keyed by an expression, such as `sizeStyles[size ?? 'sm']`, and
  *   not by a destructured prop name;
  * - a lookup in a nested function that destructures its own props, when the
@@ -1007,18 +1007,10 @@ describe('theming.targets matches the themeProps() call sites', () => {
  * the gap that blocks a target. Remove a gap entry when the axis reaches
  * themeProps(). A stale entry fails the guard.
  */
-const UNREFLECTED_STYLE_AXIS_EXCEPTIONS: ReadonlyMap<string, string> = new Map([
-  [
-    'ChatComposer.elevation',
-    'The composer body paints the elevation but has no target. How to expose ' +
-      'the body to themes is an open owner decision.',
-  ],
-  [
-    'Skeleton.radius',
-    'component:Skeleton FR2: radius is callsite geometry, like width and ' +
-      'height, and is not reflected.',
-  ],
-]);
+const UNREFLECTED_STYLE_AXIS_EXCEPTIONS: ReadonlyMap<string, string> = new Map<
+  string,
+  string
+>();
 
 describe('every painted prop axis reaches themeProps()', () => {
   const findings = participatingComponents.flatMap(

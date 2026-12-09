@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuradioitem--row-states",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "butter",
+    "size": "md",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "key": "butter-dark-rest",
+    "interaction": "rest",
+    "checked": "Board"
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "browser": "149.0.7827.55",
+    "theme": "butter",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "media": {
+      "pointerCoarse": false,
+      "forcedColors": false,
+      "reducedMotion": true,
+      "devicePixelRatio": 1
+    },
+    "fonts": "loaded",
+    "horizontalOverflow": false,
+    "menuBackdrop": "#3a2a1f",
+    "menu": {
+      "x": 467.015625,
+      "y": 408,
+      "width": 484.484375,
+      "height": 248.90625
+    },
+    "activeRow": null,
+    "consumerClicks": 0,
+    "consumerPointerMoves": 0,
+    "rows": [
+      {
+        "name": "Board",
+        "checked": "true",
+        "disabled": null,
+        "tabIndex": "-1",
+        "focused": false,
+        "focusVisible": false,
+        "cursor": "pointer",
+        "opacity": 1,
+        "outline": "none 0px",
+        "background": "#000000@0.00",
+        "rowBackdrop": "#3a2a1f",
+        "rowAgainstMenu": 1,
+        "texts": [
+          {
+            "text": "Board",
+            "fontSize": "14px",
+            "color": "#f3f2e2",
+            "backdrop": "#3a2a1f",
+            "contrast": 12.16
+          }
+        ],
+        "indicator": {
+          "classes": [
+            "astryx-radio-indicator",
+            "astryx-dropdown-menu-radio"
+          ],
+          "dataSize": "md",
+          "dataChecked": "checked",
+          "hidden": true,
+          "width": 24,
+          "height": 24,
+          "inlineStartOffset": 8,
+          "inlineEndOffset": 444.484375,
+          "border": "#fdee8c",
+          "fill": "#fdee8c",
+          "borderContrast": 11.62,
+          "fillContrast": 11.62
+        },
+        "geometry": {
+          "x": 471.015625,
+          "y": 412,
+          "width": 476.484375,
+          "height": 40
+        }
+      },
+      {
+        "name": "ListOne row per card",
+        "checked": "false",
+        "disabled": null,
+        "tabIndex": "-1",
+        "focused": false,
+        "focusVisible": false,
+        "cursor": "pointer",
+        "opacity": 1,
+        "outline": "none 0px",
+        "background": "#000000@0.00",
+        "rowBackdrop": "#3a2a1f",
+        "rowAgainstMenu": 1,
+        "texts": [
+          {
+            "text": "List",
+            "fontSize": "14px",
+            "color": "#f3f2e2",
+            "backdrop": "#3a2a1f",
+            "contrast": 12.16
+          },
+          {
+            "text": "One row per card",
+            "fontSize": "12px",
+            "color": "#adac9e",
+            "backdrop": "#3a2a1f",
+            "contrast": 5.99
+          }
+        ],
+        "indicator": {
+          "classes": [
+            "astryx-radio-indicator",
+            "astryx-dropdown-menu-radio"
+          ],
+          "dataSize": "md",
+          "dataChecked": null,
+          "hidden": true,
+          "width": 24,
+          "height": 24,
+          "inlineStartOffset": 8,
+          "inlineEndOffset": 444.484375,
+          "border": "#939184",
+          "fill": "#2e2117",
+          "borderContrast": 4.33,
+          "fillContrast": 1.14
+        },
+        "geometry": {
+          "x": 471.015625,
+          "y": 454,
+          "width": 476.484375,
+          "height": 53.453125
+        }
+      },
+      {
+        "name": "TimelineBeta",
+        "checked": "false",
+        "disabled": null,
+        "tabIndex": "-1",
+        "focused": false,
+        "focusVisible": false,
+        "cursor": "pointer",
+        "opacity": 1,
+        "outline": "none 0px",
+        "background": "#000000@0.00",
+        "rowBackdrop": "#3a2a1f",
+        "rowAgainstMenu": 1,
+        "texts": [
+          {
+            "text": "Timeline",
+            "fontSize": "14px",
+            "color": "#f3f2e2",
+            "backdrop": "#3a2a1f",
+            "contrast": 12.16
+          },
+          {
+            "text": "Beta",
+            "fontSize": "12px",
+            "color": "#194ce8",
+            "backdrop": "#fdee8c",
+            "contrast": 5.49
+          }
+        ],
+        "indicator": {
+          "classes": [
+            "astryx-radio-indicator",
+            "astryx-dropdown-menu-radio"
+          ],
+          "dataSize": "md",
+          "dataChecked": null,
+          "hidden": true,
+          "width": 24,
+          "height": 24,
+          "inlineStartOffset": 8,
+          "inlineEndOffset": 444.484375,
+          "border": "#939184",
+          "fill": "#2e2117",
+          "borderContrast": 4.33,
+          "fillContrast": 1.14
+        },
+        "geometry": {
+          "x": 471.015625,
+          "y": 509.453125,
+          "width": 476.484375,
+          "height": 46
+        }
+      },
+      {
+        "name": "Calendar with every scheduled milestone, review, and release date",
+        "checked": "false",
+        "disabled": null,
+        "tabIndex": "-1",
+        "focused": false,
+        "focusVisible": false,
+        "cursor": "pointer",
+        "opacity": 1,
+        "outline": "none 0px",
+        "background": "#000000@0.00",
+        "rowBackdrop": "#3a2a1f",
+        "rowAgainstMenu": 1,
+        "texts": [
+          {
+            "text": "Calendar with every sche",
+            "fontSize": "14px",
+            "color": "#f3f2e2",
+            "backdrop": "#3a2a1f",
+            "contrast": 12.16
+          }
+        ],
+        "indicator": {
+          "classes": [
+            "astryx-radio-indicator",
+            "astryx-dropdown-menu-radio"
+          ],
+          "dataSize": "md",
+          "dataChecked": null,
+          "hidden": true,
+          "width": 24,
+          "height": 24,
+          "inlineStartOffset": 8,
+          "inlineEndOffset": 444.484375,
+          "border": "#939184",
+          "fill": "#2e2117",
+          "borderContrast": 4.33,
+          "fillContrast": 1.14
+        },
+        "geometry": {
+          "x": 471.015625,
+          "y": 557.453125,
+          "width": 476.484375,
+          "height": 40
+        }
+      },
+      {
+        "name": "ArchiveRequires an owner role",
+        "checked": "false",
+        "disabled": "true",
+        "tabIndex": "-1",
+        "focused": false,
+        "focusVisible": false,
+        "cursor": "default",
+        "opacity": 0.5,
+        "outline": "none 0px",
+        "background": "#000000@0.00",
+        "rowBackdrop": "#3a2a1f",
+        "rowAgainstMenu": 1,
+        "texts": [
+          {
+            "text": "Archive",
+            "fontSize": "14px",
+            "color": "#f3f2e2",
+            "backdrop": "#3a2a1f",
+            "contrast": 4.24
+          },
+          {
+            "text": "Requires an owner role",
+            "fontSize": "12px",
+            "color": "#adac9e",
+            "backdrop": "#3a2a1f",
+            "contrast": 2.61
+          }
+        ],
+        "indicator": {
+          "classes": [
+            "astryx-radio-indicator",
+            "astryx-dropdown-menu-radio"
+          ],
+          "dataSize": "md",
+          "dataChecked": null,
+          "hidden": true,
+          "width": 24,
+          "height": 24,
+          "inlineStartOffset": 8,
+          "inlineEndOffset": 444.484375,
+          "border": "#f5f5e2@0.10",
+          "fill": "#3a2a1f",
+          "borderContrast": 1.16,
+          "fillContrast": 1
+        },
+        "geometry": {
+          "x": 471.015625,
+          "y": 599.453125,
+          "width": 476.484375,
+          "height": 53.453125
+        }
+      }
+    ],
+    "settledGeometry": {
+      "stable": true,
+      "boxes": 11
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "butter-dark-rest.png",
+    "sha256": "5f5d0731a61c2ae8915ba45f80818b2e646388d653cc4e2847d1bae00c016411",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "build": true,
+    "noPageErrors": true,
+    "theme": true,
+    "mode": true,
+    "direction": true,
+    "viewport": true,
+    "pointer": true,
+    "forcedColors": true,
+    "reducedMotion": true,
+    "fonts": true,
+    "noHorizontalOverflow": true,
+    "rows": true,
+    "checked": true,
+    "disabledRow": true,
+    "activeRow": true,
+    "decorativeMarker": true,
+    "markerPlacement": true,
+    "geometrySettled": true,
+    "geometry": true,
+    "consumerHandlers": true
+  },
+  "passed": true
+}

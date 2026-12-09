@@ -12,7 +12,6 @@ import * as stylex from '@stylexjs/stylex';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Section} from '@astryxdesign/core/Section';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {ToggleButton, ToggleButtonGroup} from '@astryxdesign/core/ToggleButton';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
 import type {BlogPost, BlogPostType} from '../../lib/blog/schema';
@@ -29,8 +28,8 @@ const styles = stylex.create({
   postGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
-    columnGap: spacingVars['--spacing-5'],
-    rowGap: spacingVars['--spacing-10'],
+    columnGap: 'var(--spacing-5)',
+    rowGap: 'var(--spacing-10)',
   },
 });
 
@@ -81,7 +80,7 @@ export function BlogIndex({posts, availableTypes}: BlogIndexProps) {
             onChange={value =>
               setActiveType((value as 'all' | BlogPostType) ?? 'all')
             }
-            xstyle={styles.typeFilter}>
+            {...stylex.props(styles.typeFilter)}>
             <ToggleButton value="all" label={`All (${counts.all})`} />
             {availableTypes.map(t => (
               <ToggleButton

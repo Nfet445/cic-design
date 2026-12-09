@@ -17,7 +17,7 @@ import {
   spacingVars,
   radiusVars,
   borderVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 // =============================================================================
 // Styles

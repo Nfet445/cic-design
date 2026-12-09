@@ -15,9 +15,10 @@
  * holds it equal to the marked set:
  *
  *  - A file paints a press when its StyleX carries an `':active` key, a
- *    `[data-astryx-press` arm, or composes `interactionOverlayStyles` or the
- *    press owner's ready-made paint (`indicatorPressPaintStyles`,
- *    `rowPressPaintStyles`).
+ *    `[data-astryx-press` arm, or composes a press paint an owner module
+ *    exports (the overlay's alpha arm included). The names are read off those
+ *    modules, so a new press class is covered the moment its owner exports it
+ *    — nobody edits this test to add a component.
  *  - A file is marked when it calls `usePressFeedback(`.
  *  - A file whose press arms are read off an ancestor scope marker
  *    (`stylex.when.ancestor(':active', someScope)`, the way an indicator
@@ -35,14 +36,14 @@ import {describe, expect, it} from 'vitest';
 const SRC = path.resolve(__dirname, '..');
 
 /**
- * The utility, the list row's press layer, the press attribute's owner
- * module (the selector a themed press uses) and the controller define the
+ * The class-era overlay, the press attribute's owner module (the selector a
+ * themed press uses), the list row's class text and the controller define the
  * model; they are not surfaces.
  */
 const MODEL_FILES = new Set([
-  'utils/interactionOverlay.stylex.ts',
-  'privateAttributes/press.stylex.ts',
+  'utils/interactionOverlayClasses.ts',
   'privateAttributes/press.ts',
+  'privateAttributes/pressClasses.ts',
   'utils/pressFeedback.ts',
   'utils/pressGesture.ts',
 ]);
@@ -74,8 +75,44 @@ const source = new Map(
 // A press arm keys on `:active` or on the attribute the controller writes, as
 // a bare attribute selector or inside `:is(…)`. The press attribute's owner
 // module writes some arms for a component, which composes them ready-made.
-const PRESS_ARM =
-  /':active|'(?::is\()?\[data-astryx-press=|interactionOverlayStyles\.|indicatorPressPaintStyles\.|rowPressPaintStyles\./;
+/**
+ * The modules that own press paint for the class era. A class exported from one
+ * of them is paint, and composing it is both the arm and the marker: the
+ * controller writes the attribute the class reads.
+ */
+const PRESS_PAINT_OWNERS = [
+  'privateAttributes/pressClasses.ts',
+  'privateAttributes/menuPressLitClasses.ts',
+  'Indicator/indicatorClasses.ts',
+];
+
+const PRESS_PAINT_NAMES = new Set(
+  PRESS_PAINT_OWNERS.flatMap(file =>
+    [
+      ...(source.get(file) ?? '').matchAll(
+        /export (?:const|function|type) ([A-Za-z_$][\w$]*)/g,
+      ),
+    ].map(match => match[1]),
+  ),
+);
+
+const PRESS_PAINT = new RegExp(
+  `\\b(?:${[...PRESS_PAINT_NAMES].sort().join('|')})\\b`,
+);
+
+const PRESS_ARM = new RegExp(
+  `':active|'(?::is\\()?\\[data-astryx-press=|interactionOverlayPressedAlphaClassName|indicatorPressPaintStyles\\.|rowPressPaintStyles\\.|${PRESS_PAINT.source}`,
+);
+function hasPressArm(text: string): boolean {
+  // Importing or re-exporting the shared alpha recipe does not apply it.
+  return PRESS_ARM.test(
+    text.replace(
+      /^(?:import|export)\s*\{[^}]*\}\s*from\s+'[^']*interactionOverlayClasses';/gm,
+      '',
+    ),
+  );
+}
+
 const ANCESTOR_ARM =
   /stylex\.when\.ancestor\(\s*'(?::active|\[data-astryx-press=[^)]*)',\s*(\w+)\s*,?\s*\)/g;
 
@@ -106,7 +143,13 @@ function delegatesToItem(text: string): boolean {
  */
 function isMarked(file: string): boolean {
   const text = source.get(file) ?? '';
-  return text.includes('usePressFeedback(') || delegatesToItem(text);
+  return (
+    text.includes('usePressFeedback(') ||
+    delegatesToItem(text) ||
+    // Composing a press class an owner module exports is the marker: the
+    // controller writes the attribute that class reads.
+    PRESS_PAINT.test(text)
+  );
 }
 
 /** Files (other than `except`) that apply the scope marker `name` to an element. */
@@ -148,11 +191,19 @@ function importers(file: string): string[] {
 }
 
 const pressArmFiles = [...source.entries()]
-  .filter(([file, text]) => !MODEL_FILES.has(file) && PRESS_ARM.test(text))
+  .filter(([file, text]) => !MODEL_FILES.has(file) && hasPressArm(text))
   .map(([file]) => file)
   .sort();
 
 describe('every surface that paints a press is reachable by the touch press controller', () => {
+  it('reads the press paint names off the owner modules', () => {
+    // A floor for the derivation: a rename or a moved export would leave the
+    // set empty and quietly stop matching anything.
+    expect(PRESS_PAINT_NAMES.size).toBeGreaterThan(10);
+    expect([...PRESS_PAINT_NAMES]).toContain('menuPressLitRowClassName');
+    expect([...PRESS_PAINT_NAMES]).toContain('rowPressPaintRadioRowClassName');
+  });
+
   it('finds the pressable set from the source (a sanity floor, not a list)', () => {
     // Button, Item, the eight components of the first press PR and the ~20
     // composers of the overlay utility: well above this floor, and a regex
@@ -203,6 +254,19 @@ describe('every surface that paints a press is reachable by the touch press cont
     },
   );
 
+  it('counts an applied alpha recipe, not its barrel re-export', () => {
+    const reexport =
+      "export {\n  interactionOverlayPressedAlphaClassName,\n} from './interactionOverlayClasses';";
+    expect(hasPressArm(reexport)).toBe(false);
+    expect(hasPressArm(reexport.replace('export', 'import'))).toBe(false);
+    expect(
+      hasPressArm(
+        `${reexport}\nconst className = interactionOverlayPressedAlphaClassName;`,
+      ),
+    ).toBe(true);
+    expect(pressArmFiles).toContain('AvatarGroup/AvatarGroupOverflow.tsx');
+  });
+
   it('counts a ListItem or Item handed an interactiveRef as marked', () => {
     expect(delegatesToItem('<ListItem label="a" interactiveRef={ref} />')).toBe(
       true,
@@ -232,7 +296,7 @@ describe('every surface that paints a press is reachable by the touch press cont
     );
     const unexplained = marked.filter(file => {
       const text = source.get(file) ?? '';
-      if (PRESS_ARM.test(text)) {
+      if (hasPressArm(text)) {
         return false;
       }
       return ![...scopeNames].some(scope =>

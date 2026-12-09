@@ -6,7 +6,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {expect, fireEvent, userEvent, waitFor, within} from 'storybook/test';
 import {Button, Card, Stack, Text} from '@astryxdesign/core';
 import {Theme, defineTheme, useTheme} from '@astryxdesign/core/theme';
-import {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';
+import {dataVars} from '@astryxdesign/core/theme/dataTokens';
 import {
   colorVars,
   radiusVars,

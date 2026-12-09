@@ -459,7 +459,10 @@ test('a Tab-focused main keeps its ring after a window or tab switch', async ({
   // its headless mode does once focus emulation is off, firing what a real
   // switch fires: blur and focusout on main while main stays the active
   // element, then focus and focusin on return.
-  const browser = await chromium.launch({channel: 'chromium'});
+  const browser = await chromium.launch({
+    channel: 'chromium',
+    args: ['--use-mock-keychain'],
+  });
   try {
     const context = await browser.newContext({
       viewport: {width: 1280, height: 720},

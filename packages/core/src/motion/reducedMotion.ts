@@ -16,35 +16,20 @@
  * call site lengthens the fade (DR4). The animator follows the same policy on
  * its own (animator.ts).
  *
- * In StyleX, a transition spells the two keys literally and takes its values
- * from reducedMotion.stylex.ts. A constant used as a computed key compiles to
- * a later priority layer than the literal media key, which would outrank the
- * element's state styles, so the keys stay literal:
+ * A CSS transition spells the two keys literally — in class text as
+ * `[@media_(prefers-reduced-motion:reduce)_and_(pointer:coarse)]` variants —
+ * and takes the timing table's cross-fade for the coarse arm. Computed keys
+ * are avoided so a key never drifts from the queries below; the literal
+ * spellings must match them.
  *
- * ```
- * transitionProperty: {
- *   default: 'opacity, translate',
- *   '@media (prefers-reduced-motion: reduce) and (pointer: coarse)': 'opacity',
- *   '@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))': 'none',
- * },
- * transitionDuration: {
- *   default: '300ms',
- *   '@media (prefers-reduced-motion: reduce) and (pointer: coarse)':
- *     reducedMotionFadeConsts.duration,
- *   '@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))': '0s',
- * },
- * ```
- *
- * reducedMotion.test.ts requires every such key in core to equal one of
- * `reducedMotionKeys`, exactly.
+ * The timing table also supplies the duration cap for a press release, which
+ * keeps its exit curve on any pointer.
  *
  * SYNC: When modified, update:
- * - /packages/core/src/motion/reducedMotion.stylex.ts
  * - /packages/core/src/motion/reducedMotion.test.ts
  * - /packages/core/src/motion/animator.ts (its Reduced Motion path)
  */
 
-import {defaultIsCoarsePointer, defaultPrefersReducedMotion} from './animator';
 import {resolveMotion} from './resolveMotion';
 import {themeReducesMotion} from '../privateAttributes/reducedMotion.stylex';
 import {
@@ -52,13 +37,39 @@ import {
   registerReducedMotionCrossFade,
 } from './uikit/timing';
 
+/**
+ * Whether the user asked for reduced motion (`prefers-reduced-motion:
+ * reduce`), read at the moment of the call: the preference the animator uses
+ * by default for its Reduce Motion substitution. A component never reads it
+ * to pick a curve of its own: its motion settings do not override the
+ * policy (design:reduced-motion DR4); `animator.reducedMotion()` or
+ * `reducedMotionFade()` gives the policy's answer. False without a window
+ * (server rendering).
+ */
+export function defaultPrefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+/** Whether the primary pointer is coarse: `(pointer: coarse)`. */
+export function defaultIsCoarsePointer(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse)').matches
+  );
+}
+
+export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
 /** Reduce Motion on a coarse primary pointer: an opacity-only cross-fade. */
-export const REDUCED_MOTION_FADE_QUERY =
-  '(prefers-reduced-motion: reduce) and (pointer: coarse)';
+export const REDUCED_MOTION_FADE_QUERY = `${REDUCED_MOTION_QUERY} and (pointer: coarse)`;
 
 /** Reduce Motion on any other primary pointer: the change completes at once. */
-export const REDUCED_MOTION_INSTANT_QUERY =
-  '(prefers-reduced-motion: reduce) and (not (pointer: coarse))';
+export const REDUCED_MOTION_INSTANT_QUERY = `${REDUCED_MOTION_QUERY} and (not (pointer: coarse))`;
 
 /**
  * The fade to play under Reduce Motion. `duration` 0 means the change

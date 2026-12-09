@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--disabled-with-message",
+    "args": {},
+    "surface": "popover",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "focus-toggle",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Event date",
+    "busy": false,
+    "disabled": true
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": {
+      "tag": "button",
+      "type": "button",
+      "role": null,
+      "label": "Open calendar",
+      "focusVisible": true,
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(27, 27, 27)"
+    },
+    "tooltips": [
+      "You need the Editor role to change this"
+    ],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "0.5",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(212, 212, 212) 0px 0px 0px 2px inset",
+      "borderColor": "rgb(27, 27, 27)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "cursor": "default",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": "disabled",
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": "true",
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": true,
+      "focused": false,
+      "value": "",
+      "alertText": "",
+      "describedText": "You need the Editor role to change this"
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": "true",
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "disabled-message-focus-light.png",
+    "sha256": "53fcabf59c0b245f310d78133317b3b7e6e90e7827b9d0a4fce3ad0e70bc3fac",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

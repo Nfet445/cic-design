@@ -83,7 +83,16 @@ export default defineConfig({
   forbidOnly: isCI,
   reporter: isCI ? [['list'], ['github']] : [['list']],
   projects: [
-    {name: 'chromium', use: {browserName: 'chromium', ...phone}},
+    {
+      name: 'chromium',
+      // Without --use-mock-keychain Chromium asks macOS to store the profile
+      // key in the login keychain and shows a system dialog on every run.
+      use: {
+        browserName: 'chromium',
+        ...phone,
+        launchOptions: {args: ['--use-mock-keychain']},
+      },
+    },
     {name: 'webkit', use: {browserName: 'webkit', ...phone}},
   ],
 });

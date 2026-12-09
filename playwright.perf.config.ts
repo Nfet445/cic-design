@@ -35,5 +35,15 @@ export default defineConfig({
   timeout: 13 * 60_000,
   forbidOnly: isCI,
   reporter: isCI ? [['list'], ['github']] : [['list']],
-  projects: [{name: 'chromium', use: {...devices['Desktop Chrome']}}],
+  projects: [
+    {
+      name: 'chromium',
+      // Without --use-mock-keychain Chromium asks macOS to store the profile
+      // key in the login keychain and shows a system dialog on every run.
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: {args: ['--use-mock-keychain']},
+      },
+    },
+  ],
 });

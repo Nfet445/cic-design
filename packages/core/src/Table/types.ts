@@ -20,7 +20,7 @@ import type {
   ThHTMLAttributes,
   ReactNode,
 } from 'react';
-import type {StyleXStyles} from '../theme/types';
+import type {AstryxXStyle} from '../utils/xstyle';
 import type {BaseProps} from '../BaseProps';
 import type {TableVirtualizationCapability} from './plugins/virtualization/useTableRowsVirtualization';
 import type {TableFilterFieldRef} from './plugins/filtering/useTableFiltering';
@@ -227,13 +227,13 @@ export interface TableColumn<T extends Record<string, unknown>> {
 /** Props passed through the plugin pipeline for the `<table>` element */
 export interface TableRenderProps {
   htmlProps: HTMLAttributes<HTMLTableElement>;
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
 }
 
 /** Props passed through the plugin pipeline for the header `<tr>` */
 export interface HeaderRowRenderProps {
   htmlProps: HTMLAttributes<HTMLTableRowElement>;
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
   children: ReactNode;
 }
 
@@ -254,7 +254,7 @@ export interface HeaderRowRenderProps {
  */
 export interface HeaderCellRenderProps {
   htmlProps: ThHTMLAttributes<HTMLTableCellElement>;
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
   /** Content rendered before the header label. */
   before?: ReactNode;
   /** The header label content. Initialized from `column.header ?? column.key`. Plugins may wrap or replace. */
@@ -290,7 +290,7 @@ export interface HeaderCellRenderProps {
 /** Props passed through the plugin pipeline for each body `<tr>` */
 export interface BodyRowRenderProps {
   htmlProps: HTMLAttributes<HTMLTableRowElement>;
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
   children: ReactNode;
   /** Ref for the `<tr>` element. Plugins can set this to access the row DOM node. */
   ref?: Ref<HTMLTableRowElement>;
@@ -305,7 +305,7 @@ export interface BodyRowRenderProps {
 /** Props passed through the plugin pipeline for each body `<td>` */
 export interface BodyCellRenderProps {
   htmlProps: TdHTMLAttributes<HTMLTableCellElement>;
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
   /**
    * Right-click context-menu actions for this body cell. Plugins append their
    * actions in `transformBodyCell`; BaseTable concatenates the arrays across
@@ -364,7 +364,7 @@ export interface ScrollWrapperRenderProps {
   htmlProps: HTMLAttributes<HTMLDivElement> & {
     ref?: Ref<HTMLDivElement>;
   };
-  xstyle: StyleXStyles[];
+  xstyle: AstryxXStyle[];
   /** Content rendered before the `<table>`, inside the scroll container. */
   beforeTable?: ReactNode;
   /** Content rendered after the `<table>`, inside the scroll container. */
@@ -589,7 +589,7 @@ export interface TableRowComponentProps extends HTMLAttributes<HTMLTableRowEleme
   /** Ref forwarded to the root `<tr>` element */
   ref?: Ref<HTMLTableRowElement>;
   children: ReactNode;
-  xstyle?: StyleXStyles[];
+  xstyle?: AstryxXStyle[];
   /**
    * Whether this row is the header row. Header rows skip the striped/hover
    * row styling, which is only meant for body rows.
@@ -600,7 +600,7 @@ export interface TableRowComponentProps extends HTMLAttributes<HTMLTableRowEleme
 /** Props for cell components used in the components prop */
 export interface TableCellComponentProps extends TdHTMLAttributes<HTMLTableCellElement> {
   children?: ReactNode;
-  xstyle?: StyleXStyles | StyleXStyles[];
+  xstyle?: AstryxXStyle;
   /**
    * Right-click actions to render as a context menu around the cell content.
    * The cell owns the menu wrapper so it can control how it interacts with
@@ -613,7 +613,7 @@ export interface TableCellComponentProps extends TdHTMLAttributes<HTMLTableCellE
 /** Props for header cell components used in the components prop */
 export interface TableHeaderCellComponentProps extends ThHTMLAttributes<HTMLTableCellElement> {
   children?: ReactNode;
-  xstyle?: StyleXStyles | StyleXStyles[];
+  xstyle?: AstryxXStyle;
   /**
    * Right-click actions to render as a context menu around the header content.
    * The cell owns the menu wrapper so it can control how it interacts with
@@ -705,7 +705,7 @@ export interface BaseTableProps<
   scrollWrapper?: ComponentType<{
     children: ReactNode;
     htmlProps?: HTMLAttributes<HTMLDivElement> & {ref?: Ref<HTMLDivElement>};
-    xstyle?: StyleXStyles[];
+    xstyle?: AstryxXStyle[];
     beforeTable?: ReactNode;
     afterTable?: ReactNode;
   }>;

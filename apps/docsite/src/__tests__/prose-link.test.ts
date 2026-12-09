@@ -10,9 +10,9 @@
  *
  * StyleX is mocked because this suite runs without the StyleX compiler:
  * create() passes raw style objects through and props() records which ones it
- * was handed. That keeps the assertions about *which* partials reach *which*
- * elements exact, which is the contract worth pinning here — the CSS itself
- * is the compiler's job.
+ * was handed as a JSON className. That keeps the assertions about *which*
+ * partials reach *which* elements exact, which is the contract worth pinning
+ * here — the CSS itself is the compiler's job.
  *
  * Run: pnpm -F @astryxdesign/docsite test
  */
@@ -75,9 +75,13 @@ describe('linkified code chips', () => {
     const props = el.props as React.ComponentProps<typeof Link>;
     expect(props.href).toBe('/docs/tokens');
     expect(props.hasUnderline).toBe(true);
-    expect(props.xstyle).toContain(proseLinkStyles.underline);
-    expect(props.xstyle).toContain(proseLinkStyles.color);
-    expect(props.xstyle).toContain(proseLinkStyles.chipOffset);
+    expect(props.className).toBe(
+      JSON.stringify([
+        proseLinkStyles.underline,
+        proseLinkStyles.color,
+        proseLinkStyles.chipOffset,
+      ]),
+    );
   });
 
   it('leave an unrecognized span as a plain chip', () => {
@@ -140,7 +144,8 @@ describe('prop-description links', () => {
     const props = linkEl.props as React.ComponentProps<typeof Link>;
     expect(props.href).toBe('/docs/theme');
     expect(props.hasUnderline).toBe(true);
-    expect(props.xstyle).toContain(proseLinkStyles.underline);
-    expect(props.xstyle).toContain(proseLinkStyles.color);
+    expect(props.className).toBe(
+      JSON.stringify([proseLinkStyles.underline, proseLinkStyles.color]),
+    );
   });
 });
