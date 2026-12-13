@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-value",
+    "args": {
+      "size": "lg"
+    },
+    "surface": "popover",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "rest",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Event date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": null,
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgb(212, 212, 212)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "cursor": "auto",
+      "themeSize": "lg",
+      "themeStatus": null,
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 36
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": false,
+      "focused": false,
+      "value": "January 25, 2026",
+      "alertText": "",
+      "describedText": ""
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "size-lg-light.png",
+    "sha256": "99c7cccf9714cd821547f839ebc6c4910d083879d30c8f38d3a58d9a923256e0",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

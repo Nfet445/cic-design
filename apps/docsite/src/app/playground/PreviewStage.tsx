@@ -153,13 +153,13 @@ export function PreviewStage({
   return (
     <Center
       axis={isPhone ? 'both' : 'horizontal'}
-      xstyle={[
+      {...stylex.props(
         s.area,
         isFullBleed && !isFullscreen && s.areaFullBleed,
         isFullscreen && s.fullscreen,
-      ]}>
+      )}>
       {isFullscreen && (
-        <Card padding={0} xstyle={s.exitButtonCard}>
+        <Card padding={0} {...stylex.props(s.exitButtonCard)}>
           <Button
             label="Exit fullscreen"
             tooltip="Exit fullscreen"
@@ -173,12 +173,12 @@ export function PreviewStage({
       )}
       <Card
         padding={0}
-        xstyle={[
+        {...stylex.props(
           s.card,
           (isFullscreen || isFullBleed) && s.cardFullscreen,
           isFullBleed && !isFullscreen && s.cardFullBleed,
           dynamic.size(width, height),
-        ]}>
+        )}>
         {frame != null && (
           <PreviewFrame
             frame={frame}

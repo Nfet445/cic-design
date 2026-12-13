@@ -5,12 +5,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Plus} from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
-import {
-  colorVars,
-  radiusVars,
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
@@ -106,7 +100,7 @@ const styles = stylex.create({
   tile: {
     display: 'flex',
     flexDirection: 'row',
-    gap: spacingVars['--spacing-4'],
+    gap: 'var(--spacing-4)',
     [TILE_STACK_BREAKPOINT]: {
       flexDirection: 'column',
     },
@@ -125,7 +119,7 @@ const styles = stylex.create({
     // 2. overflow: hidden: without this, the hero image and the
     //    right-column banners at the card edges paint past the
     //    rounded corners Card sets via its radius.
-    backgroundColor: colorVars['--color-background-body'],
+    backgroundColor: 'var(--color-background-body)',
     overflow: 'hidden',
     // Drop the Card default variant's --color-border-emphasized
     // border so the tile reads as a continuous themed surface
@@ -154,12 +148,12 @@ const styles = stylex.create({
     [TILE_STACK_BREAKPOINT]: {
       flex: '0 0 auto',
       paddingBottom: 0,
-      paddingRight: spacingVars['--spacing-4'],
+      paddingRight: 'var(--spacing-4)',
     },
     minWidth: 0,
     display: 'flex',
-    paddingBlock: spacingVars['--spacing-4'],
-    paddingInlineStart: spacingVars['--spacing-4'],
+    paddingBlock: 'var(--spacing-4)',
+    paddingInlineStart: 'var(--spacing-4)',
     paddingInlineEnd: 0,
   },
 
@@ -194,8 +188,8 @@ const styles = stylex.create({
     overflow: 'hidden',
     flex: '1 1 0',
     minHeight: HERO_IMAGE_HEIGHT,
-    borderRadius: radiusVars['--radius-element'],
-    backgroundColor: colorVars['--color-background-muted'],
+    borderRadius: 'var(--radius-element)',
+    backgroundColor: 'var(--color-background-muted)',
   },
   image: {
     display: 'block',
@@ -206,7 +200,7 @@ const styles = stylex.create({
   imageFallback: {
     width: '100%',
     height: '100%',
-    backgroundImage: `linear-gradient(135deg, ${colorVars['--color-accent']} 0%, ${colorVars['--color-background-muted']} 100%)`,
+    backgroundImage: `linear-gradient(135deg, ${'var(--color-accent)'} 0%, ${'var(--color-background-muted)'} 100%)`,
   },
 
   // Typography sample — flex hint so each of the 4 "Aa" columns
@@ -216,7 +210,7 @@ const styles = stylex.create({
     flex: '1 1 0',
     display: 'flex',
     flexDirection: 'column',
-    gap: spacingVars['--spacing-0-5'],
+    gap: 'var(--spacing-0-5)',
     minWidth: 0,
   },
   // Each typography sample sizes itself uniformly via a wrapper
@@ -228,16 +222,16 @@ const styles = stylex.create({
     display: 'inline-block',
     fontSize: TYPE_SAMPLE_GLYPH_SIZE,
     lineHeight: 1,
-    color: colorVars['--color-text-primary'],
+    color: 'var(--color-text-primary)',
   },
   typeAaHeading: {
-    fontFamily: typographyVars['--font-family-heading'],
+    fontFamily: 'var(--font-family-heading)',
   },
   typeAaBody: {
-    fontFamily: typographyVars['--font-family-body'],
+    fontFamily: 'var(--font-family-body)',
   },
   typeAaMono: {
-    fontFamily: typographyVars['--font-family-code'],
+    fontFamily: 'var(--font-family-code)',
   },
 
   // Color swatch — one of two rows (brand surface set + categorical
@@ -246,7 +240,7 @@ const styles = stylex.create({
   swatch: {
     width: SWATCH_SIZE,
     height: SWATCH_SIZE,
-    borderRadius: radiusVars['--radius-full'],
+    borderRadius: 'var(--radius-full)',
     flexShrink: 0,
   },
 
@@ -260,7 +254,7 @@ const styles = stylex.create({
   actionRow: {
     display: 'flex',
     alignItems: 'center',
-    gap: spacingVars['--spacing-2'],
+    gap: 'var(--spacing-2)',
   },
 
   // Right column: stacked groups of components. Uses a larger
@@ -276,13 +270,13 @@ const styles = stylex.create({
     flex: '1 1 0',
     [TILE_STACK_BREAKPOINT]: {
       flex: '0 0 auto',
-      paddingLeft: spacingVars['--spacing-4'],
+      paddingLeft: 'var(--spacing-4)',
     },
     display: 'flex',
     flexDirection: 'column',
-    gap: spacingVars['--spacing-6'],
-    paddingBlock: spacingVars['--spacing-4'],
-    paddingInlineEnd: spacingVars['--spacing-4'],
+    gap: 'var(--spacing-6)',
+    paddingBlock: 'var(--spacing-4)',
+    paddingInlineEnd: 'var(--spacing-4)',
     paddingInlineStart: 0,
     minWidth: 0,
   },
@@ -436,11 +430,11 @@ export function ThemeShowcaseTile({
   const showImage = imageSrc !== undefined;
 
   return (
-    <Card padding={0} xstyle={styles.tile}>
+    <Card padding={0} {...stylex.props(styles.tile)}>
       {/* Left column: theme card wrapped in Card for a self-
           contained surface (border, background, radius). */}
       <div {...stylex.props(styles.leftColumn)}>
-        <Card padding={4} xstyle={styles.leftCard}>
+        <Card padding={4} {...stylex.props(styles.leftCard)}>
           <VStack gap={6} width="100%" height="100%">
             {/* Group 1 — identity: name + description. The hero
                 image used to live in this group at the top of the
@@ -478,19 +472,19 @@ export function ThemeShowcaseTile({
                   .astryx-text[data-type="display-3"] selector (e.g. Gothic →
                   Manufacturing Consent) flow through cleanly. */}
               <HStack gap={3}>
-                <VStack gap={0.5} xstyle={styles.typeSample}>
+                <VStack gap={0.5} {...stylex.props(styles.typeSample)}>
                   <Text
                     as="span"
                     type="display-3"
                     color="primary"
-                    xstyle={styles.typeAa}>
+                    {...stylex.props(styles.typeAa)}>
                     Aa
                   </Text>
                   <Text as="span" type="supporting" color="secondary">
                     Display
                   </Text>
                 </VStack>
-                <VStack gap={0.5} xstyle={styles.typeSample}>
+                <VStack gap={0.5} {...stylex.props(styles.typeSample)}>
                   <span {...stylex.props(styles.typeAa, styles.typeAaHeading)}>
                     Aa
                   </span>
@@ -498,7 +492,7 @@ export function ThemeShowcaseTile({
                     Heading
                   </Text>
                 </VStack>
-                <VStack gap={0.5} xstyle={styles.typeSample}>
+                <VStack gap={0.5} {...stylex.props(styles.typeSample)}>
                   <span {...stylex.props(styles.typeAa, styles.typeAaBody)}>
                     Aa
                   </span>
@@ -506,7 +500,7 @@ export function ThemeShowcaseTile({
                     Body
                   </Text>
                 </VStack>
-                <VStack gap={0.5} xstyle={styles.typeSample}>
+                <VStack gap={0.5} {...stylex.props(styles.typeSample)}>
                   <span {...stylex.props(styles.typeAa, styles.typeAaMono)}>
                     Aa
                   </span>

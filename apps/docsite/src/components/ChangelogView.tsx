@@ -16,7 +16,6 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Section} from '@astryxdesign/core/Section';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {Carousel} from '@astryxdesign/core/Carousel';
-import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../layout.stylex';
 import {CHANGELOG_PAGE_TITLE} from '../lib/pageTitles';
 import {
@@ -83,8 +82,8 @@ const styles = stylex.create({
     // tokens; re-assigning them here scopes the larger/airier body to the
     // changelog article only. The title (display-1), subtitle (large), and
     // tab labels use different tokens, so they're unaffected.
-    [typeScaleVars['--text-body-size']]: '1rem', // 16px
-    [typeScaleVars['--text-body-leading']]: '1.75', // 28px line box
+    ['var(--text-body-size)']: '1rem', // 16px
+    ['var(--text-body-leading)']: '1.75', // 28px line box
   },
 });
 
@@ -125,7 +124,7 @@ export function ChangelogView({
     <Section
       maxWidth={layout.proseMaxWidth}
       padding={6}
-      xstyle={styles.section}>
+      {...stylex.props(styles.section)}>
       <VStack gap={8}>
         <VStack gap={4}>
           <Heading level={1} type="display-1">

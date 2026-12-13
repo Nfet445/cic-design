@@ -17,6 +17,7 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
+import {tw} from '@astryxdesign/core/utils';
 import type {BlogPost} from '../../lib/blog/schema';
 import {AuthorByline} from './AuthorByline';
 import {BlogCoverArt} from './BlogCoverArt';
@@ -93,6 +94,11 @@ export function BlogFeatureCard({
   // Merge stylex's className with the CSS-module class; a bare
   // className={css.card} after the spread would drop all of styles.card.
   const cardProps = stylex.props(styles.card);
+  const artworkProps = stylex.props(
+    styles.cover,
+    post.coverImage ? styles.artworkCover : styles.cover,
+  );
+  const excerptProps = stylex.props(styles.excerpt);
 
   return (
     <div
@@ -101,16 +107,13 @@ export function BlogFeatureCard({
       <AspectRatio
         ratio={16 / 9}
         fit={post.coverImage ? 'contain' : undefined}
-        xstyle={[
-          styles.cover,
-          post.coverImage ? styles.artworkCover : styles.cover,
-        ]}
-        className={css.cover}>
+        {...artworkProps}
+        className={tw(css.cover, artworkProps.className)}>
         {coverContent}
       </AspectRatio>
       <VStack gap={3}>
         <VStack gap={1}>
-          <Heading level={1} xstyle={styles.title}>
+          <Heading level={1} {...stylex.props(styles.title)}>
             {post.title}
           </Heading>
           {hideDescription ? null : (
@@ -118,8 +121,8 @@ export function BlogFeatureCard({
               type="large"
               weight="normal"
               color="secondary"
-              xstyle={styles.excerpt}
-              className={css.description}>
+              {...excerptProps}
+              className={tw(css.description, excerptProps.className)}>
               {post.description}
             </Text>
           )}
@@ -137,7 +140,7 @@ export function BlogFeatureCard({
         label={post.title}
         color="inherit"
         display="block"
-        xstyle={styles.link}>
+        {...stylex.props(styles.link)}>
         <VisuallyHidden>{post.title}</VisuallyHidden>
       </Link>
     </div>

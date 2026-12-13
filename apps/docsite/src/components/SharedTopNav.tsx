@@ -17,7 +17,6 @@ import {MobileNav} from '@astryxdesign/core/MobileNav';
 import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
 import {HStack} from '@astryxdesign/core/Layout';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {Search, HeartHandshake, Sun, Moon, Menu} from 'lucide-react';
 import {GITHUB_REPO} from '../constants';
 import {AstryxIcon} from './logos';
@@ -81,7 +80,7 @@ const styles = stylex.create({
       [MOBILE_BREAKPOINT]: 'none',
     },
     alignItems: 'center',
-    gap: spacingVars['--spacing-1'],
+    gap: 'var(--spacing-1)',
   },
   mobileToggle: {
     display: {
@@ -93,7 +92,7 @@ const styles = stylex.create({
   drawerItems: {
     display: 'flex',
     flexDirection: 'column',
-    gap: spacingVars['--spacing-0-5'],
+    gap: 'var(--spacing-0-5)',
   },
   // Theme-toggle icons. Both Moon and Sun are always in the DOM; while the mode
   // is still unresolved ('system'), a pure CSS prefers-color-scheme query decides

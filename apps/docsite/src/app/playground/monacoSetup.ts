@@ -185,7 +185,7 @@ export function configureMonaco(
         // Mount at the package root as well, so every subpath the preview
         // scope serves resolves the way it would from node_modules: a
         // directory through its index.d.ts, a flat file such as
-        // `BaseProps` or `theme/tokens.stylex` through its own .d.ts.
+        // `BaseProps` through its own .d.ts.
         ts.addExtraLib(
           content,
           `file:///node_modules/@astryxdesign/core/${relPath}`,

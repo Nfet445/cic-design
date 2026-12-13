@@ -2,12 +2,11 @@
 
 /**
  * @file reducedMotion.test.ts
- * @input reducedMotion.ts, reducedMotion.stylex.ts, the timing table, and
- *   every StyleX source file in core
+ * @input reducedMotion.ts, the timing table, and every source file in core
  * @output Proof of the Reduced Motion policy beside the animator. Its fade is
  *   200 ms at most on a coarse pointer or touch release, else at once. Its dip
- *   lands a change on its own timeline. Its CSS constants match the table, and
- *   every StyleX key splitting Reduce Motion by pointer spells the two queries.
+ *   lands a change on its own timeline, and every key splitting Reduce Motion
+ *   by pointer spells the two queries.
  * @position Testing for /packages/core/src/motion/reducedMotion.ts
  */
 
@@ -21,10 +20,6 @@ import {
   playReducedMotionDip,
   reducedMotionFade,
 } from './reducedMotion';
-import {
-  reducedMotionFadeConsts,
-  reducedMotionKeys,
-} from './reducedMotion.stylex';
 import {timing} from './uikit/timing';
 
 /** The person's settings, through `matchMedia`: no option overrides them. */
@@ -181,26 +176,10 @@ describe('playReducedMotionDip', () => {
 });
 
 describe('the CSS side of the policy', () => {
-  it('holds the same fade as the table', () => {
-    expect(reducedMotionFadeConsts.duration).toBe(
-      `${timing.reducedMotionCrossFadeMs}ms`,
-    );
-    expect(reducedMotionFadeConsts.easing).toBe(
-      `cubic-bezier(${timing.curves.move.join(', ')})`,
-    );
-  });
-
-  it('spells the two media keys from the queries', () => {
-    expect(reducedMotionKeys.fade).toBe(`@media ${REDUCED_MOTION_FADE_QUERY}`);
-    expect(reducedMotionKeys.instant).toBe(
-      `@media ${REDUCED_MOTION_INSTANT_QUERY}`,
-    );
-  });
-
   it('every key that splits Reduce Motion by pointer is one of the two constants, spelled exactly', () => {
     const allowed = new Set<string>([
-      reducedMotionKeys.fade,
-      reducedMotionKeys.instant,
+      `@media ${REDUCED_MOTION_FADE_QUERY}`,
+      `@media ${REDUCED_MOTION_INSTANT_QUERY}`,
     ]);
     const root = resolve(__dirname, '..');
     const offenders: string[] = [];
@@ -221,17 +200,6 @@ describe('the CSS side of the policy', () => {
             if (!allowed.has(match[1])) {
               offenders.push(`${path.slice(root.length)}: ${match[1]}`);
             }
-          }
-          // A constant as a computed key lands in a later priority layer.
-          if (
-            !/[/\\]motion[/\\]reducedMotion\.ts$/.test(path) &&
-            /\[reducedMotionKeys\.(fade|instant)\]/.test(
-              readFileSync(path, 'utf8'),
-            )
-          ) {
-            offenders.push(
-              `${path.slice(root.length)}: a computed reducedMotionKeys key`,
-            );
           }
         }
       }

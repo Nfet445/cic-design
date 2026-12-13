@@ -131,7 +131,7 @@ async function main() {
     process.exit(1);
   }
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args: ['--use-mock-keychain']});
   let totalScreenshots = 0;
 
   try {

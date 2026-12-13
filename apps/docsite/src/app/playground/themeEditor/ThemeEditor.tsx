@@ -223,7 +223,7 @@ export function ThemeEditor({
   }, []);
 
   return (
-    <VStack xstyle={s.root}>
+    <VStack {...stylex.props(s.root)}>
       {/* Self-load theme fonts so the editor's controls render in the loaded
           theme's typeface even when used standalone. */}
       <style>{`@import url("${GOOGLE_FONTS_URL}");`}</style>
@@ -236,7 +236,7 @@ export function ThemeEditor({
         <Tab value="tokens" label="Advanced" />
       </TabList>
 
-      <StackItem size="fill" xstyle={s.body}>
+      <StackItem size="fill" {...stylex.props(s.body)}>
         {panelTab === 'theme' && (
           <BaseStylesPanel
             tokens={tokens}

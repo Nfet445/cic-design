@@ -370,7 +370,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
               width="100%"
               isWrapped
               hasLanguageLabel={false}
-              xstyle={styles.commandBlock}
+              {...stylex.props(styles.commandBlock)}
               onCopy={() => {
                 trackCopy({
                   page: 'themes',
@@ -389,7 +389,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
             variant="primary"
             size="lg"
             label="Use this theme"
-            xstyle={styles.actionButton}
+            {...stylex.props(styles.actionButton)}
           />
         )}
       </Popover>
@@ -399,7 +399,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
         size="lg"
         label="Try in Playground"
         href={customizeHref}
-        xstyle={styles.actionButton}
+        {...stylex.props(styles.actionButton)}
         onClick={() => {
           trackOpenPlayground({
             page: 'themes',
@@ -613,7 +613,7 @@ export function ThemePackagePage({
                       onChange={() => handleSelectPkg(pkg.name)}
                       padding={0}
                       variant="transparent"
-                      xstyle={styles.themeCard}>
+                      {...stylex.props(styles.themeCard)}>
                       {cardTheme ? (
                         <Theme theme={cardTheme} mode="light">
                           <div
@@ -624,10 +624,10 @@ export function ThemePackagePage({
                             <Text
                               type="display-3"
                               weight="bold"
-                              xstyle={[
+                              {...stylex.props(
                                 styles.themeCardLabel,
                                 override?.label ?? false,
-                              ]}>
+                              )}>
                               {label}
                             </Text>
                           </div>
@@ -637,7 +637,7 @@ export function ThemePackagePage({
                           <Text
                             type="display-3"
                             weight="bold"
-                            xstyle={styles.themeCardLabel}>
+                            {...stylex.props(styles.themeCardLabel)}>
                             {label}
                           </Text>
                         </div>
@@ -712,7 +712,7 @@ export function ThemePackagePage({
               hasButtons={false}
               hasSnap
               aria-label="Themes"
-              xstyle={mobileCarouselStyle}>
+              {...stylex.props(mobileCarouselStyle)}>
               {themePackages.map(pkg => {
                 const cardTheme = themeObjects[pkg.name];
                 const isActive = pkg.name === selectedPkgName;
@@ -736,11 +736,11 @@ export function ThemePackagePage({
                             <Text
                               type="display-3"
                               weight="bold"
-                              xstyle={[
+                              {...stylex.props(
                                 styles.themeCardLabel,
                                 styles.mobileThemeCardLabel,
                                 override?.label ?? false,
-                              ]}>
+                              )}>
                               {label}
                             </Text>
                           </div>
@@ -750,10 +750,10 @@ export function ThemePackagePage({
                           <Text
                             type="display-3"
                             weight="bold"
-                            xstyle={[
+                            {...stylex.props(
                               styles.themeCardLabel,
                               styles.mobileThemeCardLabel,
-                            ]}>
+                            )}>
                             {label}
                           </Text>
                         </div>
@@ -774,7 +774,7 @@ export function ThemePackagePage({
             LinkProvider keeps demo href="#" clicks from scrolling the
             page to the top (see PreviewAnchor). */}
         <ThemeExplorerPreview>
-          <Card padding={0} xstyle={styles.showcaseCard}>
+          <Card padding={0} {...stylex.props(styles.showcaseCard)}>
             <Theme theme={selectedTheme} mode={mode}>
               <LinkProvider component={PreviewAnchor}>
                 {/* Bespoke per-theme content (e.g. Matcha's café menu); falls

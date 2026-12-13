@@ -104,7 +104,9 @@ async function run() {
 
   try {
     server = await serve(dir);
-    browser = await chromium.launch();
+    // --use-mock-keychain keeps Chromium from asking macOS to unlock the
+    // login keychain for its profile key (a system dialog on every run).
+    browser = await chromium.launch({args: ['--use-mock-keychain']});
     const page = await browser.newPage({viewport: {width: 1024, height: 800}});
     await page.goto(`http://localhost:${port}/`, {waitUntil: 'networkidle'});
 

@@ -48,12 +48,12 @@ import {
   shadowVars,
   sizeVars,
   spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 import type {BaseProps} from '@astryxdesign/core/BaseProps';
 import {TabListContext} from './TabListContext';
 import type {TabListSize} from './TabListContext';
 import {useSize} from '@astryxdesign/core/SizeContext';
-import {mergeProps, rtlStyles} from '@astryxdesign/core/utils';
+import {RTL_MIRROR_CLASS, mergeProps} from '@astryxdesign/core/utils';
 import {useListFocus} from '@astryxdesign/core/hooks';
 import {useKeyboardHint} from '@astryxdesign/core/hooks';
 import {useScrollOverflow} from '@astryxdesign/core/hooks';
@@ -66,7 +66,11 @@ import {EDGE_COMP_ATTR} from '@astryxdesign/core/Layout';
 import {themeProps} from '@astryxdesign/core/utils';
 import {observeResize, unobserveResize} from '@astryxdesign/core/utils';
 import {devWarn} from '@astryxdesign/core/utils';
-import {focusOutlineProps} from '@astryxdesign/core/utils';
+import {
+  focusOutlineFocusVisibleClassName,
+  tw,
+  xstyleProps,
+} from '@astryxdesign/core/utils';
 import {useTranslator} from '@astryxdesign/core/i18n';
 
 import {useMergedRefs} from '@astryxdesign/core/hooks';
@@ -500,6 +504,7 @@ export function TabList({
   const t = useTranslator();
   const ariaLabel = ariaLabelFromProps ?? t('@astryx.tabList.label');
   const size = useSize(sizeProp, 'md');
+  const callerXstyle = xstyleProps(xstyle);
   const hasScroll = overflow !== 'visible';
 
   const stripRef = useRef<HTMLDivElement | null>(null);
@@ -860,10 +865,9 @@ export function TabList({
             styles.nav,
             layout === 'fill' && styles.fill,
             hasDivider && styles.divider,
-            xstyle,
           ),
-          className,
-          style,
+          tw(callerXstyle.className, className),
+          {...callerXstyle.style, ...style},
         )}>
         <div
           ref={attachStrip}
@@ -918,17 +922,18 @@ export function TabList({
             onClick={scrollToStart}
             {...mergeProps(
               themeProps('tab-scroll-button'),
-              focusOutlineProps.focusVisible(
+              stylex.props(
                 styles.arrow,
                 styles.arrowStart,
                 arrowSizeStyles[size],
               ),
+              focusOutlineFocusVisibleClassName,
             )}>
             <Icon
               icon="chevronLeft"
               size="sm"
               color="inherit"
-              xstyle={rtlStyles.mirror}
+              className={RTL_MIRROR_CLASS}
             />
           </button>
         )}
@@ -941,17 +946,18 @@ export function TabList({
             onClick={scrollToEnd}
             {...mergeProps(
               themeProps('tab-scroll-button'),
-              focusOutlineProps.focusVisible(
+              stylex.props(
                 styles.arrow,
                 styles.arrowEnd,
                 arrowSizeStyles[size],
               ),
+              focusOutlineFocusVisibleClassName,
             )}>
             <Icon
               icon="chevronRight"
               size="sm"
               color="inherit"
-              xstyle={rtlStyles.mirror}
+              className={RTL_MIRROR_CLASS}
             />
           </button>
         )}

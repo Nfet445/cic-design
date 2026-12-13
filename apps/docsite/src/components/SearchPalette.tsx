@@ -70,9 +70,13 @@ export function SearchPalette({isOpen, onOpenChange}: SearchPaletteProps) {
           icon: ResultIcon,
         } = searchResultPresentation(result);
         return (
-          <HStack gap={3} vAlign="center" width="100%" xstyle={styles.result}>
+          <HStack
+            gap={3}
+            vAlign="center"
+            width="100%"
+            {...stylex.props(styles.result)}>
             <Icon icon={ResultIcon} size="sm" color="secondary" />
-            <VStack gap={0} xstyle={styles.copy}>
+            <VStack gap={0} {...stylex.props(styles.copy)}>
               <Text type="label" weight="semibold" maxLines={1}>
                 {title}
               </Text>

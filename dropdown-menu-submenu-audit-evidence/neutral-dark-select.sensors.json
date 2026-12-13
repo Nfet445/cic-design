@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenusubmenu--row-states",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "size": "md",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "key": "neutral-dark-select",
+    "interaction": "select",
+    "expanded": false,
+    "activeRow": null,
+    "counters": {
+      "picked": "copy-link",
+      "open": 1,
+      "close": 1
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "browser": "149.0.7827.55",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "media": {
+      "pointerCoarse": false,
+      "forcedColors": false,
+      "reducedMotion": true,
+      "devicePixelRatio": 1
+    },
+    "fonts": "loaded",
+    "horizontalOverflow": false,
+    "activeElement": "Actions",
+    "activeRole": null,
+    "rootMenu": null,
+    "subject": null,
+    "flyout": null,
+    "dialog": null,
+    "counters": {
+      "picked": "copy-link",
+      "open": 1,
+      "close": 1
+    },
+    "settledGeometry": {
+      "stable": true,
+      "boxes": 1
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "neutral-dark-select.png",
+    "sha256": "fad6c1609b2ad36b1f23d4dc5ea0a29c7225754c46d1aa663a7702a7a29b7148",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "build": true,
+    "noPageErrors": true,
+    "theme": true,
+    "mode": true,
+    "direction": true,
+    "viewport": true,
+    "pointer": true,
+    "forcedColors": true,
+    "reducedMotion": true,
+    "fonts": true,
+    "noHorizontalOverflow": true,
+    "geometrySettled": true,
+    "rootClosed": true,
+    "subjectSemantics": true,
+    "surface": true,
+    "drillIn": true,
+    "flyoutSide": true,
+    "flyoutInViewport": true,
+    "activeRow": true,
+    "rowStates": true,
+    "indicatorMirror": true,
+    "rowGeometry": true,
+    "counters": true
+  },
+  "passed": true
+}

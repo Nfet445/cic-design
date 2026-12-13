@@ -4,12 +4,8 @@ import {describe, it, expect, vi} from 'vitest';
 import {render, screen, fireEvent} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {Thumbnail} from './Thumbnail';
-import {
-  afterPaintsPress,
-  hasReleaseFade,
-  pressArmsShadowedByDefault,
-  readsPressStrength,
-} from '../__tests__/pressState';
+import {expectClassSet} from '../__tests__/classNameAssertions';
+import {interactionOverlayPressedAlphaClassName} from '../utils/interactionOverlayClasses';
 
 describe('Thumbnail', () => {
   it('renders an image when src is provided', () => {
@@ -367,18 +363,30 @@ describe('Thumbnail pressed state (touch)', () => {
     if (surface == null) {
       throw new Error('the interactive thumbnail carries no pressable marker');
     }
-    expect(hasReleaseFade(surface)).toBe(true);
-    expect(readsPressStrength(surface, '[data-astryx-press="on"]')).toBe(true);
-    expect(readsPressStrength(surface)).toBe(true);
-    expect(afterPaintsPress(surface, '[data-astryx-press="on"]')).toBe(true);
-    expect(afterPaintsPress(surface)).toBe(true);
-    // In a layered stylesheet a press arm on a custom property the container
-    // also declares without it never applies.
-    expect(pressArmsShadowedByDefault(surface)).toEqual([]);
+    // The `::after` layer reads the press strength the shared overlay class
+    // arm owns, and carries the press as its own colour and image, spelled per
+    // state so that neither a layered sheet nor a flat one can shadow it.
+    expectClassSet(surface, {
+      includes: [
+        ...interactionOverlayPressedAlphaClassName.split(' '),
+        'after:bg-[var(--_press-overlay)]',
+        '[&[data-astryx-press=on]]:after:[background-image:var(--_press-paint-image)]',
+        '[&[data-astryx-press=fading]]:after:[background-image:var(--_press-paint-image)]',
+        '[&[data-astryx-press=on]]:after:bg-transparent',
+        '[&[data-astryx-press=fading]]:after:bg-transparent',
+      ],
+    });
   });
 
   it('carries none of it when not interactive', () => {
     const {container} = render(<Thumbnail src="/img.jpg" alt="Static" />);
     expect(container.querySelector('[data-astryx-pressable]')).toBeNull();
+    const frame = container.querySelector('[role="group"] > div');
+    if (frame == null) {
+      throw new Error('the static thumbnail has no image frame');
+    }
+    expectClassSet(frame, {
+      excludes: interactionOverlayPressedAlphaClassName.split(' '),
+    });
   });
 });

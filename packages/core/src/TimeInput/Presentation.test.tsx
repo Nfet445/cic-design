@@ -101,6 +101,30 @@ describe('TimeInput presentation', () => {
     expect(screen.queryByRole('listbox', {name: 'AM/PM'})).toBeNull();
   });
 
+  it('bottom-sheet clock button carries the focus-visible classes outside the tab order', () => {
+    stubPointer(false);
+    render(
+      <TimeInput
+        label="Start"
+        presentation="bottom-sheet"
+        onChange={() => {}}
+      />,
+    );
+
+    const button = screen.getByRole('button', {name: 'Open Start'});
+    expect(button).toHaveAttribute('tabindex', '-1');
+    expect(button).toHaveClass('flex', 'items-center', 'cursor-pointer');
+    expect(button).toHaveClass(
+      '[outline-width:0]',
+      '[outline-style:none]',
+      '[outline-offset:0]',
+      'focus-visible:[outline-width:var(--focus-outline-width)]',
+      'focus-visible:[outline-style:var(--focus-outline-style)]',
+      'focus-visible:[outline-color:var(--focus-outline-color)]',
+      'focus-visible:[outline-offset:var(--focus-outline-offset)]',
+    );
+  });
+
   it('bottom-sheet renders the sheet field even on a fine pointer', () => {
     stubPointer(false);
     render(

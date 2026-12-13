@@ -18,7 +18,6 @@
  */
 
 import * as stylex from '@stylexjs/stylex';
-import {colorVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
 
 export const proseLinkStyles = stylex.create({
   // Decoration only — safe to layer onto core Link via xstyle.
@@ -35,16 +34,16 @@ export const proseLinkStyles = stylex.create({
   // tint, so chips and text links shift through the same colors.
   color: {
     color: {
-      default: colorVars['--color-text-accent'],
-      ':hover': {'@media (hover: hover)': colorVars['--color-accent']},
+      default: 'var(--color-text-accent)',
+      ':hover': {'@media (hover: hover)': 'var(--color-accent)'},
     },
   },
   // For raw <a>/<button> only. Core Link draws its own ring through
   // focusOutlineProps — never apply this partial to it.
   focusRing: {
     ':focus-visible': {
-      borderRadius: radiusVars['--radius-inner'],
-      outline: `2px solid ${colorVars['--color-accent']}`,
+      borderRadius: 'var(--radius-inner)',
+      outline: `2px solid ${'var(--color-accent)'}`,
       outlineOffset: 2,
     },
   },

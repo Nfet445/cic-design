@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-warning-status",
+    "args": {},
+    "surface": "popover",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "rest",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Meeting date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": null,
+    "tooltips": [],
+    "dialogs": [],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgb(238, 196, 72)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": "warning",
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "false",
+      "readOnly": false,
+      "focused": false,
+      "value": "January 1, 2026",
+      "alertText": "",
+      "describedText": "This is a holiday - are you sure?"
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "status-warning-dark.png",
+    "sha256": "06d058ef0114a4ae0e45dacbbddf2264e411eba2a85cfee5a0b3c1dc41931584",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

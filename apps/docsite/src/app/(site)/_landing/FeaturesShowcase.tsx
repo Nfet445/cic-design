@@ -8,7 +8,6 @@ import {Card} from '@astryxdesign/core/Card';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {components} from '../../../generated/componentRegistry';
 import {layout} from '../../../layout.stylex';
 import {ComponentsPreview} from './ComponentsPreview';
@@ -59,8 +58,8 @@ const styles = stylex.create({
     display: 'grid',
     // Tighter stacking gap on mobile; roomier --spacing-8 at the ≥1024px bento.
     gap: {
-      default: spacingVars['--spacing-5'],
-      '@media (min-width: 1024px)': spacingVars['--spacing-8'],
+      default: 'var(--spacing-5)',
+      '@media (min-width: 1024px)': 'var(--spacing-8)',
     },
     // minmax(0, 1fr) (not 1fr) so a card with wide content — e.g. the Themes
     // preview's left-bleed — can't blow out its column; all three stay equal.
@@ -104,7 +103,7 @@ const styles = stylex.create({
   // also gives the display heading enough room to break onto
   // natural lines without being clipped by a tighter inner width.
   headingCell: {
-    paddingBlockStart: spacingVars['--spacing-5'],
+    paddingBlockStart: 'var(--spacing-5)',
     width: '100%',
     // On desktop the heading block sits in a side-by-side grid
     // with the cards, where flush-left reads as an editorial
@@ -183,9 +182,9 @@ const styles = stylex.create({
   // 0 on bottom so the image wrapper inside sits flush at the
   // card's bottom edge.
   innerPaddingImage: {
-    paddingBlockStart: spacingVars['--spacing-10'],
-    paddingInlineStart: spacingVars['--spacing-10'],
-    paddingInlineEnd: spacingVars['--spacing-10'],
+    paddingBlockStart: 'var(--spacing-10)',
+    paddingInlineStart: 'var(--spacing-10)',
+    paddingInlineEnd: 'var(--spacing-10)',
     paddingBlockEnd: 0,
   },
   // Padding for an image card whose image stays *inset* (framed) rather
@@ -193,21 +192,21 @@ const styles = stylex.create({
   // the bottom, so the image keeps left/right/bottom breathing room
   // inside the card instead of touching the edges.
   innerPaddingImageInset: {
-    padding: spacingVars['--spacing-10'],
+    padding: 'var(--spacing-10)',
   },
   // Padding for the text-only card: --spacing-10 (40px) on all
   // sides (matches the image cards' top + sides; only difference
   // is the bottom padding which the image cards drop to 0 for
   // their image bleed).
   innerPaddingText: {
-    padding: spacingVars['--spacing-10'],
+    padding: 'var(--spacing-10)',
   },
   // Explore link spacing — VStack gap holds heading↔description at
   // 4px, but the link below the description wants more breathing room
   // (16px). Adding a top margin on the link gives the +12px extra
   // beyond the 4px stack gap to reach the 16px total.
   exploreLink: {
-    marginTop: spacingVars['--spacing-3'],
+    marginTop: 'var(--spacing-3)',
   },
   // Image wrapper for the 3 feature cards with images. The image is
   // full-bleed: it spans the entire card width and touches the card's
@@ -230,14 +229,14 @@ const styles = stylex.create({
     marginTop: 'auto',
     // 40px gap between the text above and the image (matches the tall
     // and inset variants so every card has the same text↔image gap).
-    paddingTop: spacingVars['--spacing-10'],
+    paddingTop: 'var(--spacing-10)',
     // Break out of the inner stack's 40px inline padding so the image
     // bleeds to the card's left/right edges. Negative inline margins
     // pull the wrapper past the padding; the width is grown by the same
     // 2×40px so the wrapper's content box actually spans the full card
     // width (a plain width:100% would stay sized to the inset parent).
-    marginInline: `calc(-1 * ${spacingVars['--spacing-10']})`,
-    width: `calc(100% + 2 * ${spacingVars['--spacing-10']})`,
+    marginInline: `calc(-1 * ${'var(--spacing-10)'})`,
+    width: `calc(100% + 2 * ${'var(--spacing-10)'})`,
     minWidth: 0,
     overflow: 'hidden',
   },
@@ -246,9 +245,9 @@ const styles = stylex.create({
   // the image baseline that we want to leave visually open.
   imageWrapTall: {
     marginTop: 'auto',
-    paddingTop: spacingVars['--spacing-10'],
-    marginInline: `calc(-1 * ${spacingVars['--spacing-10']})`,
-    width: `calc(100% + 2 * ${spacingVars['--spacing-10']})`,
+    paddingTop: 'var(--spacing-10)',
+    marginInline: `calc(-1 * ${'var(--spacing-10)'})`,
+    width: `calc(100% + 2 * ${'var(--spacing-10)'})`,
     minWidth: 0,
     overflow: 'hidden',
   },
@@ -262,9 +261,9 @@ const styles = stylex.create({
     marginBlock: 'auto',
     // Keep at least a 40px gap above the image even when centered, so
     // the text↔image spacing matches the other cards.
-    paddingTop: spacingVars['--spacing-10'],
-    marginInline: `calc(-1 * ${spacingVars['--spacing-10']})`,
-    width: `calc(100% + 2 * ${spacingVars['--spacing-10']})`,
+    paddingTop: 'var(--spacing-10)',
+    marginInline: `calc(-1 * ${'var(--spacing-10)'})`,
+    width: `calc(100% + 2 * ${'var(--spacing-10)'})`,
     minWidth: 0,
     overflow: 'hidden',
   },
@@ -277,7 +276,7 @@ const styles = stylex.create({
   // matches the 40px frame on the other three sides.
   imageWrapInset: {
     marginTop: 'auto',
-    paddingTop: spacingVars['--spacing-10'],
+    paddingTop: 'var(--spacing-10)',
     alignSelf: 'stretch',
     minWidth: 0,
     maxWidth: '100%',
@@ -287,7 +286,7 @@ const styles = stylex.create({
   // keeps the space under "Explore" consistent across preview cards; any extra
   // card height falls below the framed preview rather than above it.
   previewWrap: {
-    paddingTop: spacingVars['--spacing-10'],
+    paddingTop: 'var(--spacing-10)',
     alignSelf: 'stretch',
     width: '100%',
     minWidth: 0,
@@ -298,7 +297,7 @@ const styles = stylex.create({
   // it (used by the Themes card so its store preview sits flush at the bottom).
   previewWrapBottom: {
     marginTop: 'auto',
-    paddingTop: spacingVars['--spacing-10'],
+    paddingTop: 'var(--spacing-10)',
     alignSelf: 'stretch',
     width: '100%',
     minWidth: 0,
@@ -472,18 +471,18 @@ function FeatureCard({
     // variant="transparent" suppresses Card's default border + bg
     // so the marketing token painted by `cardStyle` below is the
     // sole surface color (no blend with --color-background-card).
-    <Card variant="transparent" padding={0} xstyle={cardStyle}>
+    <Card variant="transparent" padding={0} {...stylex.props(cardStyle)}>
       <VStack
         gap={1}
         align="start"
         height="100%"
-        xstyle={
+        {...stylex.props(
           hasMedia
             ? insetImage || hasPreview
               ? styles.innerPaddingImageInset
               : styles.innerPaddingImage
-            : styles.innerPaddingText
-        }>
+            : styles.innerPaddingText,
+        )}>
         <Heading level={2} color="primary">
           {feature.title}
         </Heading>
@@ -495,7 +494,7 @@ function FeatureCard({
           color="primary"
           href={feature.href}
           hasUnderline={false}
-          xstyle={styles.exploreLink}>
+          {...stylex.props(styles.exploreLink)}>
           Explore →
         </Link>
         {hasPreview ? (
@@ -505,9 +504,9 @@ function FeatureCard({
           <HStack
             hAlign="center"
             vAlign="center"
-            xstyle={
-              bottomPreview ? styles.previewWrapBottom : styles.previewWrap
-            }>
+            {...stylex.props(
+              bottomPreview ? styles.previewWrapBottom : styles.previewWrap,
+            )}>
             {feature.preview}
           </HStack>
         ) : (
@@ -521,15 +520,15 @@ function FeatureCard({
             // would win over the xstyle and clamp it back to the inset).
             <HStack
               hAlign={isTall || smallImage ? 'center' : 'start'}
-              xstyle={
+              {...stylex.props(
                 isTall
                   ? styles.imageWrapTall
                   : insetImage
                     ? styles.imageWrapInset
                     : centerImage
                       ? styles.imageWrapCentered
-                      : styles.imageWrap
-              }>
+                      : styles.imageWrap,
+              )}>
               {/* Decorative image — kept as a raw <img> because @astryxdesign/core
                 does not export a dedicated Image primitive (Thumbnail
                 is a chat/attachment chrome, not a fit-to-container
@@ -564,7 +563,7 @@ function FeatureCard({
 // roughly the same vertical baseline at the top of the row.
 function HeadingBlock() {
   return (
-    <VStack gap={4} xstyle={styles.headingCell}>
+    <VStack gap={4} {...stylex.props(styles.headingCell)}>
       <Heading level={2} type="display-2" color="primary">
         Start anywhere.
         <br />
@@ -622,7 +621,11 @@ export function FeaturesShowcase({
             `display: contents` at mobile (see styles.column comment).
             VStack handles flex+direction+gap+sizing; the xstyle
             owns only the responsive display switch. */}
-        <VStack gap={8} width="100%" height="100%" xstyle={styles.column}>
+        <VStack
+          gap={8}
+          width="100%"
+          height="100%"
+          {...stylex.props(styles.column)}>
           <HeadingBlock />
           <FeatureCard
             feature={{
@@ -633,11 +636,19 @@ export function FeaturesShowcase({
             bottomPreview
           />
         </VStack>
-        <VStack gap={8} width="100%" height="100%" xstyle={styles.column}>
+        <VStack
+          gap={8}
+          width="100%"
+          height="100%"
+          {...stylex.props(styles.column)}>
           <FeatureCard feature={features.components} isFlex insetImage />
           <FeatureCard feature={features.cli} />
         </VStack>
-        <VStack gap={8} width="100%" height="100%" xstyle={styles.column}>
+        <VStack
+          gap={8}
+          width="100%"
+          height="100%"
+          {...stylex.props(styles.column)}>
           <FeatureCard
             feature={{...features.templates, preview: templatesPreview}}
             isTall

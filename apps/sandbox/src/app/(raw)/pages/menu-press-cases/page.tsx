@@ -21,7 +21,7 @@ import {
 } from '@astryxdesign/core/DropdownMenu';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
-import {colorVars, spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, spacingVars} from '@astryxdesign/core/theme';
 
 const styles = stylex.create({
   // A fixed bar: a trigger under a fixed ancestor is not in a scroll view.

@@ -30,7 +30,7 @@ import {Table, pixel, proportional} from '@astryxdesign/core/Table';
 import type {TableColumn, TablePlugin} from '@astryxdesign/core/Table';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
-import {colorVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, radiusVars} from '@astryxdesign/core/theme';
 import {Toolbar} from '@astryxdesign/core/Toolbar';
 import {useToast} from '@astryxdesign/core/Toast';
 import {Drawer, DrawerHeader} from '@astryxdesign/core/Drawer';

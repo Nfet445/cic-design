@@ -14,9 +14,8 @@
  *   first leaves nothing pressed (both engines); under reduced motion it is
  *   one opacity cross-fade of 200 ms or less on a coarse pointer; a
  *   storyboard of the release, its trace asserted
- * @position Interaction evidence for privateAttributes/press.stylex.ts
- *   (`control`) as Button composes it; the tracking itself is
- *   proven in ButtonPress.interaction.browser.spec.ts
+ * @position Interaction evidence for the Button's compositor press layer; the
+ *   tracking itself is proven in ButtonPress.interaction.browser.spec.ts
  */
 
 import {
@@ -357,11 +356,9 @@ for (const [name, story, locate, pseudo] of [
     await installTimerGate(page);
     // The page holds the release itself as soon as it runs. A hold the test
     // sends after the lift reaches the page later on a busy machine, and the
-    // release can end first. The press runs one animation (the scale) and the
-    // release runs two (the scale back and the layer's fade), so the hold
-    // waits for two.
+    // release can end first. The coarse pointer keeps the scale at 1, so only
+    // the layer's opacity animates during the release.
     const hold = await armHold(page, opened.surface, {
-      count: 2,
       judges: {
         target: opened.surface,
         property: 'opacity',
@@ -911,11 +908,9 @@ test(
     };
     // The page holds the release itself as soon as it runs. A hold the test
     // sends after the lift reaches the page later on a busy machine, and the
-    // release can end first. The press runs one animation (the scale) and the
-    // release runs two (the scale back and the layer's fade), so the hold
-    // waits for two.
+    // release can end first. The coarse pointer keeps the scale at 1, so only
+    // the layer's opacity animates during the release.
     const hold = await armHold(page, opened.surface, {
-      count: 2,
       judges: {
         target: opened.surface,
         property: 'opacity',

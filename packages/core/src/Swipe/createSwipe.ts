@@ -5,7 +5,7 @@
 /**
  * @file createSwipe.ts
  * @input The declared actions per side and the behavior; SwipeActionsLayer
- *   (the panels and the gesture), and the row root's style
+ *   (the panels and the gesture), and the row root's class
  * @output Exports createSwipe, which makes the Swipe value a row takes as
  *   `swipe`, carrying the runtime a row hands its root to
  * @position The public entry of swipe actions. The module brings the gesture
@@ -17,7 +17,7 @@
 import {createElement} from 'react';
 import {devWarn} from '../utils/devWarning';
 import SwipeActionsLayer from './SwipeActionsLayer';
-import {swipeHostStyles} from './swipeHost.stylex';
+import {swipeHostClassName} from './swipeHostClasses';
 import {
   makeSwipe,
   type CreateSwipeOptions,
@@ -98,7 +98,7 @@ export function createSwipe<const Id extends string>(
     attach: (facts, onBridge) =>
       hasEntries && serves(facts)
         ? {
-            rootStyle: swipeHostStyles.root,
+            rootClassName: swipeHostClassName,
             layer: createElement(SwipeActionsLayer, {
               leading,
               trailing,

@@ -22,11 +22,6 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Outline, type OutlineItem} from '@astryxdesign/core/Outline';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
-import {
-  colorVars,
-  spacingVars,
-  typeScaleVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../../layout.stylex';
 
 // Both the aside and the mobile jump-menu are styled for their side of this
@@ -50,8 +45,8 @@ const styles = stylex.create({
     // 4px-grid-snapped line box ÷ font size, per expandTypeScale's
     // computeLeading). The grid-snapped value closest to the requested ~1.7
     // at 17px is 28px ÷ 17px = 1.6470588235.
-    [typeScaleVars['--text-body-size']]: '1.0625rem', // 17px
-    [typeScaleVars['--text-body-leading']]: '1.6470588235', // 28px line box
+    ['var(--text-body-size)']: '1.0625rem', // 17px
+    ['var(--text-body-leading)']: '1.6470588235', // 28px line box
   },
   // Article that shares the row with a sticky outline aside. Mirrors the
   // larger/airier article body typography from sectionCentered so pages with
@@ -64,8 +59,8 @@ const styles = stylex.create({
     },
     flexShrink: 1,
     minWidth: 0,
-    [typeScaleVars['--text-body-size']]: '1.0625rem', // 17px
-    [typeScaleVars['--text-body-leading']]: '1.6470588235', // 28px line box
+    ['var(--text-body-size)']: '1.0625rem', // 17px
+    ['var(--text-body-leading)']: '1.6470588235', // 28px line box
   },
   row: {
     display: 'flex',
@@ -99,11 +94,11 @@ const styles = stylex.create({
     position: 'sticky',
     top: 'var(--appshell-header-height, 0px)',
     zIndex: 1,
-    backgroundColor: colorVars['--color-background-surface'],
-    paddingBlock: spacingVars['--spacing-3'],
+    backgroundColor: 'var(--color-background-surface)',
+    paddingBlock: 'var(--spacing-3)',
     borderBottomWidth: 1,
     borderBottomStyle: 'solid',
-    borderBottomColor: colorVars['--color-border'],
+    borderBottomColor: 'var(--color-border)',
   },
   // Title divider. On outline pages the mobile Selector carries its own bottom
   // border, so the divider is hidden below the breakpoint to avoid a doubled
@@ -179,7 +174,9 @@ export function DocPageLayout({
     <Section
       maxWidth={layout.proseMaxWidth}
       padding={6}
-      xstyle={hasOutline ? styles.sectionInRow : styles.sectionCentered}>
+      {...stylex.props(
+        hasOutline ? styles.sectionInRow : styles.sectionCentered,
+      )}>
       <VStack gap={10}>
         <VStack gap={4}>
           <Heading level={1} type="display-1">
@@ -190,7 +187,7 @@ export function DocPageLayout({
               {description}
             </Text>
           ) : null}
-          <Divider xstyle={hasOutline && styles.titleDivider} />
+          <Divider {...stylex.props(hasOutline && styles.titleDivider)} />
         </VStack>
         {showSelector ? (
           <div ref={selectorRef} {...stylex.props(styles.mobileOutline)}>

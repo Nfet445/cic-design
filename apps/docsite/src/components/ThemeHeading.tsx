@@ -72,12 +72,12 @@ export function ThemeHeading({
 
   return (
     <VStack gap={2} hAlign={isCentered ? 'center' : undefined}>
-      <HStack gap={2} vAlign="center" xstyle={styles.titleRow}>
+      <HStack gap={2} vAlign="center" {...stylex.props(styles.titleRow)}>
         <Heading
           level={1}
           type={isMobile ? 'display-2' : 'display-3'}
           justify={align}
-          xstyle={styles.titleText}>
+          {...stylex.props(styles.titleText)}>
           Themes
         </Heading>
         {modeControl}

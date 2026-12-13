@@ -16,6 +16,7 @@ import {AuthorByline} from './AuthorByline';
 import {BlogCoverArt} from './BlogCoverArt';
 import {ReleaseCoverArt} from './ReleaseCoverArt';
 import {parseReleaseVersion} from '../../lib/blog/release';
+import {tw} from '@astryxdesign/core/utils';
 import css from './BlogCard.module.css';
 
 const styles = stylex.create({
@@ -88,16 +89,24 @@ export function BlogCard({
   hideDescription = false,
 }: BlogCardProps) {
   const releaseVersion = parseReleaseVersion(post.title);
+  const cardProps = stylex.props(styles.card);
+  const coverProps = stylex.props(styles.cover);
+  const excerptProps = stylex.props(
+    feature ? [styles.excerpt, styles.featureExcerpt] : styles.excerpt,
+  );
   return (
     <Link
       href={`/blog/${post.slug}`}
       label={post.title}
       color="inherit"
       display="block"
-      xstyle={styles.card}
-      className={css.card}>
-      <VStack gap={feature ? 4 : 3} xstyle={styles.inner}>
-        <AspectRatio ratio={16 / 9} xstyle={styles.cover} className={css.cover}>
+      {...cardProps}
+      className={tw(css.card, cardProps.className)}>
+      <VStack gap={feature ? 4 : 3} {...stylex.props(styles.inner)}>
+        <AspectRatio
+          ratio={16 / 9}
+          {...coverProps}
+          className={tw(css.cover, coverProps.className)}>
           {post.coverImage ? (
             <img
               src={post.coverImage}
@@ -117,7 +126,7 @@ export function BlogCard({
           <VStack gap={1}>
             <Heading
               level={feature ? 1 : 3}
-              xstyle={feature ? styles.featureTitle : undefined}>
+              {...stylex.props(feature ? styles.featureTitle : undefined)}>
               {post.title}
             </Heading>
             {hideDescription ? null : (
@@ -125,12 +134,8 @@ export function BlogCard({
                 type={feature ? 'large' : 'body'}
                 weight="normal"
                 color="secondary"
-                xstyle={
-                  feature
-                    ? [styles.excerpt, styles.featureExcerpt]
-                    : styles.excerpt
-                }
-                className={css.description}>
+                {...excerptProps}
+                className={tw(css.description, excerptProps.className)}>
                 {post.description}
               </Text>
             )}

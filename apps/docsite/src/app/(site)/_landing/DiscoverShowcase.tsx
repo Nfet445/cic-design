@@ -9,7 +9,6 @@ import {Grid} from '@astryxdesign/core/Grid';
 import {Card} from '@astryxdesign/core/Card';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {AstryxLogo} from '../../../components/logos';
 import {components} from '../../../generated/componentRegistry';
 import {layout} from '../../../layout.stylex';
@@ -55,12 +54,12 @@ const styles = stylex.create({
     // future spacing-scale override. Tightened on narrow screens where the
     // doubled inline padding crushed content into a thin column.
     paddingBlock: {
-      default: spacingVars['--spacing-10'],
-      '@media (min-width: 768px)': `calc(${spacingVars['--spacing-12']} * 2)`,
+      default: 'var(--spacing-10)',
+      '@media (min-width: 768px)': `calc(${'var(--spacing-12)'} * 2)`,
     },
     paddingInline: {
-      default: spacingVars['--spacing-6'],
-      '@media (min-width: 768px)': `calc(${spacingVars['--spacing-10']} * 2)`,
+      default: 'var(--spacing-6)',
+      '@media (min-width: 768px)': `calc(${'var(--spacing-10)'} * 2)`,
     },
   },
   // width:260 is the desktop art-directed thumbnail size; mobile uses viewport
@@ -115,11 +114,11 @@ const styles = stylex.create({
   // "popping out of" the card. Literals: negative spacing tokens don't exist.
   floatTopLeftEnd: {
     top: {
-      default: spacingVars['--spacing-3'],
+      default: 'var(--spacing-3)',
       '@media (min-width: 960px)': -64,
     },
     left: {
-      default: `calc(-1 * ${spacingVars['--spacing-8']})`,
+      default: `calc(-1 * ${'var(--spacing-8)'})`,
       '@media (min-width: 960px)': -64,
     },
     transform: {
@@ -129,11 +128,11 @@ const styles = stylex.create({
   },
   floatTopRightEnd: {
     top: {
-      default: spacingVars['--spacing-3'],
+      default: 'var(--spacing-3)',
       '@media (min-width: 960px)': -64,
     },
     right: {
-      default: `calc(-1 * ${spacingVars['--spacing-8']})`,
+      default: `calc(-1 * ${'var(--spacing-8)'})`,
       '@media (min-width: 960px)': -64,
     },
     transform: {
@@ -143,22 +142,22 @@ const styles = stylex.create({
   },
   floatBottomLeftEnd: {
     bottom: {
-      default: spacingVars['--spacing-3'],
+      default: 'var(--spacing-3)',
       '@media (min-width: 960px)': -64,
     },
     left: {
-      default: `calc(-1 * ${spacingVars['--spacing-10']})`,
+      default: `calc(-1 * ${'var(--spacing-10)'})`,
       '@media (min-width: 960px)': -32,
     },
     transform: 'rotate(6deg)',
   },
   floatBottomRightEnd: {
     bottom: {
-      default: spacingVars['--spacing-3'],
+      default: 'var(--spacing-3)',
       '@media (min-width: 960px)': -64,
     },
     right: {
-      default: `calc(-1 * ${spacingVars['--spacing-10']})`,
+      default: `calc(-1 * ${'var(--spacing-10)'})`,
       '@media (min-width: 960px)': -32,
     },
     transform: 'rotate(-6deg)',
@@ -170,7 +169,7 @@ const styles = stylex.create({
     verticalAlign: 'baseline',
     height: '.75em',
     width: 'auto',
-    marginInline: spacingVars['--spacing-4'],
+    marginInline: 'var(--spacing-4)',
     color: 'var(--color-brand)',
   },
   // maxWidth is a reading measure for the body paragraph, not a spacing token.
@@ -218,7 +217,11 @@ export function DiscoverShowcase() {
   }, []);
 
   return (
-    <VStack as="section" gap={10} align="center" xstyle={styles.section}>
+    <VStack
+      as="section"
+      gap={10}
+      align="center"
+      {...stylex.props(styles.section)}>
       {/* Raw <div>: a position:relative anchor for the absolutely-positioned
           images. VStack/HStack would impose flex semantics that fight the
           absolute positioning model. */}
@@ -262,8 +265,8 @@ export function DiscoverShowcase() {
             spread ? styles.floatBottomRightEnd : styles.floatBottomRightStart,
           )}
         />
-        <Card variant="muted" padding={0} xstyle={styles.card}>
-          <VStack gap={6} align="center" xstyle={styles.cardContent}>
+        <Card variant="muted" padding={0} {...stylex.props(styles.card)}>
+          <VStack gap={6} align="center" {...stylex.props(styles.cardContent)}>
             <VStack gap={6} align="center">
               <Heading level={2} type="display-1" color="primary">
                 Discover the full
@@ -277,7 +280,7 @@ export function DiscoverShowcase() {
               <Text
                 type="body"
                 color="secondary"
-                xstyle={styles.supportingText}>
+                {...stylex.props(styles.supportingText)}>
                 Browse {CORE_COMPONENT_COUNT_ROUNDED}+ components, explore
                 production-ready templates, and tune themes to match your brand;
                 pick a starting point and go.
@@ -286,7 +289,7 @@ export function DiscoverShowcase() {
             <Grid
               columns={{minWidth: 160, repeat: 'fit'}}
               gap={3}
-              xstyle={styles.buttonGrid}>
+              {...stylex.props(styles.buttonGrid)}>
               <Button
                 variant="primary"
                 size="lg"

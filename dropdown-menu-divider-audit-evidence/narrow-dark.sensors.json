@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenudivider--menu-separator",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "reducedMotion": true,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "role": "separator",
+    "orientation": "horizontal",
+    "tabIndex": null,
+    "targetClasses": {
+      "menuDivider": true,
+      "divider": true
+    },
+    "geometry": {
+      "root": {
+        "x": 66.15625,
+        "y": 426,
+        "width": 187.703125,
+        "height": 1
+      },
+      "rule": {
+        "x": 66.15625,
+        "y": 426,
+        "width": 187.703125,
+        "height": 1
+      }
+    },
+    "ruleBackground": "rgba(255, 255, 255, 0.1)",
+    "menuItemCount": 2,
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-dark.png",
+    "sha256": "1eaaba7850c07e25a1cf55a2ce88da4447341f827e5b5bd7a04d9dd5cf408208",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "geometryPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

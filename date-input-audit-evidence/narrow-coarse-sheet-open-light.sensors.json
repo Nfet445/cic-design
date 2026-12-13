@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--with-value",
+    "args": {
+      "presentation": "adaptive-bottom-sheet"
+    },
+    "surface": "sheet",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "state": "sheet-open",
+    "pointer": "coarse",
+    "forcedColors": false,
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "label": "Event date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "reducedMotion": true,
+    "coarsePointer": true,
+    "hoverCapable": false,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": {
+      "tag": "div",
+      "type": null,
+      "role": null,
+      "label": null,
+      "focusVisible": false,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(0, 0, 0)"
+    },
+    "tooltips": [],
+    "dialogs": [
+      "Choose date"
+    ],
+    "paint": {
+      "hovered": true,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgb(212, 212, 212)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 44,
+        "width": 288,
+        "height": 32
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "true",
+      "readOnly": true,
+      "focused": false,
+      "value": "January 25, 2026",
+      "alertText": null,
+      "describedText": ""
+    },
+    "toggleState": null,
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-coarse-sheet-open-light.png",
+    "sha256": "ed0e98231c00160eb2fb34dea88043f8274308cb1f2d28a66fe2f0c6ded7e6d8",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

@@ -188,6 +188,10 @@
  * - /packages/core/src/motion/README.md
  */
 
+import {
+  defaultIsCoarsePointer,
+  defaultPrefersReducedMotion,
+} from './reducedMotion';
 import {cubicBezier} from './bezier';
 import {LATE_START_MS} from './frameBlock';
 import {solveSpring, toSpring, type SpringDescription} from './spring';
@@ -1211,30 +1215,16 @@ export function motionNow(): number {
 }
 
 /**
- * Whether the user asked for reduced motion (`prefers-reduced-motion:
- * reduce`), read at the moment of the call: the preference the animator uses
- * by default for its Reduce Motion substitution. A component never reads it
- * to pick a curve of its own: its motion settings do not override the
- * policy (design:reduced-motion DR4); `animator.reducedMotion()` or
- * `reducedMotionFade()` gives the policy's answer. False without a window
- * (server rendering).
+ * The preference queries live in `./reducedMotion`; this module re-exports
+ * them so the animator's own call sites and external importers keep the same
+ * names. `reducedMotion` must not import this module (it would drag the whole
+ * animator into every press/eager graph — see `scripts/touch-support-bundle
+ * .test.mjs` FR10).
  */
-export function defaultPrefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
-
-/** Whether the primary pointer is coarse: `(pointer: coarse)`. */
-export function defaultIsCoarsePointer(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(pointer: coarse)').matches
-  );
-}
+export {
+  defaultPrefersReducedMotion,
+  defaultIsCoarsePointer,
+} from './reducedMotion';
 
 /**
  * The transition `decay` hands a Reduce Motion transition curve to: under

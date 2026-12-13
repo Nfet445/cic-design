@@ -8,7 +8,6 @@ import {Center} from '@astryxdesign/core/Center';
 import {Text} from '@astryxdesign/core/Text';
 import {Spinner} from '@astryxdesign/core/Spinner';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {showcaseRegistry} from '../../generated/showcaseRegistry';
 import {preventPreviewNavigation} from './previewNavigation';
 
@@ -23,14 +22,14 @@ const styles = stylex.create({
       content: '""',
       flexGrow: 0,
       flexShrink: 0.5,
-      flexBasis: spacingVars['--spacing-4'],
+      flexBasis: 'var(--spacing-4)',
       minWidth: 0,
     },
     '::after': {
       content: '""',
       flexGrow: 0,
       flexShrink: 0.5,
-      flexBasis: spacingVars['--spacing-4'],
+      flexBasis: 'var(--spacing-4)',
       minWidth: 0,
     },
   },

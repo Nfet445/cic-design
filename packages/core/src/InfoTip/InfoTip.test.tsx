@@ -20,6 +20,7 @@ import {Icon} from '../Icon/Icon';
 import {InternationalizationProvider} from '../i18n';
 import type * as HitAreaModule from '../utils/hitArea';
 import type {HitInsets} from '../utils/hitArea';
+import {focusOutlineFocusVisibleClassName} from '../utils/focusOutlineClasses';
 import {InfoTip} from './InfoTip';
 
 // On a coarse pointer, the shared hit area measures neighbours in a real
@@ -286,6 +287,35 @@ describe('InfoTip', () => {
     }
     expect(trigger).toHaveClass('caller-class');
     expect(trigger.style.marginBlockStart).toBe('4px');
+  });
+
+  it('keeps the focus ring and consumer styling on the button', () => {
+    const {rerender} = render(
+      <InfoTip
+        content="Helpful context"
+        xstyle="caller-xstyle"
+        className="caller-class"
+        style={{outlineOffset: '8px'}}
+      />,
+    );
+    const trigger = screen.getByRole('button', {name: 'More information'});
+    for (const token of focusOutlineFocusVisibleClassName.split(' ')) {
+      expect(trigger).toHaveClass(token);
+    }
+    expect(trigger).toHaveClass('caller-xstyle', 'caller-class');
+    expect(trigger.style.outlineOffset).toBe('8px');
+
+    rerender(
+      <InfoTip
+        content="Helpful context"
+        xstyle={{outlineOffset: '4px', marginInlineStart: '12px'}}
+        className="caller-class"
+        style={{outlineOffset: '8px'}}
+      />,
+    );
+    expect(trigger).toHaveClass('caller-class');
+    expect(trigger.style.marginInlineStart).toBe('12px');
+    expect(trigger.style.outlineOffset).toBe('8px');
   });
 
   describe('a press pins the help (FR2)', () => {

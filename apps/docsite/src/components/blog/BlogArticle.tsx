@@ -16,7 +16,6 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Breadcrumbs, BreadcrumbItem} from '@astryxdesign/core/Breadcrumbs';
 import {Divider} from '@astryxdesign/core/Divider';
 import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import type {BlogPost} from '../../lib/blog/schema';
 import {POST_TYPE_LABELS} from '../../lib/blog/schema';
 import {MarkdownText} from '../MarkdownText';
@@ -34,10 +33,10 @@ const styles = stylex.create({
     // re-assigning them here scopes the larger/airier body to the blog
     // article only. The title (display-1) and subtitle/description (large)
     // use different tokens, so they're unaffected.
-    [typeScaleVars['--text-body-size']]: '1.0625rem', // 17px
-    [typeScaleVars['--text-body-leading']]: '1.6470588235', // 28px
-    [typeScaleVars['--text-large-size']]: '1.25rem', // 20px
-    [typeScaleVars['--text-large-leading']]: '2rem', // 40px
+    ['var(--text-body-size)']: '1.0625rem', // 17px
+    ['var(--text-body-leading)']: '1.6470588235', // 28px
+    ['var(--text-large-size)']: '1.25rem', // 20px
+    ['var(--text-large-leading)']: '2rem', // 40px
   },
   cover: {
     borderRadius: 'var(--radius-container)',
@@ -65,7 +64,7 @@ export function BlogArticle({post}: BlogArticleProps) {
     <Section
       maxWidth={layout.proseMaxWidth}
       padding={6}
-      xstyle={styles.section}>
+      {...stylex.props(styles.section)}>
       <VStack gap={10}>
         <VStack gap={4}>
           <Breadcrumbs>
@@ -91,7 +90,7 @@ export function BlogArticle({post}: BlogArticleProps) {
         </VStack>
 
         {post.coverImage ? (
-          <AspectRatio ratio={16 / 9} xstyle={styles.cover}>
+          <AspectRatio ratio={16 / 9} {...stylex.props(styles.cover)}>
             <img
               src={post.coverImage}
               alt={post.coverAlt ?? ''}
@@ -99,7 +98,7 @@ export function BlogArticle({post}: BlogArticleProps) {
             />
           </AspectRatio>
         ) : releaseVersion ? (
-          <AspectRatio ratio={16 / 9} xstyle={styles.cover}>
+          <AspectRatio ratio={16 / 9} {...stylex.props(styles.cover)}>
             <ReleaseCoverArt
               version={releaseVersion}
               packageName={post.releasePackage ?? undefined}
@@ -110,7 +109,7 @@ export function BlogArticle({post}: BlogArticleProps) {
         <BlogPostBody body={post.body} slug={post.slug} />
 
         {post.tags.length > 0 ? (
-          <HStack gap={1} xstyle={styles.tagRow}>
+          <HStack gap={1} {...stylex.props(styles.tagRow)}>
             {post.tags.map(tag => (
               <Badge key={tag} label={tag} variant="neutral" />
             ))}

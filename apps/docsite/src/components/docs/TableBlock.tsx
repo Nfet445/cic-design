@@ -33,9 +33,9 @@ function isIconName(value: string): value is IconName {
 function renderCellContent(value: string, header: string) {
   if (header === 'Name' && isIconName(value)) {
     return (
-      <HStack gap={2} align="center" xstyle={styles.iconNameCell}>
+      <HStack gap={2} align="center" {...stylex.props(styles.iconNameCell)}>
         <Icon icon={value} size="sm" color="secondary" />
-        <Text type="code" maxLines={1} xstyle={styles.iconNameText}>
+        <Text type="code" maxLines={1} {...stylex.props(styles.iconNameText)}>
           {value}
         </Text>
       </HStack>
@@ -73,7 +73,7 @@ export function TableBlock({
   }));
 
   return (
-    <Card xstyle={styles.tableCard}>
+    <Card {...stylex.props(styles.tableCard)}>
       <Table
         data={data}
         columns={columns}

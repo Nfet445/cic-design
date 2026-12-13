@@ -20,7 +20,6 @@ import {Section} from '@astryxdesign/core/Section';
 import {Card} from '@astryxdesign/core/Card';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
 import {Divider} from '@astryxdesign/core';
-import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {CodeExampleBlock} from '../CodeExampleBlock';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {ShowcasePreview} from './ShowcasePreview';
@@ -73,8 +72,8 @@ const styles = stylex.create({
   // tokens), so this override never leaks into them. The Usage/Examples
   // descriptions (large) use different tokens and are unaffected.
   overviewProse: {
-    [typeScaleVars['--text-body-size']]: '1rem', // 16px
-    [typeScaleVars['--text-body-leading']]: '1.75', // 28px line box
+    ['var(--text-body-size)']: '1rem', // 16px
+    ['var(--text-body-leading)']: '1.75', // 28px line box
   },
   previewStage: {
     position: 'sticky',
@@ -129,7 +128,7 @@ function OverviewContent({
   const importPath = `import {${comp.moduleName}} from '${importFrom}'`;
 
   return (
-    <VStack gap={8} xstyle={styles.overviewProse}>
+    <VStack gap={8} {...stylex.props(styles.overviewProse)}>
       {hasShowcase && (
         <ExampleAnchor
           id={showcase ? exampleAnchorId(showcase.dirName) : undefined}>
@@ -419,7 +418,7 @@ export function ComponentDetailClient({
       maxWidth={960}
       padding={6}
       variant="transparent"
-      xstyle={styles.section}>
+      {...stylex.props(styles.section)}>
       <VStack gap={4}>
         {/* This heading is independent of the URL and belongs in the static
             shell. Only the tab row and panel below need request state. */}

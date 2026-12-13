@@ -1544,7 +1544,10 @@ async function main() {
   // 3. Browser + measurement.
   const server = await serveStatic(STORYBOOK_DIST);
   log('Static server:', server.url);
-  const browser = await chromium.launch({headless: true});
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--use-mock-keychain'],
+  });
   const captured = [];
   const targets = ONLY ? TARGETS.filter(x => ONLY.has(x.name)) : TARGETS;
   if (ONLY) {

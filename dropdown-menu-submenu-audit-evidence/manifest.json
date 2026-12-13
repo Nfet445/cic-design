@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "component": "core/DropdownMenuSubMenu",
+  "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+  "expectedFrames": [
+    "neutral-light-rest",
+    "neutral-dark-rest",
+    "neutral-light-hover",
+    "neutral-dark-hover",
+    "neutral-light-focus",
+    "neutral-dark-focus",
+    "neutral-light-open",
+    "neutral-dark-open",
+    "neutral-light-pressed",
+    "neutral-dark-pressed",
+    "neutral-light-disabled-hover",
+    "neutral-dark-disabled-hover",
+    "neutral-light-drill-in",
+    "neutral-dark-drill-in",
+    "neutral-light-select",
+    "neutral-dark-select",
+    "neutral-light-regions",
+    "neutral-dark-regions",
+    "size-sm-light-rest",
+    "size-sm-dark-rest",
+    "size-lg-light-rest",
+    "size-lg-dark-rest",
+    "butter-light-rest",
+    "butter-dark-rest",
+    "butter-light-open",
+    "rtl-light-rest",
+    "rtl-dark-rest",
+    "rtl-light-open",
+    "narrow-light-rest",
+    "narrow-dark-rest",
+    "narrow-light-open",
+    "coarse-light-rest",
+    "forced-colors-focus"
+  ],
+  "receipts": [
+    {
+      "key": "butter-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "butter-light-open",
+      "passed": true
+    },
+    {
+      "key": "butter-light-rest",
+      "passed": true
+    },
+    {
+      "key": "coarse-light-rest",
+      "passed": true
+    },
+    {
+      "key": "forced-colors-focus",
+      "passed": true
+    },
+    {
+      "key": "narrow-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "narrow-light-open",
+      "passed": true
+    },
+    {
+      "key": "narrow-light-rest",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-disabled-hover",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-drill-in",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-focus",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-hover",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-open",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-pressed",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-regions",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "neutral-dark-select",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-disabled-hover",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-drill-in",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-focus",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-hover",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-open",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-pressed",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-regions",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-rest",
+      "passed": true
+    },
+    {
+      "key": "neutral-light-select",
+      "passed": true
+    },
+    {
+      "key": "rtl-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "rtl-light-open",
+      "passed": true
+    },
+    {
+      "key": "rtl-light-rest",
+      "passed": true
+    },
+    {
+      "key": "size-lg-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "size-lg-light-rest",
+      "passed": true
+    },
+    {
+      "key": "size-sm-dark-rest",
+      "passed": true
+    },
+    {
+      "key": "size-sm-light-rest",
+      "passed": true
+    }
+  ]
+}

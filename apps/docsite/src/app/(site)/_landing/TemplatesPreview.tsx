@@ -10,11 +10,6 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import {
-  spacingVars,
-  radiusVars,
-  shadowVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 import {useThemeMode} from '../../providers';
 import templateRows from './landingTemplateRows.json';
 import {previewColorModeFragment} from './templatePreviewColorMode';
@@ -76,7 +71,7 @@ const styles = stylex.create({
       default: 'none',
       [WIDE_CARD]: 'repeat(3, 1fr)',
     },
-    gap: spacingVars['--spacing-5'],
+    gap: 'var(--spacing-5)',
     width: '100%',
   },
   // Narrow card: each row is a uniform grid, centered so the extra width bleeds
@@ -89,7 +84,7 @@ const styles = stylex.create({
       default: 'grid',
       [WIDE_CARD]: 'contents',
     },
-    gap: spacingVars['--spacing-5'],
+    gap: 'var(--spacing-5)',
   },
   // 2-up row: 150% wide → each tile ≈ 75% of the card. Centered.
   cols2: {
@@ -108,13 +103,13 @@ const styles = stylex.create({
   // Frame each thumbnail with a subtle border + clip and an elevation shadow so
   // each scaled page reads as a tidy, lifted card tile rather than a flat render.
   tile: {
-    borderRadius: radiusVars['--radius-inner'],
+    borderRadius: 'var(--radius-inner)',
     overflow: 'hidden',
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: 'var(--color-border)',
     backgroundColor: 'var(--color-background-surface)',
-    boxShadow: shadowVars['--shadow-med'],
+    boxShadow: 'var(--shadow-med)',
   },
   // The size container that the frame's scale reads.
   frameBox: {

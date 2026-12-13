@@ -35,7 +35,7 @@
 // property. The iOS gate is only for a style that iOS WebKit requires (the
 // 16px input floor). Core spells the keys literally, because an imported
 // `defineConsts` key gets a different StyleX priority. Tests keep the
-// literals equal to these queries and to `touchKeys`. The hook answers the
+// literals equal to these queries. The hook answers the
 // server default until hydrated, unless the caller passes a hint.
 
 import {useMemo} from 'react';

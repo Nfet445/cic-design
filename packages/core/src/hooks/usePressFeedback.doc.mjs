@@ -20,7 +20,7 @@ export const docs = {
       name: 'pressableProps',
       type: "{'data-astryx-pressable': ''}",
       description:
-        "The marker attribute to spread on the element that paints the press. Compose one of `interactionOverlayStyles` (from `@astryxdesign/core/utils`) on the same element — `backgroundColor` or `backgroundImage` for a surface whose hover and press are the system's overlays, `pressedBackgroundColor` for one whose hover is its own — and it paints the pressed token on the first frame of a press and fades it over the release, keeping `:active` for a mouse on a desktop. On a phone or tablet, where the stylesheet drops `:active`, the controller also paints a mouse, trackpad or Space-key press: at once, held while the button or key is down, faded at the release. A press is themed through `--color-overlay-pressed`.",
+        "The marker attribute to spread on the element that paints the press. Compose `interactionOverlayBackgroundImageClassName` and `interactionOverlayPressedAlphaClassName` (from `@astryxdesign/core/utils`) on the same element — the image arm draws the system's hover and press overlay for a surface whose hover and press are the system's — and the classes paint the pressed token on the first frame of a press and fade it over the release, keeping `:active` for a mouse on a desktop. On a phone or tablet, where the stylesheet drops `:active`, the controller also paints a mouse, trackpad or Space-key press: at once, held while the button or key is down, faded at the release. A press is themed through `--color-overlay-pressed`.",
     },
   ],
   usage: {
@@ -30,12 +30,12 @@ export const docs = {
       {
         guidance: true,
         description:
-          'Spread the result on the element whose background paints the press and compose one of `interactionOverlayStyles` on it; the composed style is the instant onset, the hold and the fade, and it is themed through `--color-overlay-pressed`.',
+          'Spread the result on the element whose background paints the press and compose `interactionOverlayBackgroundImageClassName` and `interactionOverlayPressedAlphaClassName` on it; the composed classes are the instant onset, the hold and the fade, and they are themed through `--color-overlay-pressed`.',
       },
       {
         guidance: true,
         description:
-          'Let the composed style own the press on every pointer: it keeps `:active` for a desktop mouse and drops it under `@media (pointer: coarse)`, where the controller paints every press (a finger through the press model, a mouse or Space key at once). A rule of your own that paints `:active` would paint under a finger too, on the touch and through a scroll.',
+          'Let the composed classes own the press on every pointer: they keep `:active` for a desktop mouse and drop it under `@media (pointer: coarse)`, where the controller paints every press (a finger through the press model, a mouse or Space key at once). A rule of your own that paints `:active` would paint under a finger too, on the touch and through a scroll.',
       },
       {
         guidance: false,
@@ -58,11 +58,11 @@ export const docs = {
 /** @type {import('@astryxdesign/cli/authoring').HookTranslationDoc} */
 export const docsDense = {
   description:
-    'Marks an element as a pressable surface of the touch press model, tracked like a UIKit control (highlight as the finger lands, 150 ms inside a scroller, fade at the lift), and installs the shared document controller; on a coarse primary pointer it also paints mouse, trackpad and Space-key presses at once. Returns the data-astryx-pressable marker to spread; compose one of interactionOverlayStyles on the same element to paint.',
+    'Marks an element as a pressable surface of the touch press model, tracked like a UIKit control (highlight as the finger lands, 150 ms inside a scroller, fade at the lift), and installs the shared document controller; on a coarse primary pointer it also paints mouse, trackpad and Space-key presses at once. Returns the data-astryx-pressable marker to spread; compose interactionOverlayBackgroundImageClassName and interactionOverlayPressedAlphaClassName on the same element to paint.',
   paramDescriptions: {},
   returnDescriptions: {
     pressableProps:
-      'marker attribute to spread on the painting element; compose one of interactionOverlayStyles (backgroundColor, backgroundImage, pressedBackgroundColor) there, which paints the press on every pointer; themed through --color-overlay-pressed.',
+      'marker attribute to spread on the painting element; compose interactionOverlayBackgroundImageClassName and interactionOverlayPressedAlphaClassName there; together they paint the press on every pointer; themed through --color-overlay-pressed.',
   },
   usage: {
     description:
@@ -71,7 +71,7 @@ export const docsDense = {
       {
         guidance: true,
         description:
-          'Spread on the painting element and compose one of interactionOverlayStyles there; add no :active rule of your own.',
+          'Spread on the painting element and compose interactionOverlayBackgroundImageClassName and interactionOverlayPressedAlphaClassName there; add no :active rule of your own.',
       },
       {
         guidance: false,

@@ -29,7 +29,6 @@ import {Heading} from '@astryxdesign/core/Text';
 import {Icon} from '@astryxdesign/core/Icon';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Button} from '@astryxdesign/core/Button';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {blogPosts} from '../../../generated/blogRegistry';
 import {BlogCard} from '../../../components/blog/BlogCard';
 import {BlogFeatureCard} from '../../../components/blog/BlogFeatureCard';
@@ -49,7 +48,7 @@ const styles = stylex.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'baseline',
-    rowGap: spacingVars['--spacing-2'],
+    rowGap: 'var(--spacing-2)',
   },
   // Featured split (3+ posts): a wide feature card + a stack of two compact
   // cards at a 2.4 : 1 ratio. align-items:stretch makes both columns equal
@@ -61,14 +60,14 @@ const styles = stylex.create({
       default: '1fr',
       '@media (min-width: 1024px)': '2.4fr 1fr',
     },
-    gap: spacingVars['--spacing-8'],
+    gap: 'var(--spacing-8)',
     alignItems: 'stretch',
   },
   rightCol: {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    gap: spacingVars['--spacing-6'],
+    gap: 'var(--spacing-6)',
     minWidth: 0,
     height: '100%',
   },
@@ -78,7 +77,7 @@ const styles = stylex.create({
   twoUpGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(min(480px, 100%), 1fr))',
-    gap: spacingVars['--spacing-8'],
+    gap: 'var(--spacing-8)',
     width: '100%',
     alignItems: 'start',
   },
@@ -89,8 +88,8 @@ const styles = stylex.create({
 function BlogSection({children}: {children: ReactNode}) {
   return (
     <VStack as="section" align="center" gap={8} width="100%">
-      <VStack gap={8} xstyle={styles.section}>
-        <HStack xstyle={styles.header}>
+      <VStack gap={8} {...stylex.props(styles.section)}>
+        <HStack {...stylex.props(styles.header)}>
           <Heading level={2} type="display-2" color="primary">
             Stay in the know
           </Heading>

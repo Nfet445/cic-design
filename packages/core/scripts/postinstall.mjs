@@ -95,7 +95,15 @@ async function main() {
 
 // Run only when executed directly (`node scripts/postinstall.mjs`), never when
 // imported by tests.
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+let isDirect = false;
+try {
+  isDirect =
+    process.argv[1] != null &&
+    fs.realpathSync(process.argv[1]) === fs.realpathSync(HERE);
+} catch {
+  // An absent entry point cannot be this script.
+}
+if (isDirect) {
   main()
     .catch(() => {}) // never break an install
     .finally(() => process.exit(0));

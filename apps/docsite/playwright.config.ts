@@ -60,6 +60,9 @@ export default defineConfig({
     baseURL,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
+    // Chromium otherwise asks macOS to store its profile key in the login
+    // keychain, which puts a system dialog in front of every local run.
+    launchOptions: {args: ['--use-mock-keychain']},
   },
   webServer: {
     command: `pnpm exec next start --port ${port}`,

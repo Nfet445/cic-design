@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenugroup--named-and-unnamed-groups",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "butter",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "butter",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "named": {
+      "role": "group",
+      "labelledBy": "_r_5_",
+      "accessibleText": "Version history",
+      "headingRole": null,
+      "headingTabIndex": null,
+      "headingTarget": true
+    },
+    "unnamed": {
+      "role": "group",
+      "labelledBy": null,
+      "ariaLabel": null
+    },
+    "geometry": {
+      "group": {
+        "x": 416.375,
+        "y": 412,
+        "width": 191.265625,
+        "height": 97.453125
+      },
+      "heading": {
+        "x": 416.375,
+        "y": 412,
+        "width": 191.265625,
+        "height": 25.453125
+      }
+    },
+    "headingPaint": {
+      "color": "rgb(173, 172, 158)",
+      "fontFamily": "Outfit, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "17.454px",
+      "paddingInlineStart": "8px",
+      "paddingInlineEnd": "8px"
+    },
+    "groupCount": 2,
+    "menuItemCount": 3,
+    "pageErrors": []
+  },
+  "image": {
+    "file": "butter-dark.png",
+    "sha256": "4d20f8034da1fb8ba2b41adffa20298ee27a29e03c0cc83fe7e9a7e3e970c9f4",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "geometryPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

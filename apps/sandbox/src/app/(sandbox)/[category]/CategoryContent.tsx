@@ -9,7 +9,7 @@ import {Layout, LayoutHeader, LayoutContent} from '@astryxdesign/core/Layout';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Grid} from '@astryxdesign/core/Grid';
 import {VStack} from '@astryxdesign/core/Stack';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {spacingVars} from '@astryxdesign/core/theme';
 import {categories} from '../../sandboxPages';
 import {ProjectCard} from '../../ProjectCard';
 import {SearchIcon} from '../../icons';

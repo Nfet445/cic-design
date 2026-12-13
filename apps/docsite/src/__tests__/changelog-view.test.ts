@@ -13,6 +13,13 @@ import {describe, expect, it, vi} from 'vitest';
 vi.mock('@stylexjs/stylex', () => ({
   create: <T>(styles: T) => styles,
   defineConsts: <T>(constants: T) => constants,
+  props: (...styles: unknown[]) => {
+    const flat = styles.flat(Infinity).filter(s => s && typeof s === 'object');
+    return {
+      className: flat.map(() => 'x').join(' '),
+      style: Object.assign({}, ...flat),
+    };
+  },
 }));
 
 vi.mock('@astryxdesign/core/Markdown', () => ({
@@ -46,13 +53,6 @@ vi.mock('@astryxdesign/core/TabList', () => ({
 vi.mock('@astryxdesign/core/Carousel', () => ({
   Carousel: ({children}: {children: ReactNode}) =>
     createElement('div', null, children),
-}));
-
-vi.mock('@astryxdesign/core/theme/tokens.stylex', () => ({
-  typeScaleVars: {
-    '--text-body-size': '--text-body-size',
-    '--text-body-leading': '--text-body-leading',
-  },
 }));
 
 import {ChangelogView} from '../components/ChangelogView';

@@ -10,6 +10,8 @@
  * SYNC: When DialogHeroHeader.tsx changes, update tests to match new behavior
  */
 
+import {readFileSync} from 'node:fs';
+import path from 'node:path';
 import {useEffect, useState} from 'react';
 import {describe, it, expect, vi, beforeEach} from 'vitest';
 import {render, screen, waitFor} from '@testing-library/react';
@@ -571,5 +573,18 @@ describe('DialogHeroHeader', () => {
     const root = screen.getByTestId('hero-header');
     expect(root.className).toContain('custom-class');
     expect(ref).toHaveBeenCalledWith(root);
+  });
+
+  it('keeps the copyable showcase independent of StyleX and sidecar CSS', () => {
+    const source = readFileSync(
+      path.resolve(__dirname, '../../blocks/DialogHeroHeaderShowcase.tsx'),
+      'utf8',
+    );
+    expect(source).not.toContain('@stylexjs/stylex');
+    expect(source).not.toContain('tokens.stylex');
+    expect(source).not.toContain('xstyle');
+    expect(source).not.toMatch(
+      /(?:\bfrom\s*|\bimport\s*\(?\s*)['"][^'"]+\.css['"]/,
+    );
   });
 });

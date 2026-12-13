@@ -97,13 +97,20 @@ export function ReleaseCoverArt({
                   <path d={MARK_PATH} />
                 </svg>
               ) : null}
-              <Text type="code" weight="semibold" xstyle={styles.version}>
+              <Text
+                type="code"
+                weight="semibold"
+                {...stylex.props(styles.version)}>
                 {segment}
               </Text>
             </Fragment>
           ))}
         </div>
-        <Text type="code" color="secondary" as="div" xstyle={styles.handle}>
+        <Text
+          type="code"
+          color="secondary"
+          as="div"
+          {...stylex.props(styles.handle)}>
           {packageName}
         </Text>
       </div>

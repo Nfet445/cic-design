@@ -41,7 +41,7 @@ import {
   radiusVars,
   durationVars,
   easeVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
+} from '@astryxdesign/core/theme';
 
 // =============================================================================
 // Styles — width constraints + reduced motion demo primitive

@@ -378,7 +378,7 @@ function WallCard({contributors}: {contributors: ReadonlyArray<Contributor>}) {
   }));
 
   return (
-    <Card padding={0} xstyle={styles.wallCard}>
+    <Card padding={0} {...stylex.props(styles.wallCard)}>
       <div {...stylex.props(styles.wallAvatarLayer)} aria-hidden="true">
         {avatars.map(({src, key, slot}) => (
           <img
@@ -400,7 +400,10 @@ function WallCard({contributors}: {contributors: ReadonlyArray<Contributor>}) {
           aria-label="Astryx"
           {...stylex.props(styles.wallWordmark)}
         />
-        <Text type="body" color="primary" xstyle={styles.wallDescription}>
+        <Text
+          type="body"
+          color="primary"
+          {...stylex.props(styles.wallDescription)}>
           A growing community of designers and engineers ship Astryx together.
           <br />
           Your name could be next.
@@ -412,7 +415,7 @@ function WallCard({contributors}: {contributors: ReadonlyArray<Contributor>}) {
           type="supporting"
           color="secondary"
           hasUnderline
-          xstyle={styles.wallSeeContributors}>
+          {...stylex.props(styles.wallSeeContributors)}>
           See contributors
         </Link>
       </div>
@@ -451,11 +454,11 @@ function BlockCard({
       href={href}
       variant="transparent"
       padding={5}
-      xstyle={styles.blockCard}>
+      {...stylex.props(styles.blockCard)}>
       <VStack
         gap={1}
         align="start"
-        xstyle={hasMedia ? styles.blockCardStack : undefined}>
+        {...stylex.props(hasMedia ? styles.blockCardStack : undefined)}>
         <Heading level={3} color="primary">
           {label}
         </Heading>
@@ -774,7 +777,7 @@ export default async function CommunityPage() {
         <div {...stylex.props(styles.sectionStack)}>
           <div {...stylex.props(styles.heroGroup)}>
             <div {...stylex.props(styles.heroRow)}>
-              <VStack gap={1} xstyle={styles.heroText}>
+              <VStack gap={1} {...stylex.props(styles.heroText)}>
                 <Heading level={1} type="display-1" color="primary">
                   Build with us
                 </Heading>
@@ -822,7 +825,7 @@ export default async function CommunityPage() {
                     type="body"
                     weight="semibold"
                     color="secondary"
-                    xstyle={styles.processStepNumber}>
+                    {...stylex.props(styles.processStepNumber)}>
                     {step.number}
                   </Text>
                   <VStack gap={1}>
@@ -858,7 +861,7 @@ export default async function CommunityPage() {
               <Heading
                 level={2}
                 type="display-2"
-                xstyle={styles.endBlockHeaderText}>
+                {...stylex.props(styles.endBlockHeaderText)}>
                 Resources
               </Heading>
               <div {...stylex.props(styles.endBlockResourcesGrid)}>
@@ -869,7 +872,7 @@ export default async function CommunityPage() {
                     <Heading level={4} color="primary">
                       {category.label}
                     </Heading>
-                    <List xstyle={styles.resourceList}>
+                    <List {...stylex.props(styles.resourceList)}>
                       {category.items.map(resource => {
                         const Icon = resource.icon;
                         // Open external links in a new tab; internal docs

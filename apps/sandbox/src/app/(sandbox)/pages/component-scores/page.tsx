@@ -32,7 +32,7 @@ import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {Section} from '@astryxdesign/core/Section';
 import {Table, proportional, pixel} from '@astryxdesign/core/Table';
 import type {TableColumn, TablePlugin} from '@astryxdesign/core/Table';
-import {colorVars, radiusVars} from '@astryxdesign/core/theme/tokens.stylex';
+import {colorVars, radiusVars} from '@astryxdesign/core/theme';
 import {Drawer, DrawerHeader} from '@astryxdesign/core/Drawer';
 import {Stat} from '@astryxdesign/lab';
 

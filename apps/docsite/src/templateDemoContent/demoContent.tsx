@@ -20,13 +20,6 @@
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
-import {
-  colorVars,
-  fontWeightVars,
-  radiusVars,
-  spacingVars,
-  typographyVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
 
 const SUIT_SYMBOLS = {
   hearts: '♥',
@@ -284,7 +277,7 @@ export function DemoHint({text, children}: DemoHintProps) {
   return (
     <div {...stylex.props(styles.hinted)}>
       {children}
-      <Text type="supporting" color="secondary" xstyle={styles.hint}>
+      <Text type="supporting" color="secondary" {...stylex.props(styles.hint)}>
         {text}
       </Text>
     </div>
@@ -303,11 +296,11 @@ const styles = stylex.create({
     userSelect: 'none',
   },
   face: {
-    color: colorVars['--color-text-primary'],
-    fontFamily: typographyVars['--font-family-heading'],
+    color: 'var(--color-text-primary)',
+    fontFamily: 'var(--font-family-heading)',
   },
   red: {
-    color: colorVars['--color-text-red'],
+    color: 'var(--color-text-red)',
   },
   corner: {
     position: 'absolute',
@@ -328,7 +321,7 @@ const styles = stylex.create({
   },
   cornerRank: {
     fontSize: '14cqi',
-    fontWeight: fontWeightVars['--font-weight-semibold'],
+    fontWeight: 'var(--font-weight-semibold)',
     letterSpacing: '-0.05em',
   },
   cornerSuit: {
@@ -370,12 +363,12 @@ const styles = stylex.create({
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: 'currentColor',
-    borderRadius: radiusVars['--radius-inner'],
-    backgroundColor: colorVars['--color-background-gray'],
+    borderRadius: 'var(--radius-inner)',
+    backgroundColor: 'var(--color-background-gray)',
     overflow: 'hidden',
   },
   courtRed: {
-    backgroundColor: colorVars['--color-background-red'],
+    backgroundColor: 'var(--color-background-red)',
   },
   courtHalf: {
     display: 'flex',
@@ -394,7 +387,7 @@ const styles = stylex.create({
     alignItems: 'baseline',
     gap: '1cqi',
     fontSize: '22cqi',
-    fontWeight: fontWeightVars['--font-weight-semibold'],
+    fontWeight: 'var(--font-weight-semibold)',
     lineHeight: 1,
   },
   courtSuit: {
@@ -403,16 +396,16 @@ const styles = stylex.create({
   back: {
     position: 'absolute',
     inset: 0,
-    borderRadius: radiusVars['--radius-inner'],
-    backgroundColor: colorVars['--color-accent'],
-    backgroundImage: `repeating-linear-gradient(45deg, transparent 0 3cqi, color-mix(in srgb, ${colorVars['--color-on-accent']} 22%, transparent) 3cqi 4cqi), repeating-linear-gradient(-45deg, transparent 0 3cqi, color-mix(in srgb, ${colorVars['--color-on-accent']} 22%, transparent) 3cqi 4cqi)`,
-    boxShadow: `inset 0 0 0 4cqi ${colorVars['--color-accent']}, inset 0 0 0 5cqi ${colorVars['--color-on-accent']}`,
+    borderRadius: 'var(--radius-inner)',
+    backgroundColor: 'var(--color-accent)',
+    backgroundImage: `repeating-linear-gradient(45deg, transparent 0 3cqi, color-mix(in srgb, ${'var(--color-on-accent)'} 22%, transparent) 3cqi 4cqi), repeating-linear-gradient(-45deg, transparent 0 3cqi, color-mix(in srgb, ${'var(--color-on-accent)'} 22%, transparent) 3cqi 4cqi)`,
+    boxShadow: `inset 0 0 0 4cqi ${'var(--color-accent)'}, inset 0 0 0 5cqi ${'var(--color-on-accent)'}`,
   },
   hinted: {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: spacingVars['--spacing-3'],
+    gap: 'var(--spacing-3)',
   },
   hint: {
     maxInlineSize: '40ch',

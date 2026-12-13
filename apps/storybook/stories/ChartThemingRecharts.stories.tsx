@@ -9,7 +9,7 @@ import {Theme, defineTheme, useTheme} from '@astryxdesign/core/theme';
 import {Heading} from '@astryxdesign/core/Text';
 import {useCssLengthInPixels} from './chartThemingUtils';
 import {rtlAuditParameters} from '../rtl-audit/story-parameters';
-import {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';
+import {dataVars} from '@astryxdesign/core/theme/dataTokens';
 import {
   colorVars,
   radiusVars,

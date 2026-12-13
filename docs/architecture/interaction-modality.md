@@ -12,7 +12,7 @@ owners: [cixzhang]
 applies_to:
   [
     packages/core/src/utils/interactionModality.ts,
-    packages/core/src/utils/focusOutline.stylex.ts,
+    packages/core/src/utils/focusOutlineClasses.ts,
     packages/core/src/privateAttributes/focusOwner.stylex.ts,
     packages/core/src/hooks/useFocusReturnVisibility.ts,
     packages/core/src/hooks/useIndicatorFocusRing.tsx,
@@ -312,7 +312,7 @@ review (`architecture:knowledge-contracts` change coupling step 6).
 
 - `utils/interactionModality.ts` — records and exposes the shared last-input
   modality.
-- `utils/focusOutline.stylex.ts` and focus tokens — provide the shared focus
+- `utils/focusOutlineClasses.ts` and focus tokens — provide the shared focus
   indicator mechanics and theme seam without choosing component ownership.
 - `privateAttributes/focusOwner.stylex.ts` — owns the private focus-owner attribute, its
   selector, and the one shared wrapper ring for INV3's primary-control owners;

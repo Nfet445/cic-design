@@ -1069,7 +1069,8 @@ export const AuditMatrix: Story = {
 // needs.
 export const DisabledWithMessage: Story = {
   name: 'Disabled with message',
-  render: () => {
+  args: {variant: 'input'},
+  render: ({variant}) => {
     const value: FruitValue = {fruit: 'Apple', ripeness: 'Juicy'};
 
     return (
@@ -1078,6 +1079,7 @@ export const DisabledWithMessage: Story = {
           label="Fruit blend"
           value={value}
           triggerLabel={formatFruitValue(value)}
+          variant={variant}
           isDisabled
           disabledMessage="You need the Editor role to change this"
           contentXstyle={styles.fruitContent}>

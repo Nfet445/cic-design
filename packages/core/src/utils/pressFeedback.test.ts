@@ -2,29 +2,16 @@
 
 /**
  * @file pressFeedback.test.ts
- * @input pressFeedback.ts, pressGesture.ts and interactionOverlay.stylex.ts
+ * @input pressFeedback.ts and pressGesture.ts
  * @output Unit tests for the DOM half of the touch press model: one delegated
  *   controller, one attribute, and the two properties a per-element hook
  *   would give away — that the paint belongs to the element the finger landed
- *   on and that a list pays nothing per row for it — plus the CSS arms the
- *   attribute drives: the release runs on the machine's own clock
+ *   on and that a list pays nothing per row for it
  * @position Testing; validates pressFeedback.ts in jsdom
  */
 
-import * as stylex from '@stylexjs/stylex';
-import {readFileSync} from 'node:fs';
-import {dirname, join} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
-import {
-  hasReleaseFade,
-  readsPressStrength,
-  declaresPressPaint,
-  rulesDeclaredFor,
-  rulesWithSelector,
-} from '../__tests__/pressState';
-import {reducedMotionFadeConsts} from '../motion/reducedMotion.stylex';
-import {interactionOverlayStyles} from './interactionOverlay.stylex';
+import {reducedMotionCrossFade} from '../motion/uikit/timing';
 import {
   installPressFeedback,
   PRESSABLE_ATTRIBUTE,
@@ -855,7 +842,7 @@ describe('the release clock on the pressed element', () => {
 });
 
 /** The Reduce Motion fade, ms: the longest a finger's release plays there. */
-const REDUCED_FADE_MS = Number.parseFloat(reducedMotionFadeConsts.duration);
+const REDUCED_FADE_MS = reducedMotionCrossFade.durationMs;
 
 /** Stubs `prefers-reduced-motion: reduce` on; `vi.unstubAllGlobals` undoes it. */
 function stubReducedMotion(): void {
@@ -947,35 +934,15 @@ describe('the release', () => {
       press(rows[0], 'pointerdown', 10, 10);
       vi.advanceTimersByTime(PRESS_ONSET_MS);
       press(rows[0], 'pointerup', 10, 10);
-      vi.advanceTimersByTime(120);
+      vi.advanceTimersByTime(119);
+      expect(rows[0].getAttribute(PRESSED_ATTRIBUTE)).toBe('fading');
+      vi.advanceTimersByTime(1);
       expect(rows[0].hasAttribute(PRESSED_ATTRIBUTE)).toBe(false);
     } finally {
       rows[0].classList.remove('slow-row', 'quick-row');
       remove();
       vi.unstubAllGlobals();
     }
-  });
-
-  it("the stylesheet's release plays the exit tokens, with DR2's bound under Reduce Motion", () => {
-    const source = readFileSync(
-      join(
-        dirname(fileURLToPath(import.meta.url)),
-        'interactionOverlay.stylex.ts',
-      ),
-      'utf8',
-    );
-    expect(source).toContain(
-      "const PRESS_RELEASE_DURATION = durationVars['--duration-exit'];",
-    );
-    expect(source).toContain(
-      "`min(${durationVars['--duration-exit']}, ${reducedMotionFadeConsts.duration})`",
-    );
-    expect(source).toContain("const RELEASE_EASE = easeVars['--ease-exit'];");
-    expect(source).toMatch(
-      /'@media \(prefers-reduced-motion: reduce\)': PRESS_RELEASE_DURATION_REDUCED/,
-    );
-    // No clock of its own: the tokens already follow the theme's tempo.
-    expect(source).not.toContain('--_astryx-motion-tempo');
   });
 
   it('answers a tap too quick for the delay, at the release', () => {
@@ -1765,97 +1732,5 @@ describe('what the list pays for it', () => {
     expect(pressedRow()).toBe(-1);
     // Re-install for afterEach's release.
     release = installPressFeedback();
-  });
-});
-
-describe('the release fades: the arms the controller writes to', () => {
-  // The CSS half of the model, asserted off the StyleX dev runtime's injected
-  // rules the way the component tests do. jsdom runs no animation, so what is
-  // held here is the declaration: which arm animates, on which clock, and
-  // what the paint reads.
-  const variants = [
-    'backgroundColor',
-    'backgroundImage',
-    'backgroundImageOnNeutral',
-    'pressedBackgroundColor',
-  ] as const;
-
-  function surface(
-    style: (typeof interactionOverlayStyles)[keyof typeof interactionOverlayStyles],
-  ): HTMLElement {
-    const element = pressable('button');
-    element.className = stylex.props(style).className ?? '';
-    document.body.appendChild(element);
-    return element;
-  }
-
-  it("runs the release animation on the fading arm, for the machine's clock, on every variant", () => {
-    for (const variant of variants) {
-      expect(
-        hasReleaseFade(surface(interactionOverlayStyles[variant])),
-        variant,
-      ).toBe(true);
-    }
-    expect(hasReleaseFade(surface(interactionOverlayStyles.pressedAlpha))).toBe(
-      true,
-    );
-  });
-
-  it("without a theme, the stylesheet's release resolves to the machine's clock: the exit token's default", () => {
-    expect(hasReleaseFade(surface(interactionOverlayStyles.pressedAlpha))).toBe(
-      true,
-    );
-  });
-
-  it("declares the press's paint at its strength on every variant, the one place the formula lives", () => {
-    for (const variant of variants) {
-      expect(
-        declaresPressPaint(surface(interactionOverlayStyles[variant])),
-        variant,
-      ).toBe(true);
-    }
-    expect(
-      declaresPressPaint(surface(interactionOverlayStyles.pressedAlpha)),
-    ).toBe(true);
-  });
-
-  it("paints both touch arms as the pressed token at the press's strength, and declares the strength 1 on both", () => {
-    for (const variant of variants) {
-      const element = surface(interactionOverlayStyles[variant]);
-      expect(
-        readsPressStrength(element, '[data-astryx-press="on"]'),
-        variant,
-      ).toBe(true);
-      expect(readsPressStrength(element), variant).toBe(true);
-      // The fading arm declares 1, like the on arm: only the animation moves
-      // the strength, so nothing a composer transitions changes at the lift.
-      for (const arm of [
-        '[data-astryx-press="on"]',
-        '[data-astryx-press="fading"]',
-      ]) {
-        expect(
-          rulesWithSelector(element, arm).some(rule =>
-            /--astryx-press-alpha:\s*1\b/.test(rule),
-          ),
-          `${variant} ${arm}`,
-        ).toBe(true);
-      }
-      // ...and lands on nothing, not on the hover strength: under a finger
-      // there is no hover.
-      expect(
-        rulesWithSelector(element, '[data-astryx-press="fading"]').some(rule =>
-          rule.includes('--color-overlay-hover'),
-        ),
-        variant,
-      ).toBe(false);
-    }
-  });
-
-  it('pressedAlpha owns the strength and the release and paints nothing itself', () => {
-    const element = surface(interactionOverlayStyles.pressedAlpha);
-    expect(
-      rulesDeclaredFor(element).some(rule => rule.includes('background')),
-    ).toBe(false);
-    expect(readsPressStrength(element)).toBe(false);
   });
 });

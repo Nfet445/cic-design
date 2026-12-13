@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dateinput--open-calendar-audit",
+    "args": {},
+    "surface": "popover",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "butter",
+    "state": "open",
+    "pointer": "fine",
+    "forcedColors": false,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "label": "Appointment date",
+    "busy": false,
+    "disabled": false
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "butter",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "coarsePointer": false,
+    "hoverCapable": true,
+    "forcedColors": false,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeElement": {
+      "tag": "button",
+      "type": "button",
+      "role": null,
+      "label": "Previous month",
+      "focusVisible": true,
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(253, 238, 140)"
+    },
+    "tooltips": [],
+    "dialogs": [
+      "Choose date"
+    ],
+    "paint": {
+      "hovered": false,
+      "opacity": "1",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderColor": "rgba(243, 242, 226, 0.1)",
+      "backgroundColor": "rgb(46, 33, 23)",
+      "cursor": "auto",
+      "themeSize": "md",
+      "themeStatus": null,
+      "themeDisabled": null,
+      "spinners": 0,
+      "geometry": {
+        "x": 16,
+        "y": 40,
+        "width": 992,
+        "height": 40
+      }
+    },
+    "semantics": {
+      "tag": "input",
+      "type": "text",
+      "role": "combobox",
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "ariaBusy": null,
+      "ariaInvalid": null,
+      "ariaExpanded": "true",
+      "readOnly": false,
+      "focused": false,
+      "value": "January 25, 2026",
+      "alertText": "",
+      "describedText": ""
+    },
+    "toggleState": {
+      "disabledAttribute": false,
+      "ariaDisabled": null,
+      "tabIndex": 0
+    },
+    "pageErrors": []
+  },
+  "image": {
+    "file": "custom-theme-open-dark.png",
+    "sha256": "69b516859ab68ed5d2ea2bffe9c72474731fbc418ec18016b42ea028a7b13bea",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "semanticsPass": true,
+    "statePass": true
+  },
+  "passed": true
+}

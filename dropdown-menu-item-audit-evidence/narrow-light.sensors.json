@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuitem--item-states",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "neutral",
+    "interaction": "rest",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "reducedMotion": true,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "activeText": "Open item evidence",
+    "rows": [
+      {
+        "tagName": "DIV",
+        "classTarget": true,
+        "role": "menuitem",
+        "disabled": null,
+        "variant": null,
+        "size": "md",
+        "href": null,
+        "tabIndex": "-1",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 24,
+          "y": 384,
+          "width": 272,
+          "height": 36
+        }
+      },
+      {
+        "tagName": "DIV",
+        "classTarget": true,
+        "role": "menuitem",
+        "disabled": null,
+        "variant": null,
+        "size": "md",
+        "href": null,
+        "tabIndex": "-1",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 24,
+          "y": 422,
+          "width": 272,
+          "height": 56
+        }
+      },
+      {
+        "tagName": "DIV",
+        "classTarget": true,
+        "role": "menuitem",
+        "disabled": null,
+        "variant": "destructive",
+        "size": "md",
+        "href": null,
+        "tabIndex": "-1",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(192, 38, 44)",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(192, 38, 44)",
+        "geometry": {
+          "x": 24,
+          "y": 480,
+          "width": 272,
+          "height": 36
+        }
+      },
+      {
+        "tagName": "DIV",
+        "classTarget": true,
+        "role": "menuitem",
+        "disabled": "true",
+        "variant": null,
+        "size": "md",
+        "href": null,
+        "tabIndex": "-1",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "opacity": "0.5",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 24,
+          "y": 518,
+          "width": 272,
+          "height": 36
+        }
+      },
+      {
+        "tagName": "A",
+        "classTarget": true,
+        "role": "menuitem",
+        "disabled": null,
+        "variant": null,
+        "size": "md",
+        "href": "/settings",
+        "tabIndex": "-1",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(0, 0, 0)",
+        "geometry": {
+          "x": 24,
+          "y": 556,
+          "width": 272,
+          "height": 36
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-light.png",
+    "sha256": "c2187e12eb50bd0634d56f0988d49d9de2ec16ca63b6602fa2247d01cc53a6dd",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "semanticPass": true,
+    "paintPass": true,
+    "interactionPaintPass": true,
+    "interactionPass": true
+  },
+  "passed": true
+}

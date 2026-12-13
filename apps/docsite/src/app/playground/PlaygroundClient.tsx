@@ -879,11 +879,11 @@ export function PlaygroundClient() {
           }
           heading="Home"
           headingHref="/"
-          xstyle={s.sideNavHeading}
+          {...stylex.props(s.sideNavHeading)}
         />
       }
       collapsible={{isCollapsed: true, hasButton: false}}
-      xstyle={s.desktopCollapsedSideNav}>
+      {...stylex.props(s.desktopCollapsedSideNav)}>
       <SideNavSection title="Playground views" isHeaderHidden>
         <SideNavItem
           label="Code Editor"
@@ -925,11 +925,11 @@ export function PlaygroundClient() {
         align="stretch"
         height="100%"
         width="100%"
-        xstyle={s.root}
+        {...stylex.props(s.root)}
         onPointerDownCapture={handleResizeProbe}>
         {/* Left panel — editor */}
         <VStack
-          xstyle={[s.leftPanel, !showEditorPanel && s.hidden]}
+          {...stylex.props(s.leftPanel, !showEditorPanel && s.hidden)}
           width={isMobile ? '100%' : editorPanel.size || 440}>
           {/* Header row. Desktop gets the full toolbar; mobile gets the format
               action alone, and only over the Code view — TopNav already owns the
@@ -940,7 +940,7 @@ export function PlaygroundClient() {
             <HStack
               justify={isMobile ? 'end' : 'between'}
               align="center"
-              xstyle={s.leftPanelHeader}>
+              {...stylex.props(s.leftPanelHeader)}>
               {!isMobile && <Heading level={3}>Playground</Heading>}
               <HStack gap={2} align="center">
                 <Button
@@ -980,8 +980,9 @@ export function PlaygroundClient() {
           )}
           {/* Both panes stay mounted (hidden when inactive) so Monaco's
               typedefs and the theme editor's state survive tab switches. */}
-          <VStack xstyle={s.tabBody}>
-            <VStack xstyle={[s.pane, activeView !== 'code' && s.hidden]}>
+          <VStack {...stylex.props(s.tabBody)}>
+            <VStack
+              {...stylex.props(s.pane, activeView !== 'code' && s.hidden)}>
               <MonacoEditor
                 defaultLanguage="typescript"
                 value={code}
@@ -993,7 +994,8 @@ export function PlaygroundClient() {
                 options={editorOptions}
               />
             </VStack>
-            <VStack xstyle={[s.pane, activeView !== 'theme' && s.hidden]}>
+            <VStack
+              {...stylex.props(s.pane, activeView !== 'theme' && s.hidden)}>
               <ThemeEditor
                 key={selectedTheme}
                 mode={mode}
@@ -1014,7 +1016,7 @@ export function PlaygroundClient() {
         )}
 
         {/* Right panel — preview */}
-        <VStack xstyle={[s.rightPanel, !showPreviewPanel && s.hidden]}>
+        <VStack {...stylex.props(s.rightPanel, !showPreviewPanel && s.hidden)}>
           {!isMobile && (
             <Toolbar
               label="Preview controls"
@@ -1034,7 +1036,7 @@ export function PlaygroundClient() {
                   pressedIcon={
                     <Crosshair size={20} color="var(--color-icon-blue)" />
                   }
-                  xstyle={isTargeting ? s.targetingActive : undefined}
+                  {...stylex.props(isTargeting ? s.targetingActive : undefined)}
                 />
               }
               centerContent={
@@ -1087,10 +1089,10 @@ export function PlaygroundClient() {
                     <HStack
                       gap={2}
                       vAlign="center"
-                      xstyle={[
+                      {...stylex.props(
                         s.buildStatus,
                         statusFading && s.buildStatusFaded,
-                      ]}>
+                      )}>
                       <StatusDot
                         variant={BUILD_STATUS_META[buildStatus].variant}
                         label={BUILD_STATUS_META[buildStatus].label}
@@ -1116,7 +1118,10 @@ export function PlaygroundClient() {
                     label="Share template"
                     placement="below"
                     alignment="end"
-                    xstyle={s.popoverPadding}
+                    // A class string, because Popover paints `xstyle` on both
+                    // the anchored layer and the surface; className/style reach
+                    // the surface only. The sheet is static, so no style half.
+                    xstyle={stylex.props(s.popoverPadding).className}
                     onOpenChange={open => {
                       if (open) {
                         setShareUrl(window.location.href);
@@ -1138,7 +1143,10 @@ export function PlaygroundClient() {
                               isDisabled
                               value={shareUrl}
                               onChange={() => {}}
-                              controlXstyle={s.shareInput}
+                              controlClassName={
+                                stylex.props(s.shareInput).className
+                              }
+                              controlStyle={stylex.props(s.shareInput).style}
                             />
                             <Button
                               label={copied ? 'Copied' : 'Copy URL'}
@@ -1170,7 +1178,10 @@ export function PlaygroundClient() {
                               onChange={v =>
                                 setThemeName(v.replace(/[\s-]/g, ''))
                               }
-                              controlXstyle={s.shareInput}
+                              controlClassName={
+                                stylex.props(s.shareInput).className
+                              }
+                              controlStyle={stylex.props(s.shareInput).style}
                             />
                             <Button
                               label="Download theme"
@@ -1212,7 +1223,10 @@ export function PlaygroundClient() {
             />
           )}
           {process.env.NODE_ENV !== 'development' && (
-            <Text type="supporting" color="secondary" xstyle={s.previewNotice}>
+            <Text
+              type="supporting"
+              color="secondary"
+              {...stylex.props(s.previewNotice)}>
               Ephemeral preview: no local storage or parent-page access.
               Reloading or navigating the preview resets runtime state, then
               restores your code and theme.

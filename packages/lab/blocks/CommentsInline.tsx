@@ -17,13 +17,6 @@ import {Card} from '@astryxdesign/core/Card';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
 import {
-  borderVars,
-  colorVars,
-  focusVars,
-  radiusVars,
-  spacingVars,
-} from '@astryxdesign/core/theme/tokens.stylex';
-import {
   Comments,
   type CommentAnchor,
   type CommentData,
@@ -71,38 +64,38 @@ const INITIAL_COMMENTS: readonly CommentThreadData[] = [
 const styles = stylex.create({
   passage: {
     appearance: 'none',
-    backgroundColor: colorVars['--color-background-yellow'],
+    backgroundColor: 'var(--color-background-yellow)',
     borderStyle: 'solid',
     borderWidth: 0,
-    borderBlockEndWidth: borderVars['--border-width'],
+    borderBlockEndWidth: 'var(--border-width)',
     borderBlockEndColor: 'transparent',
-    borderRadius: radiusVars['--radius-inner'],
+    borderRadius: 'var(--radius-inner)',
     color: 'inherit',
     cursor: 'pointer',
     font: 'inherit',
     lineHeight: 'inherit',
-    marginInline: spacingVars['--spacing-0-5'],
+    marginInline: 'var(--spacing-0-5)',
     paddingBlock: 0,
-    paddingInline: spacingVars['--spacing-0-5'],
+    paddingInline: 'var(--spacing-0-5)',
     textAlign: 'start',
     outlineStyle: {
       default: 'none',
-      ':focus-visible': focusVars['--focus-outline-style'],
+      ':focus-visible': 'var(--focus-outline-style)',
     },
-    outlineWidth: focusVars['--focus-outline-width'],
-    outlineColor: focusVars['--focus-outline-color'],
-    outlineOffset: focusVars['--focus-outline-offset'],
+    outlineWidth: 'var(--focus-outline-width)',
+    outlineColor: 'var(--focus-outline-color)',
+    outlineOffset: 'var(--focus-outline-offset)',
   },
   selectedPassage: {
-    borderBlockEndColor: colorVars['--color-border-yellow'],
+    borderBlockEndColor: 'var(--color-border-yellow)',
   },
   selectablePassage: {
     backgroundColor: {
       default: 'transparent',
-      ':hover': colorVars['--color-background-yellow'],
+      ':hover': 'var(--color-background-yellow)',
     },
     borderBlockEndStyle: 'dashed',
-    borderBlockEndColor: colorVars['--color-border-emphasized'],
+    borderBlockEndColor: 'var(--color-border-emphasized)',
   },
   document: {
     overflowY: 'auto',
@@ -164,7 +157,10 @@ export default function CommentsInline() {
   return (
     <HStack gap={3} align="start">
       <Card width={520} height={620} padding={4}>
-        <VStack gap={4} width="100%" xstyle={styles.document}>
+        <VStack
+          gap={4}
+          width="100%"
+          className={stylex.props(styles.document).className}>
           <VStack gap={1}>
             <Text as="h1" type="display-3" weight="bold">
               Launch plan

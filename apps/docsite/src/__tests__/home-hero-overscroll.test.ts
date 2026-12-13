@@ -620,17 +620,15 @@ describe('home hero rails are bounded by heroScope and precede the showcase (#54
  * links flipping would un-pin the entire landing page.
  */
 describe('AppShell content area stays a non-scroll container for sticky', () => {
-  it('LayoutContent.styles.content uses overflow: clip and no per-axis longhand', () => {
+  it('LayoutContent clips the content area and scrolls only when asked', () => {
     const source = stripComments(
-      read(path.join(CORE, 'Layout', 'LayoutContent.tsx')),
+      read(path.join(CORE, 'Layout', 'layoutClasses.ts')),
     );
-    const content = styleBlock(source, 'content');
-    expect(allValues(content, 'overflow')).toEqual(['clip']);
-    expect(content).not.toMatch(/\n\s*overflow(?:X|Y|Block|Inline)\s*:/);
-    // The scroll container is opt-in, via a separate style.
-    expect(allValues(styleBlock(source, 'scrollable'), 'overflow')).toEqual([
-      'auto',
-    ]);
+    // The clip arm is the default; `auto` is the opt-in scroll container.
+    expect(source).toContain(
+      "isScrollable ? 'overflow-auto' : 'overflow-clip'",
+    );
+    expect(source).not.toMatch(/overflow-[xy]-/);
   });
 
   it('AppShell only makes the main area scrollable in fill mode', () => {

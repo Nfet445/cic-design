@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenudivider--menu-separator",
+    "mode": "light",
+    "direction": "ltr",
+    "theme": "butter",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "butter",
+    "mode": "light",
+    "direction": "ltr",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "reducedMotion": true,
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "role": "separator",
+    "orientation": "horizontal",
+    "tabIndex": null,
+    "targetClasses": {
+      "menuDivider": true,
+      "divider": true
+    },
+    "geometry": {
+      "root": {
+        "x": 413.15625,
+        "y": 454,
+        "width": 197.703125,
+        "height": 1
+      },
+      "rule": {
+        "x": 413.15625,
+        "y": 454,
+        "width": 197.703125,
+        "height": 1
+      }
+    },
+    "ruleBackground": "rgb(229, 227, 212)",
+    "menuItemCount": 2,
+    "pageErrors": []
+  },
+  "image": {
+    "file": "butter-light.png",
+    "sha256": "b1ac21ea3ddc485ffe99c7ecd5222fa69e1b473a05508801c9591e19f80194ef",
+    "width": 1024,
+    "height": 768
+  },
+  "checks": {
+    "geometryPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

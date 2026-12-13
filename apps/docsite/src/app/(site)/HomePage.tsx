@@ -10,7 +10,6 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Button} from '@astryxdesign/core/Button';
 import {Theme} from '@astryxdesign/core/theme';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 // Built theme (__built:true) so <Theme> uses the pre-built CSS and skips
 // runtime style injection. Importing the source astryxTheme.ts re-triggers it.
 import {astryxTheme} from '@/themes/astryx';
@@ -94,12 +93,12 @@ const styles = stylex.create({
       '@media (min-width: 768px)': 'calc(var(--spacing-12) + var(--hero-gap))',
       '@media (min-width: 1024px)': 0,
     },
-    paddingBlockEnd: spacingVars['--spacing-12'],
+    paddingBlockEnd: 'var(--spacing-12)',
     maxWidth: layout.proseMaxWidth,
     marginInline: 'auto',
-    paddingInline: spacingVars['--spacing-6'],
+    paddingInline: 'var(--spacing-6)',
     textAlign: 'center',
-    gap: spacingVars['--spacing-6'],
+    gap: 'var(--spacing-6)',
     // Decorative-position layer; never intercept clicks outside its actual
     // content (the buttons/links re-enable pointer events on themselves).
     zIndex: 0,
@@ -121,7 +120,7 @@ const styles = stylex.create({
   // --hero-gap/--spacing resolve in the docsite scale (constant across swaps).
   heroCollageGap: {
     marginBlockStart: {
-      default: spacingVars['--spacing-10'],
+      default: 'var(--spacing-10)',
       '@media (min-width: 768px)': 'var(--hero-gap)',
     },
   },
@@ -147,8 +146,8 @@ const styles = stylex.create({
     backgroundColor: 'var(--color-background-surface)',
     paddingBlockStart: 'var(--astryx-marketing-section-gap)',
     // Smaller than the section gap — the footer adds its own top spacing.
-    paddingBlockEnd: spacingVars['--spacing-12'],
-    paddingInline: spacingVars['--spacing-6'],
+    paddingBlockEnd: 'var(--spacing-12)',
+    paddingInline: 'var(--spacing-6)',
     gap: 'var(--astryx-marketing-section-gap)',
   },
   // Theme-switcher dots, low in the hero. Desktop: absolute so they don't
@@ -157,7 +156,7 @@ const styles = stylex.create({
   heroDots: {
     paddingBlockStart: {
       default: 0,
-      '@media (min-width: 1024px)': spacingVars['--spacing-6'],
+      '@media (min-width: 1024px)': 'var(--spacing-6)',
     },
     position: {
       default: 'static',
@@ -213,13 +212,13 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
       ref={contentRef}
       data-home-page="true"
       align="stretch"
-      xstyle={[styles.heroContent, isDark && styles.heroTextDark]}>
+      {...stylex.props(styles.heroContent, isDark && styles.heroTextDark)}>
       <HeroReelWordmark />
       <Heading
         level={1}
         type="display-1"
         color={isDark ? 'inherit' : 'primary'}
-        xstyle={styles.heroHeadline}>
+        {...stylex.props(styles.heroHeadline)}>
         An open source design system that's{' '}
         <Text as="span" type="inherit" color="inherit" weight="semibold">
           fully customizable and agent ready
@@ -227,7 +226,7 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
       </Heading>
       <VStack gap={4} align="center">
         <DarkScope isDark={isDark}>
-          <Grid columns={2} gap={3} xstyle={styles.heroButtons}>
+          <Grid columns={2} gap={3} {...stylex.props(styles.heroButtons)}>
             <Button
               variant="primary"
               size="lg"
@@ -380,7 +379,7 @@ export function HomePage({
           <HeroContent contentRef={heroContentRef} />
         </HeroReelSwipeArea>
       </HeroReelProvider>
-      <VStack ref={showcaseRef} xstyle={styles.showcaseOverlay}>
+      <VStack ref={showcaseRef} {...stylex.props(styles.showcaseOverlay)}>
         <FeaturesShowcase
           templatesPreview={templatesPreview}
           themesStore={themesStore}

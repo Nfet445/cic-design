@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "expected": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "storyId": "core-dropdownmenuradiogroup--controlled-selection",
+    "mode": "dark",
+    "direction": "ltr",
+    "theme": "neutral",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    }
+  },
+  "observed": {
+    "build": "cd84ae0641a0c510ef5781d79c3663ba8b9477b4",
+    "theme": "neutral",
+    "mode": "dark",
+    "direction": "ltr",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "reducedMotion": true,
+    "closeRequestCount": "0",
+    "horizontalOverflow": false,
+    "fonts": "loaded",
+    "group": {
+      "role": "group",
+      "ariaLabel": "Sort options",
+      "display": "flex",
+      "flexDirection": "column",
+      "rowGap": "2px",
+      "menuRowGap": "2px",
+      "geometry": {
+        "x": 24,
+        "y": 384,
+        "width": 272,
+        "height": 140
+      }
+    },
+    "rows": [
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Newest first",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 24,
+          "y": 384,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "true",
+        "text": "Oldest firstUse creation date",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 24,
+          "y": 426,
+          "width": 272,
+          "height": 56
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "checked": "false",
+        "text": "Name",
+        "color": "rgb(255, 255, 255)",
+        "geometry": {
+          "x": 24,
+          "y": 484,
+          "width": 272,
+          "height": 40
+        },
+        "indicator": {
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "image": {
+    "file": "narrow-dark.png",
+    "sha256": "1436ff32d54f07749e780911194154256bfb4d227201ce737afe2d6c35d72e92",
+    "width": 320,
+    "height": 720
+  },
+  "checks": {
+    "semanticsPass": true,
+    "layoutPass": true,
+    "paintPass": true
+  },
+  "passed": true
+}

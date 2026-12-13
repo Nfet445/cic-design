@@ -7,7 +7,6 @@ import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
-import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../../../layout.stylex';
 
 // Editorial-style "about" section: a left-anchored heading block sits
@@ -53,7 +52,7 @@ const styles = stylex.create({
   grid: {
     width: '100%',
     display: 'grid',
-    gap: spacingVars['--spacing-8'],
+    gap: 'var(--spacing-8)',
     gridTemplateColumns: {
       default: '1fr',
       '@media (min-width: 1024px)': '1fr 2fr',
@@ -65,7 +64,7 @@ const styles = stylex.create({
   // happens together.
   columnsGrid: {
     display: 'grid',
-    gap: spacingVars['--spacing-8'],
+    gap: 'var(--spacing-8)',
     gridTemplateColumns: {
       default: '1fr',
       '@media (min-width: 1024px)': 'repeat(3, 1fr)',
@@ -118,7 +117,7 @@ const styles = stylex.create({
     // title↔body at 8px; the CTA wants more breathing room (16px)
     // so the link reads as a separate action zone rather than part
     // of the paragraph.
-    marginTop: spacingVars['--spacing-2'],
+    marginTop: 'var(--spacing-2)',
   },
 });
 
@@ -236,7 +235,7 @@ const columns: AboutColumn[] = [
 
 function AboutHeading() {
   return (
-    <VStack gap={4} xstyle={styles.headingBlock}>
+    <VStack gap={4} {...stylex.props(styles.headingBlock)}>
       <Heading level={2} type="display-2" color="primary">
         Astryx powers over 13,000 apps
       </Heading>
@@ -250,7 +249,7 @@ function AboutHeading() {
 
 function AboutColumn({column}: {column: AboutColumn}) {
   return (
-    <VStack gap={3} xstyle={styles.column}>
+    <VStack gap={3} {...stylex.props(styles.column)}>
       <span {...stylex.props(styles.shapeSlot)}>{column.shape}</span>
       <VStack gap={2}>
         <Heading level={2} color="primary">
@@ -265,7 +264,7 @@ function AboutColumn({column}: {column: AboutColumn}) {
         color="primary"
         href={column.ctaHref}
         hasUnderline={false}
-        xstyle={styles.cta}>
+        {...stylex.props(styles.cta)}>
         {column.ctaLabel}
       </Link>
     </VStack>

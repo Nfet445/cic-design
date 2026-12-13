@@ -2,6 +2,9 @@
 
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
+/* Components migrated to Tailwind carry their rules in a second sheet; the
+   documented consumer setup loads both, so the docsite must too. */
+@import "@astryxdesign/core/astryx-tailwind.css";
 /* Package CSS is generated from packages visible to this docs target, so
    canary-only styles never enter the production build. */
 @import "../generated/package-styles.css";
